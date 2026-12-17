@@ -3,6 +3,7 @@ import snapshot from "../data/policy-list.json";
 import {
   arrangePolicyList,
   buildRegionIndex,
+  hasOnlyPastYears,
   isShownInRegion,
   isYouthPolicy,
   parseAgencyRegion,
@@ -154,7 +155,7 @@ describe("resolvePlace", () => {
   it("shows policies of the merged city to a user who typed 광주 or 전남", () => {
     for (const input of ["광주", "전남"]) {
       const living = resolvePlace(input, regions) ?? undefined;
-      const list = arrangePolicyList(snapshot.policies as ListedPolicy[], "job", { living });
+      const list = arrangePolicyList(snapshot.policies as ListedPolicy[], "job", { living }, "2026-12-17");
       expect(list.living.length).toBeGreaterThan(0);
       expect(list.living.every((policy) => policy.region.scope === "local" && policy.region.sido === merged)).toBe(true);
     }
@@ -162,8 +163,8 @@ describe("resolvePlace", () => {
 });
 
 describe("arrangePolicyList", () => {
-  const policy = (id: string, region: ListedPolicy["region"], updatedAt = "2026-01-01", field = "고용·창업"): ListedPolicy => ({
-    id, region, updatedAt, field, name: id, summary: null, agency: "", url: "",
+  const policy = (id: string, region: ListedPolicy["region"], updatedAt = "2026-01-01", field = "고용·창업", deadline = "상시신청"): ListedPolicy => ({
+    id, region, updatedAt, field, deadline, name: id, summary: null, agency: "", url: "",
   });
   const at = (sido: string, sigungu: string | null = null) => ({ scope: "local" as const, sido, sigungu });
   const policies = [
@@ -178,26 +179,70 @@ describe("arrangePolicyList", () => {
   ];
   const ids = (list: ListedPolicy[]) => list.map(({ id }) => id);
   const cheonan = { sido: "충청남도", sigungu: "천안시" };
+  const TODAY = "2026-12-17";
 
   it("keeps only the chosen purpose, city before province, recently updated first", () => {
     const list = arrangePolicyList(policies, "job", {
       registered: cheonan,
       living: { sido: "세종특별자치시", sigungu: null },
-    });
+    }, TODAY);
     expect(ids(list.registered)).toEqual(["cheonan-new", "cheonan-old", "chungnam"]);
     expect(ids(list.living)).toEqual(["sejong"]);
     expect(ids(list.national)).toEqual(["national-new", "national-old"]);
   });
 
   it("does not repeat a policy when both places share it", () => {
-    const list = arrangePolicyList(policies, "job", { registered: cheonan, living: { sido: "충청남도", sigungu: "공주시" } });
+    const list = arrangePolicyList(policies, "job", { registered: cheonan, living: { sido: "충청남도", sigungu: "공주시" } }, TODAY);
     expect(ids(list.registered)).toEqual(["cheonan-new", "cheonan-old", "chungnam"]);
     expect(ids(list.living)).toEqual(["gongju"]);
   });
 
   it("shows only national policies when no region is known", () => {
-    const list = arrangePolicyList(policies, "job", {});
+    const list = arrangePolicyList(policies, "job", {}, TODAY);
     expect([list.registered, list.living]).toEqual([[], []]);
     expect(list.national).toHaveLength(2);
+  });
+
+  it("moves policies whose deadline has only past years to the bottom of their group", () => {
+    const ended = policy("cheonan-ended", at("충청남도", "천안시"), "2026-12-10", "고용·창업", "2025.02.01~2025.11.30");
+    const list = arrangePolicyList([ended, ...policies], "job", { registered: cheonan }, TODAY);
+    expect(ids(list.registered)).toEqual(["cheonan-new", "cheonan-old", "chungnam", "cheonan-ended"]);
+  });
+});
+
+describe("hasOnlyPastYears", () => {
+  it.each([
+    "2025.02.01~2025.11.30",
+    "2023년 8월 예정",
+    "2025/1/10~2025/12/12(또는 예산 소진 시까지)",
+    "'25. 3. 1. ~ 12. 31.",
+    "’25년 1월 ~ 예산 소진 시까지",
+    "(25년 1분기) 3.3. ~ 4.1.",
+  ])("is true for %s", (deadline) => {
+    expect(hasOnlyPastYears(deadline, "2026-12-17")).toBe(true);
+  });
+
+  it.each([
+    "상시신청",
+    "매년 3월 ~ 4월",
+    "퇴소 후 3년 이내",
+    "2026.02.02~2026.06.30",
+    "2023.09.06~2027.07.25",
+    "상반기 : 2025. 11. 12. ~ 11. 26. 하반기 : 2026. 5. 18. ~ 6. 2.",
+    "2025. 12. 1. ~ '26. 1. 31.",
+    "공고 시(2027년 중)",
+    "문의 044-300-2025",
+  ])("is false for %s", (deadline) => {
+    expect(hasOnlyPastYears(deadline, "2026-12-17")).toBe(false);
+  });
+
+  it("follows the given date, not a fixed year", () => {
+    expect(hasOnlyPastYears("2026.02.02~2026.06.30", "2027-01-01")).toBe(true);
+  });
+});
+
+describe("data/policy-list.json deadlines", () => {
+  it("keeps the source deadline text for every policy", () => {
+    expect((snapshot.policies as ListedPolicy[]).every((policy) => policy.deadline?.trim())).toBe(true);
   });
 });
