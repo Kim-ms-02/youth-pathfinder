@@ -3,7 +3,7 @@ import snapshot from "../data/policy-list.json";
 import {
   arrangePolicyList,
   buildRegionIndex,
-  hasOnlyPastYears,
+  findDeadlineEnd,
   isShownInRegion,
   isYouthPolicy,
   parseAgencyRegion,
@@ -203,41 +203,74 @@ describe("arrangePolicyList", () => {
     expect(list.national).toHaveLength(2);
   });
 
-  it("moves policies whose deadline has only past years to the bottom of their group", () => {
-    const ended = policy("cheonan-ended", at("충청남도", "천안시"), "2026-12-10", "고용·창업", "2025.02.01~2025.11.30");
-    const list = arrangePolicyList([ended, ...policies], "job", { registered: cheonan }, TODAY);
-    expect(ids(list.registered)).toEqual(["cheonan-new", "cheonan-old", "chungnam", "cheonan-ended"]);
+  it("marks policies whose end date has passed as closed and moves them to the bottom of their group", () => {
+    const ended = policy("cheonan-ended", at("충청남도", "천안시"), "2026-12-10", "고용·창업", "2026.02.02~2026.12.16");
+    const openEnded = policy("cheonan-open", at("충청남도", "천안시"), "2026-12-09", "고용·창업", "2024. 5. ~ ");
+    const list = arrangePolicyList([ended, openEnded, ...policies], "job", { registered: cheonan }, TODAY);
+    expect(ids(list.registered)).toEqual(["cheonan-open", "cheonan-new", "cheonan-old", "chungnam", "cheonan-ended"]);
+    expect(list.registered.filter(({ closed }) => closed).map(({ id }) => id)).toEqual(["cheonan-ended"]);
+  });
+
+  it("keeps a policy open on its last day", () => {
+    const lastDay = policy("last-day", { scope: "national" }, "2026-01-01", "고용·창업", "2026.12.01~2026.12.17");
+    expect(arrangePolicyList([lastDay], "job", {}, TODAY).national[0]?.closed).toBe(false);
+    expect(arrangePolicyList([lastDay], "job", {}, "2026-12-18").national[0]?.closed).toBe(true);
   });
 });
 
-describe("hasOnlyPastYears", () => {
+describe("findDeadlineEnd", () => {
   it.each([
-    "2025.02.01~2025.11.30",
+    ["2026.02.02~2026.06.30", "2026-06-30"],
+    ["2026-04-06 ~ 2026-04-17", "2026-04-17"],
+    ["2025/1/10~2025/12/12(또는 예산 소진 시까지)", "2025-12-12"],
+    ["20260201~20261215", "2026-12-15"],
+    ["2026. 3. 18. ~ 4. 30. ", "2026-04-30"],
+    ["2026년 3월 30일(월) 09:00 ~ 5월 29일(금) 16:00", "2026-05-29"],
+    ["2026. 8. 10.(월) 09시~8.21.(금) 18시", "2026-08-21"],
+    ["'26. 2. 9. ~ 12. 31.(예산소진시 마감)", "2026-12-31"],
+    ["(2026년) 4. 20.~5.4.", "2026-05-04"],
+    ["2026. 12. 31.까지", "2026-12-31"],
+    ["2026. 3. 3. ~ 11. 30.(상시신청) ※ 예산 소진 시 마감", "2026-11-30"],
+    ["'26. 8. 10.(월) ~ 11.30.(월) ※ 미사용 지원금은 회수 예정", "2026-11-30"],
+    ["2023.09.06~2027.07.25", "2027-07-25"],
+  ])("reads %s", (deadline, end) => {
+    expect(findDeadlineEnd(deadline)).toBe(end);
+  });
+
+  it.each([
+    ["2025. 3. ~ 2025. 12. ", "2025-12-31"],
+    ["2024년 4월 ~ 6월", "2024-06-30"],
+    ["2026.2월까지", "2026-02-28"],
+  ])("uses the last day of the month when only the month is given: %s", (deadline, end) => {
+    expect(findDeadlineEnd(deadline)).toBe(end);
+  });
+
+  it.each([
+    ["(1차) '26. 2. 25.(수) ~ 6. 30.(화) / (2차) '26. 8. 10.(월) ~ 11.30.(월)", "2026-11-30"],
+    ["상반기 : 2025. 11. 12. ~ 11. 26. 하반기 : 2026. 5. 18. ~ 6. 2.", "2026-06-02"],
+    ["(26년 1분기) 3.3. ~ 4.1. (2분기) 6.1. ~ 6.30.", "2026-06-30"],
+  ])("uses the latest end of several periods: %s", (deadline, end) => {
+    expect(findDeadlineEnd(deadline)).toBe(end);
+  });
+
+  it.each([
+    "2024. 5. ~ ",
+    "2026. 4월~",
+    "2025.01.20.(월)~지원 대상 인원 마감 시까지",
+    "’26년 1월 ~ 예산 소진 시까지",
     "2023년 8월 예정",
-    "2025/1/10~2025/12/12(또는 예산 소진 시까지)",
-    "'25. 3. 1. ~ 12. 31.",
-    "’25년 1월 ~ 예산 소진 시까지",
-    "(25년 1분기) 3.3. ~ 4.1.",
-  ])("is true for %s", (deadline) => {
-    expect(hasOnlyPastYears(deadline, "2026-12-17")).toBe(true);
-  });
-
-  it.each([
-    "상시신청",
+    "2025년 1월중 모집공고",
+    "상반기 : 2026-01-02~2026-02-13 / 하반기 : 미정",
+    "2026.4.1.~.4.14. / 하반기 8월중 예정",
+    "2026.01.15.~2025.12.15.",
+    "2026.02.30~2026.02.31",
+    "5.1.~5.31.",
     "매년 3월 ~ 4월",
+    "상시신청",
     "퇴소 후 3년 이내",
-    "2026.02.02~2026.06.30",
-    "2023.09.06~2027.07.25",
-    "상반기 : 2025. 11. 12. ~ 11. 26. 하반기 : 2026. 5. 18. ~ 6. 2.",
-    "2025. 12. 1. ~ '26. 1. 31.",
-    "공고 시(2027년 중)",
     "문의 044-300-2025",
-  ])("is false for %s", (deadline) => {
-    expect(hasOnlyPastYears(deadline, "2026-12-17")).toBe(false);
-  });
-
-  it("follows the given date, not a fixed year", () => {
-    expect(hasOnlyPastYears("2026.02.02~2026.06.30", "2027-01-01")).toBe(true);
+  ])("returns null when the end is not clear: %s", (deadline) => {
+    expect(findDeadlineEnd(deadline)).toBeNull();
   });
 });
 
