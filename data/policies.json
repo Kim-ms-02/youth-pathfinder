@@ -195,7 +195,10 @@
         ],
         "description": "복지로에서 본인이 신청하거나 세종시청 청년정책담당관(4층)에 방문",
         "place": "복지로, 세종시청 청년정책담당관",
-        "linkCheck": null
+        "linkCheck": {
+          "result": "ok",
+          "checkedAt": "2026-12-17"
+        }
       },
       "documents": [
         "rent-application",
@@ -258,7 +261,7 @@
         "30세 미만이고 이혼한 사람과 미혼부모도 원가구를 보지 않지만, 혼인 여부를 미혼/기혼으로만 물어 구분하지 못한다.",
         "기숙사·고시원 거주자의 \"거주사실 입증서류\"는 첨부 PDF 구비 서류 표에서 \"임대차계약서 없는 경우\"의 서류다. 임대차계약서를 대신할 뿐 전입신고를 면제한다는 문구는 없어, 기숙사일 때도 전입신고 조건을 그대로 두었다."
       ],
-      "reviewed": false,
+      "reviewed": true,
       "api": {
         "updatedAt": "2026-05-08",
         "textHash": "be1c3aad0ed16c67"
@@ -827,7 +830,10 @@
         ],
         "description": "정부24에서 신청하거나 세종시 주택과 방문",
         "place": "정부24, 세종시 주택과",
-        "linkCheck": null
+        "linkCheck": {
+          "result": "ok",
+          "checkedAt": "2026-12-17"
+        }
       },
       "documents": [
         "guarantee-fee-application",
@@ -857,7 +863,7 @@
         "원문의 \"(반)전세\"를 전세와 반전세로 적었다. 월세라고 답하면 해당 없음이다.",
         "올해 예산이 남았는지 확인하지 못했다."
       ],
-      "reviewed": false,
+      "reviewed": true,
       "api": {
         "updatedAt": "2026-10-22",
         "textHash": "30828ee8f58dd368"
@@ -1021,7 +1027,10 @@
         ],
         "description": "LH청약플러스에서 공고별로 신청",
         "place": "LH청약플러스",
-        "linkCheck": null
+        "linkCheck": {
+          "result": "ok",
+          "checkedAt": "2026-12-17"
+        }
       },
       "documents": [
         "lh-consent-forms",
@@ -1240,7 +1249,10 @@
         ],
         "description": "LH청약플러스에서 공고별로 신청",
         "place": "LH청약플러스",
-        "linkCheck": null
+        "linkCheck": {
+          "result": "ok",
+          "checkedAt": "2026-12-17"
+        }
       },
       "documents": [
         "resident-register",
@@ -1714,7 +1726,10 @@
         ],
         "description": "LH청약플러스에서 공고별로 신청",
         "place": "LH청약플러스",
-        "linkCheck": null
+        "linkCheck": {
+          "result": "ok",
+          "checkedAt": "2026-12-17"
+        }
       },
       "documents": [
         "lh-consent-forms",
