@@ -34,6 +34,17 @@ describe("data/policies.json", () => {
     expect(["1986-12-10", "1986-12-11", "2007-12-10", "2007-12-11"].map(ageOf)).toEqual(["unmet", "met", "met", "unmet"]);
   });
 
+  it("tells a working student the challenge programme is only for the listed groups", () => {
+    const challenge = policies.find(({ id }) => id === "149200005033") as unknown as Policy;
+    const profile = {
+      birth: { earliest: "2002-05-01", latest: "2002-05-01" }, registeredRegion: { sido: "서울특별시", sigungu: null },
+      studentStatus: "enrolled", jobStatus: "over30Hours",
+    };
+    const result = judgePolicy(challenge, profile, { today: "2026-12-18", standards });
+    expect(result.status).toBe("notEligible");
+    expect(result.exceptFor?.map(({ type }) => type)).toEqual(["sensitiveStatus"]);
+  });
+
   it("shows no apply button for the periods that have ended", () => {
     const statusOn = (date: string) =>
       Object.fromEntries(policies.map(({ id, window }) => [id, judgeWindow(window as unknown as PolicyWindow, { date, time: "12:00" }, true)]));

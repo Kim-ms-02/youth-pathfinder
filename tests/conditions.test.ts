@@ -186,3 +186,26 @@ describe("judgePolicy", () => {
     expect(judgePolicy(policy(rule), { maritalStatus: "married" }, context).unknown).toEqual([registered]);
   });
 });
+
+describe("judgePolicy: groups the agent never asks about", () => {
+  const rested = { type: "jobSeekerRegistered", value: true };
+  const group = { type: "sensitiveStatus", oneOf: ["careLeaver"] };
+  const insured = { type: "depositInsured", value: true };
+  const rule = { all: [insured, { any: [rested, group] }] };
+  const judgeRules = (profile: Profile) => judgePolicy({ id: "p", rule }, profile, context);
+
+  it("is not eligible, except for the group, when only the group is left unknown", () => {
+    expect(judgeRules({ depositInsured: true, jobSeekerRegistered: false }))
+      .toEqual({ id: "p", status: "notEligible", unmet: [rested], unknown: [], exceptFor: [group] });
+  });
+
+  it("still needs checking while another condition is unknown", () => {
+    expect(judgeRules({ jobSeekerRegistered: false }).status).toBe("check");
+    expect(judgeRules({ depositInsured: true }).status).toBe("check");
+  });
+
+  it("offers no exception when the group would not help, and needs none when the person is in it", () => {
+    expect(judgeRules({ depositInsured: false, jobSeekerRegistered: false })).not.toHaveProperty("exceptFor");
+    expect(judgeRules({ depositInsured: true, jobSeekerRegistered: false, sensitiveStatus: { careLeaver: true } }).status).toBe("likely");
+  });
+});
