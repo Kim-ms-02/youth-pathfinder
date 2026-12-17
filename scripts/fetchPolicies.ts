@@ -5,10 +5,10 @@
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { API_BASE, readServiceKey, text, todayInKorea, type ApiRow } from "./gov24.ts";
 
 type Purpose = "housing" | "job";
 type Region = "national" | "sejong";
-type ApiRow = Record<string, string | number | null>;
 
 interface Selection {
   id: string;
@@ -31,7 +31,6 @@ interface Snapshot {
 const ROOT = join(import.meta.dirname, "..");
 const OUTPUT = join(ROOT, "data/policies.json");
 const RAW_DIR = join(ROOT, "runs/raw");
-const API_BASE = "https://api.odcloud.kr/api/gov24/v3";
 const LH_RENTAL_NOTICES =
   "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancList.do?mi=1026";
 
@@ -63,12 +62,6 @@ const WATCHED_FIELDS = [
   "지원대상", "선정기준", "지원내용", "신청기한", "신청방법", "구비서류", "온라인신청사이트URL",
 ];
 
-function readServiceKey(): string {
-  const key = process.env.GOV24_SERVICE_KEY?.trim();
-  if (!key) throw new Error("GOV24_SERVICE_KEY is missing in .env.local");
-  return key.includes("%") ? decodeURIComponent(key) : key;
-}
-
 // Errors must not contain the request URL, because it carries the key.
 async function fetchRow(endpoint: string, id: string, key: string): Promise<ApiRow> {
   const url = new URL(`${API_BASE}/${endpoint}`);
@@ -84,18 +77,9 @@ async function fetchRow(endpoint: string, id: string, key: string): Promise<ApiR
   return row;
 }
 
-function text(row: ApiRow, field: string): string | null {
-  const value = String(row[field] ?? "").trim();
-  return value === "" ? null : value;
-}
-
 function hashText(row: ApiRow): string {
   const watched = WATCHED_FIELDS.map((field) => text(row, field));
   return createHash("sha256").update(JSON.stringify(watched)).digest("hex").slice(0, 16);
-}
-
-function todayInKorea(): string {
-  return new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Seoul" }).format(new Date());
 }
 
 function toDraft(selection: Selection, list: ApiRow, detail: ApiRow, today: string): PolicyDraft {
