@@ -1,3 +1,6 @@
+import { judgeAge, type AgeCondition, type AgePerson } from "./age.ts";
+import type { Place } from "./policyList.ts";
+
 export type Verdict = "met" | "unmet" | "unknown";
 
 // An income bracket in won: more than `over`, up to and including `upTo` (null means no upper end).
@@ -43,6 +46,7 @@ export interface MonthRange {
 
 export type Answers = Record<string, string | boolean | readonly string[] | IncomeRange | MonthRange | undefined>;
 
+export const isGroup = (rule: Rule): rule is { all: Rule[] } | { any: Rule[] } => "all" in rule || "any" in rule;
 const isAll = (rule: Rule): rule is { all: Rule[] } => "all" in rule;
 const isAny = (rule: Rule): rule is { any: Rule[] } => "any" in rule;
 
@@ -85,4 +89,194 @@ function judgeMonths({ minMonths, underMonths }: Condition, answer: MonthRange |
   const isLong = answer.from >= limit ? "met" : answer.to !== null && answer.to < limit ? "unmet" : "unknown";
   if (minMonths !== undefined || isLong === "unknown") return isLong;
   return isLong === "met" ? "unmet" : "met";
+}
+
+export interface HouseholdIncome {
+  /** 7 means seven or more. */
+  size: number;
+  monthly: IncomeRange;
+}
+
+export interface SchoolYear {
+  school: "university" | "college";
+  /** Years the course takes. */
+  length: number;
+  year: number;
+}
+
+// What is known about a person. A missing field means nobody has said it yet.
+// Incomes of different people are separate fields because policies differ in whose income they count.
+// Amounts are in won: personal income and sales per year, household income and rent per month.
+export interface Profile extends AgePerson {
+  registeredRegion?: Place;
+  livingRegion?: Place;
+  schoolYear?: SchoolYear;
+  receivingBenefit?: Record<string, boolean>;
+  sensitiveStatus?: Record<string, boolean>;
+  [key: string]: unknown;
+}
+
+export interface IncomeStandards {
+  [table: string]: { byYear: Record<string, { amounts: Record<string, number> }> };
+}
+
+export interface JudgeContext {
+  today: string;
+  standards: IncomeStandards;
+}
+
+export interface Policy {
+  id: string;
+  purposes?: string[];
+  rule: Rule;
+}
+
+export type PolicyStatus = "likely" | "check" | "notEligible";
+
+export interface PolicyResult {
+  id: string;
+  status: PolicyStatus;
+  unmet: Condition[];
+  unknown: Condition[];
+}
+
+const SEJONG = "세종특별자치시";
+const LARGEST_HOUSEHOLD = 7;
+const SCOPED_TYPES = ["householdIncome", "personalIncome", "assets", "carValue", "homeless"];
+const NOT_GRADUATED = ["enrolled", "onLeave", "expectedGraduate"];
+
+// The profile field that answers a condition.
+export function profileKey({ type, scope }: Condition): string {
+  if (type === "age") return "birth";
+  return SCOPED_TYPES.includes(type) ? `${type}.${String(scope)}` : type;
+}
+
+export function listConditions(rule: Rule): Condition[] {
+  if (!isGroup(rule)) return [rule];
+  return (isAll(rule) ? rule.all : rule.any).flatMap(listConditions);
+}
+
+export function judgePolicy(policy: Policy, profile: Profile, context: JudgeContext): PolicyResult {
+  const judge = (condition: Condition) => judgeCondition(condition, profile, context);
+  const verdict = judgeRule(policy.rule, judge);
+  // Follows only the groups that led to the verdict.
+  const causes = (rule: Rule): Condition[] => {
+    if (judgeRule(rule, judge) !== verdict) return [];
+    return isGroup(rule) ? (isAll(rule) ? rule.all : rule.any).flatMap(causes) : [rule];
+  };
+  return {
+    id: policy.id,
+    status: verdict === "met" ? "likely" : verdict === "unmet" ? "notEligible" : "check",
+    unmet: verdict === "unmet" ? causes(policy.rule) : [],
+    unknown: verdict === "unknown" ? causes(policy.rule) : [],
+  };
+}
+
+export function judgeCondition(condition: Condition, profile: Profile, context: JudgeContext): Verdict {
+  const { type } = condition;
+  const answer = profile[profileKey(condition)];
+  switch (type) {
+    case "age":
+      return judgeAge(condition as unknown as AgeCondition, profile, context.today);
+    case "registeredRegion":
+    case "livingRegion":
+      if (condition.value !== "sejong") throw new Error(`${type}: only Sejong is supported`);
+      return answer === undefined ? "unknown" : (answer as Place).sido === SEJONG ? "met" : "unmet";
+    case "householdIncome":
+      return judgeHouseholdIncome(condition, answer as HouseholdIncome | undefined, context);
+    case "personalIncome":
+    case "assets":
+    case "carValue":
+    case "deposit":
+    case "monthlyRent":
+    case "annualSales":
+      return judgeAmount(condition, profile, context);
+    case "homeless":
+      return judgeHomeless(condition, profile);
+    case "receivingBenefit": {
+      const known = (condition.noneOf ?? []).map((benefit) => profile.receivingBenefit?.[benefit]);
+      return known.includes(true) ? "unmet" : known.includes(undefined) ? "unknown" : "met";
+    }
+    case "sensitiveStatus": {
+      const known = (condition.oneOf ?? []).map((status) => profile.sensitiveStatus?.[status]);
+      return known.includes(true) ? "met" : known.includes(undefined) ? "unknown" : "unmet";
+    }
+    case "schoolYear":
+      return judgeSchoolYear(condition, profile);
+    case "timeSinceGraduation":
+      if (condition["maxYears"] !== 2) throw new Error("timeSinceGraduation: only two years is supported");
+      if (answer !== undefined) return answer === "within2Years" ? "met" : "unmet";
+      return NOT_GRADUATED.includes(String(profile["studentStatus"])) ? "unmet" : "unknown";
+    default:
+      return judgeAnswer(condition, profile as Answers);
+  }
+}
+
+// Returns null when the amount is not settled, for example when the notice gives no standard year.
+export function amountLimits(condition: Condition, { standards }: JudgeContext, size?: number): IncomeLimit[] | null {
+  const { type, max, maxExclusive, minExclusive, period } = condition;
+  if (type !== "householdIncome") {
+    // People answer with yearly income, so monthly limits are compared as twelve months.
+    const months = period === "month" ? 12 : 1;
+    const limits: IncomeLimit[] = [];
+    if (typeof minExclusive === "number") limits.push({ min: minExclusive * months });
+    if (typeof maxExclusive === "number") limits.push({ max: maxExclusive * months - 1 });
+    if (typeof max === "number") limits.push({ max: max * months });
+    if (limits.length === 0) throw new Error(`${type}: no limit`);
+    return limits;
+  }
+  const amount = standards[String(condition["table"])]?.byYear[String(condition["standardYear"])]?.amounts[String(size)];
+  if (amount === undefined) return null;
+  const { maxPercent, minPercent, maxPercentBySize, deduction } = condition as unknown as {
+    maxPercent?: number; minPercent?: number; maxPercentBySize?: Record<string, number>; deduction?: { percent: number };
+  };
+  const percentOf = (percent: number) => Math.round((amount * percent) / 100);
+  const deducted = deduction ? { deductionPercent: deduction.percent } : {};
+  if (minPercent !== undefined) return [{ min: percentOf(minPercent), ...deducted }];
+  if (maxPercent === undefined) throw new Error("householdIncome: no limit");
+  return [{ max: percentOf(maxPercentBySize?.[String(size)] ?? maxPercent), ...deducted }];
+}
+
+function judgeHouseholdIncome(condition: Condition, answer: HouseholdIncome | undefined, context: JudgeContext): Verdict {
+  const limit = answer && amountLimits(condition, context, answer.size)?.[0];
+  if (!limit) return "unknown";
+  const verdict = compareIncome(answer.monthly, limit);
+  // The limit for eight people is higher than the one for seven.
+  if (answer.size >= LARGEST_HOUSEHOLD && verdict === ("max" in limit ? "unmet" : "met")) return "unknown";
+  return verdict;
+}
+
+function judgeAmount(condition: Condition, profile: Profile, context: JudgeContext): Verdict {
+  const { type, scope } = condition;
+  const compare = (key: string): Verdict => {
+    const range = profile[key] as IncomeRange | undefined;
+    if (!range) return "unknown";
+    const verdicts = (amountLimits(condition, context) ?? []).map((limit) => compareIncome(range, limit));
+    return verdicts.includes("unmet") ? "unmet" : verdicts.includes("unknown") ? "unknown" : "met";
+  };
+  const self = `${type}.self`;
+  if (scope === "couple" && profile["maritalStatus"] === "single") return compare(self);
+  const verdict = compare(profileKey(condition));
+  // One person's income or car already counts in full. Assets do not, because others may bring debts.
+  if (verdict === "unknown" && scope !== "self" && type !== "assets" && compare(self) === "unmet") return "unmet";
+  return verdict;
+}
+
+function judgeHomeless({ scope }: Condition, profile: Profile): Verdict {
+  const self = profile["homeless.self"];
+  const household = profile["homeless.household"];
+  if (household === true) return "met";
+  if (scope === "self") return self === undefined ? "unknown" : self ? "met" : "unmet";
+  return household === false || self === false ? "unmet" : "unknown";
+}
+
+function judgeSchoolYear(condition: Condition, { studentStatus, schoolYear }: Profile): Verdict {
+  if (studentStatus === "graduated" || studentStatus === "none") return "unmet";
+  if (!schoolYear) return "unknown";
+  const { minYear, maxYearsLeft } = condition as unknown as { minYear?: Record<string, number>; maxYearsLeft?: number };
+  if (minYear) return schoolYear.year >= (minYear[schoolYear.school] ?? Infinity) ? "met" : "unmet";
+  if (maxYearsLeft === undefined) throw new Error("schoolYear: no limit");
+  // Between this and one year more is left, depending on how much of this school year has passed.
+  const left = schoolYear.length - schoolYear.year;
+  return left < maxYearsLeft ? "met" : left > maxYearsLeft ? "unmet" : "unknown";
 }
