@@ -1,0 +1,66 @@
+{
+  "medianIncome": {
+    "label": "기준 중위소득",
+    "unit": "원/월",
+    "byYear": {
+      "2026": {
+        "amounts": {
+          "1": 2564238,
+          "2": 4199292,
+          "3": 5359036,
+          "4": 6494738,
+          "5": 7556719,
+          "6": 8555952,
+          "7": 9515150
+        },
+        "notice": null,
+        "sources": [
+          "https://www.mohw.go.kr/menu.es?mid=a10708010900",
+          "https://www.bokjiro.go.kr/ssis-tbu/cms/pc/news/promotion/1308418_1118.html"
+        ],
+        "checkedAt": "2026-12-17",
+        "reviewed": true
+      },
+      "2027": {
+        "amounts": {
+          "1": 2736042,
+          "2": 4480645,
+          "3": 5718091,
+          "4": 6929885,
+          "5": 8063019,
+          "6": 9129201,
+          "7": 10152665
+        },
+        "notice": "보건복지부고시 제2026-157호(2026-07-29, 시행 2027-01-01)",
+        "sources": [
+          "https://www.mohw.go.kr/menu.es?mid=a10708010900",
+          "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000283464"
+        ],
+        "checkedAt": "2026-12-17",
+        "reviewed": true
+      }
+    }
+  },
+  "urbanWorkerIncome": {
+    "label": "전년도 도시근로자 가구원수별 가구당 월평균소득",
+    "unit": "원/월",
+    "byYear": {
+      "2026": {
+        "amounts": {
+          "1": 3813363,
+          "2": 5866270,
+          "3": 8168429,
+          "4": 8802202,
+          "5": 9326985,
+          "6": 9906263
+        },
+        "notice": null,
+        "sources": [
+          "https://www.i-sh.co.kr/app/lay2/S48T1587C589/contents.do/"
+        ],
+        "checkedAt": "2026-12-17",
+        "reviewed": false
+      }
+    }
+  }
+}
