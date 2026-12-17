@@ -2724,62 +2724,48 @@
                 "sourceUrl": "https://www.4242.or.kr/sub0506/view/id/2515"
               },
               {
-                "any": [
-                  {
-                    "all": [
-                      {
-                        "type": "age",
-                        "basis": {
-                          "kind": "applicationDate"
-                        },
-                        "min": 35,
-                        "max": 39,
-                        "military": null,
-                        "quote": "취(창)업·교육·직업훈련 참여 이력이 없는 만35~39세 구직단념청년(세종시 청년기본 조례상 청년 나이)",
-                        "sourceUrl": "https://www.4242.or.kr/sub0506/view/id/2515"
-                      },
-                      {
-                        "type": "inactivePeriod",
-                        "minMonths": 3,
-                        "quote": "사업 신청일 이전 3개월 이상 취(창)업·교육·직업훈련 참여 이력이 없는",
-                        "sourceUrl": "https://www.4242.or.kr/sub0506/view/id/2515"
-                      }
-                    ]
-                  },
-                  {
-                    "all": [
-                      {
-                        "type": "age",
-                        "basis": {
-                          "kind": "applicationDate"
-                        },
-                        "min": 18,
-                        "max": 39,
-                        "military": null,
-                        "quote": "만 18~39세 청년",
-                        "sourceUrl": "https://www.4242.or.kr/sub0506/view/id/2515"
-                      },
-                      {
-                        "type": "jobStatus",
-                        "oneOf": [
-                          "under30Hours"
-                        ],
-                        "quote": "생계형 아르바이트(주 30시간 미만) 근로 청년",
-                        "sourceUrl": "https://www.4242.or.kr/sub0506/view/id/2515"
-                      },
-                      {
-                        "type": "personalIncome",
-                        "scope": "self",
-                        "period": "month",
-                        "max": 1400000,
-                        "quote": "월 소득이 최저임금 기준 주 30시간 환산액(2026년 기준 약 140만원) 이하인 경우",
-                        "sourceUrl": "https://www.4242.or.kr/sub0506/view/id/2515"
-                      }
-                    ]
-                  }
-                ]
+                "type": "age",
+                "basis": {
+                  "kind": "applicationDate"
+                },
+                "min": 18,
+                "max": 34,
+                "military": {
+                  "kind": "subtract",
+                  "maxYears": 5
+                },
+                "quote": "만 18~39세 청년",
+                "sourceUrl": "https://www.4242.or.kr/sub0506/view/id/2515"
+              },
+              {
+                "type": "jobStatus",
+                "oneOf": [
+                  "under30Hours"
+                ],
+                "quote": "생계형 아르바이트(주 30시간 미만) 근로 청년",
+                "sourceUrl": "https://www.4242.or.kr/sub0506/view/id/2515"
+              },
+              {
+                "type": "personalIncome",
+                "scope": "self",
+                "period": "month",
+                "max": 1400000,
+                "quote": "월 소득이 최저임금 기준 주 30시간 환산액(2026년 기준 약 140만원) 이하인 경우",
+                "sourceUrl": "https://www.4242.or.kr/sub0506/view/id/2515"
               }
             ]
+          },
+          {
+            "type": "age",
+            "basis": {
+              "kind": "applicationDate"
+            },
+            "min": 35,
+            "max": 39,
+            "military": null,
+            "unclear": true,
+            "quote": "취(창)업·교육·직업훈련 참여 이력이 없는 만35~39세 구직단념청년(세종시 청년기본 조례상 청년 나이)",
+            "sourceUrl": "https://www.4242.or.kr/sub0506/view/id/2515"
           }
         ]
       },
@@ -2846,7 +2832,8 @@
       ],
       "notes": [
         "API는 \"상시신청\"이지만 세종청년센터의 2026년 모집은 11월 16일에 끝났고 \"모집완료\"로 표시돼 있다. 공고문에는 \"2026. 4. 20. ~상시모집\"이라고 적혀 있어 게시판의 기간을 따랐다.",
-        "\"지역특화\"는 세종 청년만 되는지 공고에 딱 잘라 적혀 있지 않다. 세종시 청년기본조례를 근거로 들어 세종 주민등록으로 정리했다. 확인이 필요하다.",
+        "만 35~39세는 \"지역특화\"로만 참여할 수 있는데, 세종에 주민등록이 있어야 하는지 공고에 분명히 적혀 있지 않다. 그래서 만 35~39세는 충족도 미충족도 아닌 모름으로 판정한다. 공고에는 3개월 이상 취업·교육·훈련을 쉰 사람이라는 조건도 있다.",
+        "만 34세 이하 아르바이트 청년도 \"지역특화\"라서 세종에 주민등록이 있는 사람만 넣었다.",
         "지역특화 중 유관기관 추천을 받은 청년과, 3개월 이상 쉰 청년 가운데 시가 필요하다고 인정한 청년은 사용자가 미리 알 수 없어 넣지 않았다.",
         "고등학교를 졸업하고 진학하지 않은 사람 등은 6개월을 쉬지 않았어도 참여할 수 있다. 이 예외는 판정에 넣지 않았다.",
         "아르바이트 청년은 월 소득 \"약 140만 원\" 이하라고만 적혀 있어 140만 원으로 두었다. 근로계약서와 최근 3개월 임금 자료도 내야 한다."
