@@ -712,61 +712,86 @@
               {
                 "all": [
                   {
-                    "type": "age",
-                    "basis": {
-                      "kind": "applicationDate"
-                    },
-                    "min": 19,
-                    "max": 39,
-                    "military": null,
-                    "quote": "청년: 만 19~39세",
+                    "type": "maritalStatus",
+                    "oneOf": [
+                      "single"
+                    ],
+                    "quote": "연소득 청년(5천만원), 청년 외*(6천만원), 신혼부부**(7.5천만원) 이하",
                     "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000130886Tt5qY7b"
                   },
                   {
-                    "type": "personalIncome",
-                    "scope": "self",
-                    "max": 50000000,
-                    "quote": "연소득 청년(5천만원), 청년 외*(6천만원), 신혼부부**(7.5천만원) 이하",
-                    "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000130886Tt5qY7b"
+                    "any": [
+                      {
+                        "all": [
+                          {
+                            "type": "age",
+                            "basis": {
+                              "kind": "applicationDate"
+                            },
+                            "min": 19,
+                            "max": 39,
+                            "military": null,
+                            "quote": "청년: 만 19~39세",
+                            "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000130886Tt5qY7b"
+                          },
+                          {
+                            "type": "personalIncome",
+                            "scope": "self",
+                            "max": 50000000,
+                            "quote": "연소득 청년(5천만원), 청년 외*(6천만원), 신혼부부**(7.5천만원) 이하",
+                            "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000130886Tt5qY7b"
+                          }
+                        ]
+                      },
+                      {
+                        "all": [
+                          {
+                            "any": [
+                              {
+                                "type": "age",
+                                "basis": {
+                                  "kind": "applicationDate"
+                                },
+                                "min": null,
+                                "max": 18,
+                                "military": null,
+                                "quote": "청년: 만 19~39세",
+                                "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000130886Tt5qY7b"
+                              },
+                              {
+                                "type": "age",
+                                "basis": {
+                                  "kind": "applicationDate"
+                                },
+                                "min": 40,
+                                "max": null,
+                                "military": null,
+                                "quote": "청년: 만 19~39세",
+                                "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000130886Tt5qY7b"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "personalIncome",
+                            "scope": "self",
+                            "max": 60000000,
+                            "quote": "연소득 청년(5천만원), 청년 외*(6천만원), 신혼부부**(7.5천만원) 이하",
+                            "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000130886Tt5qY7b"
+                          }
+                        ]
+                      }
+                    ]
                   }
                 ]
               },
               {
-                "all": [
-                  {
-                    "any": [
-                      {
-                        "type": "age",
-                        "basis": {
-                          "kind": "applicationDate"
-                        },
-                        "min": null,
-                        "max": 18,
-                        "military": null,
-                        "quote": "청년: 만 19~39세",
-                        "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000130886Tt5qY7b"
-                      },
-                      {
-                        "type": "age",
-                        "basis": {
-                          "kind": "applicationDate"
-                        },
-                        "min": 40,
-                        "max": null,
-                        "military": null,
-                        "quote": "청년: 만 19~39세",
-                        "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000130886Tt5qY7b"
-                      }
-                    ]
-                  },
-                  {
-                    "type": "personalIncome",
-                    "scope": "self",
-                    "max": 60000000,
-                    "quote": "연소득 청년(5천만원), 청년 외*(6천만원), 신혼부부**(7.5천만원) 이하",
-                    "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000130886Tt5qY7b"
-                  }
-                ]
+                "type": "maritalStatus",
+                "oneOf": [
+                  "married"
+                ],
+                "quote": "연소득 청년(5천만원), 청년 외*(6천만원), 신혼부부**(7.5천만원) 이하",
+                "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000130886Tt5qY7b",
+                "unclear": true
               }
             ]
           }
@@ -828,7 +853,7 @@
       ],
       "notes": [
         "2026년 세종시 공고를 고시/공고, 공지사항, 열린광장, 보도자료에서 찾았으나 없었다(2026-12-17). 주택과의 2025-05-23 공고와 API 원문(2026-10-22 수정)을 근거로 했고, 겹치는 조건은 서로 같다.",
-        "청년(만 19~39세)은 연소득 5천만 원, 그 외 나이는 6천만 원 이하로 정리했다. 공고에 나이 기준일이 없어 신청일로 보았다. 신혼부부(합산 7,500만 원)의 높은 한도는 넣지 않았다.",
+        "미혼이면 청년(만 19~39세)은 연소득 5천만 원, 그 외 나이는 6천만 원 이하로 정리했다. 공고에 나이 기준일이 없어 신청일로 보았다. 신혼부부(혼인신고 7년 이내)는 7,500만 원 이하지만 부부 소득과 혼인신고일을 묻지 않으므로, 기혼이면 소득과 나이에 상관없이 이 조건을 모름으로 둔다.",
         "원문의 \"(반)전세\"를 전세와 반전세로 적었다. 월세라고 답하면 해당 없음이다.",
         "올해 예산이 남았는지 확인하지 못했다."
       ],
