@@ -11,7 +11,8 @@
     "build": "next build",
     "start": "next start",
     "test": "vitest run --passWithNoTests",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "fetch-policies": "node --env-file=.env.local scripts/fetchPolicies.ts"
   },
   "dependencies": {
     "next": "16.5.3",

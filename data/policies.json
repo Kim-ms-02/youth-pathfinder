@@ -1,0 +1,670 @@
+{
+  "snapshotDate": "2026-12-17",
+  "policies": [
+    {
+      "id": "161300000099",
+      "name": "청년월세 지원",
+      "agency": "국토교통부",
+      "summary": "만19세 ～ 34세 독립거주 무주택 청년에게 월 최대 20만원 임차료 지원",
+      "purposes": [
+        "housing"
+      ],
+      "region": "national",
+      "rule": null,
+      "checkBeforeApply": null,
+      "window": null,
+      "apply": {
+        "url": "http://www.bokjiro.go.kr",
+        "methods": null,
+        "description": null,
+        "place": null,
+        "linkCheck": null
+      },
+      "documents": null,
+      "exclusiveWith": null,
+      "sources": [
+        {
+          "type": "api",
+          "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=805687&bnefType=all&svcId=161300000099",
+          "checkedAt": "2026-12-17"
+        }
+      ],
+      "notes": [],
+      "reviewed": false,
+      "api": {
+        "updatedAt": "2026-05-08",
+        "textHash": "be1c3aad0ed16c67"
+      }
+    },
+    {
+      "id": "999000000025",
+      "name": "주거안정 월세대출",
+      "agency": "국토교통부",
+      "summary": "일반형 및 우대형 저소득 임차가구를 대상으로 연 960만원 한도로 월세대출 지원",
+      "purposes": [
+        "housing"
+      ],
+      "region": "national",
+      "rule": null,
+      "checkBeforeApply": null,
+      "window": null,
+      "apply": {
+        "url": "https://enhuf.molit.go.kr",
+        "methods": null,
+        "description": null,
+        "place": null,
+        "linkCheck": null
+      },
+      "documents": null,
+      "exclusiveWith": null,
+      "sources": [
+        {
+          "type": "api",
+          "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999077&bnefType=all&svcId=999000000025",
+          "checkedAt": "2026-12-17"
+        }
+      ],
+      "notes": [],
+      "reviewed": false,
+      "api": {
+        "updatedAt": "2026-05-08",
+        "textHash": "6312177ea76b0e7d"
+      }
+    },
+    {
+      "id": "161300000076",
+      "name": "버팀목전세자금대출",
+      "agency": "국토교통부",
+      "summary": "무주택 근로자 및 서민을 위해 임차보증금의 70% 내외, 저렴한 금리로 전세자금 대출 지원",
+      "purposes": [
+        "housing"
+      ],
+      "region": "national",
+      "rule": null,
+      "checkBeforeApply": null,
+      "window": null,
+      "apply": {
+        "url": "https://enhuf.molit.go.kr",
+        "methods": null,
+        "description": null,
+        "place": null,
+        "linkCheck": null
+      },
+      "documents": null,
+      "exclusiveWith": null,
+      "sources": [
+        {
+          "type": "api",
+          "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=739245&bnefType=all&svcId=161300000076",
+          "checkedAt": "2026-12-17"
+        }
+      ],
+      "notes": [],
+      "reviewed": false,
+      "api": {
+        "updatedAt": "2026-05-08",
+        "textHash": "5602d178ccca39fb"
+      }
+    },
+    {
+      "id": "569000000375",
+      "name": "세종 전세보증금반환보증 보증료 지원",
+      "agency": "세종특별자치시",
+      "summary": "실제 납부한 전세보증금반환보증 보증료 지원(최대 40만원)",
+      "purposes": [
+        "housing"
+      ],
+      "region": "sejong",
+      "rule": null,
+      "checkBeforeApply": null,
+      "window": null,
+      "apply": {
+        "url": null,
+        "methods": null,
+        "description": null,
+        "place": null,
+        "linkCheck": null
+      },
+      "documents": null,
+      "exclusiveWith": null,
+      "sources": [
+        {
+          "type": "api",
+          "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2108201&bnefType=all&svcId=569000000375",
+          "checkedAt": "2026-12-17"
+        }
+      ],
+      "notes": [],
+      "reviewed": false,
+      "api": {
+        "updatedAt": "2026-10-22",
+        "textHash": "30828ee8f58dd368"
+      }
+    },
+    {
+      "id": "999000000026",
+      "name": "행복주택 공급",
+      "agency": "국토교통부",
+      "summary": "청년, 신혼부부 등 젊은 사회계층에게 저렴한 조건으로 직주근접의 공공임대주택 제공",
+      "purposes": [
+        "housing"
+      ],
+      "region": "national",
+      "rule": null,
+      "checkBeforeApply": null,
+      "window": null,
+      "apply": {
+        "url": "http://myhome.go.kr",
+        "methods": null,
+        "description": null,
+        "place": null,
+        "linkCheck": null
+      },
+      "documents": null,
+      "exclusiveWith": null,
+      "sources": [
+        {
+          "type": "api",
+          "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999079&bnefType=all&svcId=999000000026",
+          "checkedAt": "2026-12-17"
+        }
+      ],
+      "notes": [],
+      "reviewed": false,
+      "api": {
+        "updatedAt": "2026-05-08",
+        "textHash": "c3fc8e2025b8213e"
+      }
+    },
+    {
+      "id": "999000000021",
+      "name": "기존주택 매입임대주택 지원사업",
+      "agency": "국토교통부",
+      "summary": "저소득층을 대상으로 공공사업자가 주택을 매입하여 임대 지원",
+      "purposes": [
+        "housing"
+      ],
+      "region": "national",
+      "rule": null,
+      "checkBeforeApply": null,
+      "window": null,
+      "apply": {
+        "url": "https://apply.lh.or.kr/",
+        "methods": null,
+        "description": null,
+        "place": null,
+        "linkCheck": null
+      },
+      "documents": null,
+      "exclusiveWith": null,
+      "sources": [
+        {
+          "type": "api",
+          "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999069&bnefType=all&svcId=999000000021",
+          "checkedAt": "2026-12-17"
+        }
+      ],
+      "notes": [],
+      "reviewed": false,
+      "api": {
+        "updatedAt": "2026-04-21",
+        "textHash": "2f3369af348fcb28"
+      }
+    },
+    {
+      "id": "999000000022",
+      "name": "기존주택 전세임대주택 지원사업",
+      "agency": "국토교통부",
+      "summary": "일정요건의 저소득층 등을 위해 공공사업자가 주택소유자와 전세계약 체결 후 재임대하는 사업",
+      "purposes": [
+        "housing"
+      ],
+      "region": "national",
+      "rule": null,
+      "checkBeforeApply": null,
+      "window": null,
+      "apply": {
+        "url": "https://apply.lh.or.kr/",
+        "methods": null,
+        "description": null,
+        "place": null,
+        "linkCheck": null
+      },
+      "documents": null,
+      "exclusiveWith": null,
+      "sources": [
+        {
+          "type": "api",
+          "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999070&bnefType=all&svcId=999000000022",
+          "checkedAt": "2026-12-17"
+        }
+      ],
+      "notes": [],
+      "reviewed": false,
+      "api": {
+        "updatedAt": "2026-09-03",
+        "textHash": "e63bb09cd794b7e9"
+      }
+    },
+    {
+      "id": "161300000088",
+      "name": "청년주택드림 청약통장",
+      "agency": "국토교통부",
+      "summary": "저소득 무주택 청년 대상으로 청약통장에 우대금리 및 비과세 혜택 제공",
+      "purposes": [
+        "housing"
+      ],
+      "region": "national",
+      "rule": null,
+      "checkBeforeApply": null,
+      "window": null,
+      "apply": {
+        "url": null,
+        "methods": null,
+        "description": null,
+        "place": null,
+        "linkCheck": null
+      },
+      "documents": null,
+      "exclusiveWith": null,
+      "sources": [
+        {
+          "type": "api",
+          "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999078&bnefType=all&svcId=161300000088",
+          "checkedAt": "2026-12-17"
+        }
+      ],
+      "notes": [],
+      "reviewed": false,
+      "api": {
+        "updatedAt": "2026-05-08",
+        "textHash": "81f6a685bc19776f"
+      }
+    },
+    {
+      "id": "161300000101",
+      "name": "통합공공임대주택 공급",
+      "agency": "국토교통부",
+      "summary": "입주자격·임대료 체계 등 제도전반을 수요자 관점에서 개선한 공공임대주택",
+      "purposes": [
+        "housing"
+      ],
+      "region": "national",
+      "rule": null,
+      "checkBeforeApply": null,
+      "window": null,
+      "apply": {
+        "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancList.do?mi=1026",
+        "methods": null,
+        "description": null,
+        "place": null,
+        "linkCheck": null
+      },
+      "documents": null,
+      "exclusiveWith": null,
+      "sources": [
+        {
+          "type": "api",
+          "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2103502&bnefType=all&svcId=161300000101",
+          "checkedAt": "2026-12-17"
+        }
+      ],
+      "notes": [],
+      "reviewed": false,
+      "api": {
+        "updatedAt": "2026-05-08",
+        "textHash": "87cbdf39d12d6bdf"
+      }
+    },
+    {
+      "id": "569000000390",
+      "name": "세종시 청년 구직활동비 지원",
+      "agency": "세종특별자치시",
+      "summary": "월 50만원씩 최대 6개월 간 지원(총 300만원)",
+      "purposes": [
+        "job"
+      ],
+      "region": "sejong",
+      "rule": null,
+      "checkBeforeApply": null,
+      "window": null,
+      "apply": {
+        "url": "https://www.jobaram.com/",
+        "methods": null,
+        "description": null,
+        "place": null,
+        "linkCheck": null
+      },
+      "documents": null,
+      "exclusiveWith": null,
+      "sources": [
+        {
+          "type": "api",
+          "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2128546&bnefType=all&svcId=569000000390",
+          "checkedAt": "2026-12-17"
+        }
+      ],
+      "notes": [],
+      "reviewed": false,
+      "api": {
+        "updatedAt": "2026-12-03",
+        "textHash": "703b1e944102a571"
+      }
+    },
+    {
+      "id": "569000000391",
+      "name": "세종시 정장대여 지원",
+      "agency": "세종특별자치시",
+      "summary": "현장 방문 면접 정장 대여(정장대여실 운영)",
+      "purposes": [
+        "job"
+      ],
+      "region": "sejong",
+      "rule": null,
+      "checkBeforeApply": null,
+      "window": null,
+      "apply": {
+        "url": "http://www.jobaram.com",
+        "methods": null,
+        "description": null,
+        "place": null,
+        "linkCheck": null
+      },
+      "documents": null,
+      "exclusiveWith": null,
+      "sources": [
+        {
+          "type": "api",
+          "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2128547&bnefType=all&svcId=569000000391",
+          "checkedAt": "2026-12-17"
+        }
+      ],
+      "notes": [],
+      "reviewed": false,
+      "api": {
+        "updatedAt": "2026-11-10",
+        "textHash": "ad4d9d93835bdde3"
+      }
+    },
+    {
+      "id": "569000000346",
+      "name": "세종시 청년 행정인턴",
+      "agency": "세종특별자치시",
+      "summary": "시정에 대한 이해도를 제고하고 행정업무 체험기회 제공을 통해 청년의 취업역량 강화",
+      "purposes": [
+        "job"
+      ],
+      "region": "sejong",
+      "rule": null,
+      "checkBeforeApply": null,
+      "window": null,
+      "apply": {
+        "url": "https://www.sejong.go.kr",
+        "methods": null,
+        "description": null,
+        "place": null,
+        "linkCheck": null
+      },
+      "documents": null,
+      "exclusiveWith": null,
+      "sources": [
+        {
+          "type": "api",
+          "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1003137&bnefType=all&svcId=569000000346",
+          "checkedAt": "2026-12-17"
+        }
+      ],
+      "notes": [],
+      "reviewed": false,
+      "api": {
+        "updatedAt": "2026-12-11",
+        "textHash": "ed5c08862e1af380"
+      }
+    },
+    {
+      "id": "149200005007",
+      "name": "국민취업지원제도",
+      "agency": "고용노동부",
+      "summary": "직업훈련, 일경험, 복지 프로그램 연계 등 취업지원서비스 제공 및 생계안정 지원",
+      "purposes": [
+        "job"
+      ],
+      "region": "national",
+      "rule": null,
+      "checkBeforeApply": null,
+      "window": null,
+      "apply": {
+        "url": "https://www.work24.go.kr",
+        "methods": null,
+        "description": null,
+        "place": null,
+        "linkCheck": null
+      },
+      "documents": null,
+      "exclusiveWith": null,
+      "sources": [
+        {
+          "type": "api",
+          "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=797786&bnefType=all&svcId=149200005007",
+          "checkedAt": "2026-12-17"
+        }
+      ],
+      "notes": [],
+      "reviewed": false,
+      "api": {
+        "updatedAt": "2026-10-29",
+        "textHash": "f052431d3a9a6c5a"
+      }
+    },
+    {
+      "id": "149200000026",
+      "name": "국민내일배움카드",
+      "agency": "고용노동부",
+      "summary": "직업훈련을 희망하는 국민에게 직업능력개발훈련비와 훈련장려금 지원",
+      "purposes": [
+        "job"
+      ],
+      "region": "national",
+      "rule": null,
+      "checkBeforeApply": null,
+      "window": null,
+      "apply": {
+        "url": "https://www.work24.go.kr",
+        "methods": null,
+        "description": null,
+        "place": null,
+        "linkCheck": null
+      },
+      "documents": null,
+      "exclusiveWith": null,
+      "sources": [
+        {
+          "type": "api",
+          "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=754680&bnefType=all&svcId=149200000026",
+          "checkedAt": "2026-12-17"
+        }
+      ],
+      "notes": [],
+      "reviewed": false,
+      "api": {
+        "updatedAt": "2026-11-04",
+        "textHash": "7b28426a99db609d"
+      }
+    },
+    {
+      "id": "149200005006",
+      "name": "청년 일경험 지원",
+      "agency": "고용노동부",
+      "summary": "실무 중심의 다양한 일경험 프로그램 제공을 통해 청년의 직무탐색 및 직무역량 강화 지원",
+      "purposes": [
+        "job"
+      ],
+      "region": "national",
+      "rule": null,
+      "checkBeforeApply": null,
+      "window": null,
+      "apply": {
+        "url": "https://yw.work24.go.kr",
+        "methods": null,
+        "description": null,
+        "place": null,
+        "linkCheck": null
+      },
+      "documents": null,
+      "exclusiveWith": null,
+      "sources": [
+        {
+          "type": "api",
+          "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=797590&bnefType=all&svcId=149200005006",
+          "checkedAt": "2026-12-17"
+        }
+      ],
+      "notes": [],
+      "reviewed": false,
+      "api": {
+        "updatedAt": "2026-11-05",
+        "textHash": "90d9e895bd6a9afb"
+      }
+    },
+    {
+      "id": "149200005023",
+      "name": "청년 국가기술자격시험 응시료 지원",
+      "agency": "고용노동부",
+      "summary": "만34세 이하 청년 대상 한국산업인력공단이 시행하는 국가기술자격시험 응시료 50%지원",
+      "purposes": [
+        "job"
+      ],
+      "region": "national",
+      "rule": null,
+      "checkBeforeApply": null,
+      "window": null,
+      "apply": {
+        "url": "http://www.q-net.or.kr",
+        "methods": null,
+        "description": null,
+        "place": null,
+        "linkCheck": null
+      },
+      "documents": null,
+      "exclusiveWith": null,
+      "sources": [
+        {
+          "type": "api",
+          "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2116314&bnefType=all&svcId=149200005023",
+          "checkedAt": "2026-12-17"
+        }
+      ],
+      "notes": [],
+      "reviewed": false,
+      "api": {
+        "updatedAt": "2026-10-29",
+        "textHash": "069e49fd84f90147"
+      }
+    },
+    {
+      "id": "149200005033",
+      "name": "청년도전지원사업 안내",
+      "agency": "고용노동부",
+      "summary": "구직단념청년에게 맞춤형프로그램을 제공하여 청년의 구직의욕 고취, 노동시장 참여 및 취업지원",
+      "purposes": [
+        "job"
+      ],
+      "region": "national",
+      "rule": null,
+      "checkBeforeApply": null,
+      "window": null,
+      "apply": {
+        "url": "https://www.work24.go.kr",
+        "methods": null,
+        "description": null,
+        "place": null,
+        "linkCheck": null
+      },
+      "documents": null,
+      "exclusiveWith": null,
+      "sources": [
+        {
+          "type": "api",
+          "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2149937&bnefType=all&svcId=149200005033",
+          "checkedAt": "2026-12-17"
+        }
+      ],
+      "notes": [],
+      "reviewed": false,
+      "api": {
+        "updatedAt": "2026-11-13",
+        "textHash": "c44cc283e210f30f"
+      }
+    },
+    {
+      "id": "174100000088",
+      "name": "구직자 도약보장 패키지",
+      "agency": "고용노동부",
+      "summary": "일대일(1:1) 심층상담을 통한 맞춤형 취업지원 서비스 제공",
+      "purposes": [
+        "job"
+      ],
+      "region": "national",
+      "rule": null,
+      "checkBeforeApply": null,
+      "window": null,
+      "apply": {
+        "url": null,
+        "methods": null,
+        "description": null,
+        "place": null,
+        "linkCheck": null
+      },
+      "documents": null,
+      "exclusiveWith": null,
+      "sources": [
+        {
+          "type": "api",
+          "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2128278&bnefType=all&svcId=174100000088",
+          "checkedAt": "2026-12-17"
+        }
+      ],
+      "notes": [],
+      "reviewed": false,
+      "api": {
+        "updatedAt": "2026-10-30",
+        "textHash": "2e460673fb5d5185"
+      }
+    },
+    {
+      "id": "134200000046",
+      "name": "중소기업 취업연계 장학금 (희망사다리Ⅰ유형)",
+      "agency": "교육부",
+      "summary": "중소중견기업 취창업을 희망하는 대학생에게 학기당 등록금 전액 지원",
+      "purposes": [
+        "job"
+      ],
+      "region": "national",
+      "rule": null,
+      "checkBeforeApply": null,
+      "window": null,
+      "apply": {
+        "url": "http://www.kosaf.go.kr",
+        "methods": null,
+        "description": null,
+        "place": null,
+        "linkCheck": null
+      },
+      "documents": null,
+      "exclusiveWith": null,
+      "sources": [
+        {
+          "type": "api",
+          "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=762662&bnefType=all&svcId=134200000046",
+          "checkedAt": "2026-12-17"
+        }
+      ],
+      "notes": [],
+      "reviewed": false,
+      "api": {
+        "updatedAt": "2026-07-29",
+        "textHash": "2d7622e029a4259f"
+      }
+    }
+  ]
+}
