@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import documentFile from "../data/documents.json";
 import standards from "../data/income-standards.json";
 import policyFile from "../data/policies.json";
-import { isGroup, judgePolicy, listConditions, type Policy } from "../src/lib/policy/eligibility";
+import { isGroup, judgeCondition, judgePolicy, judgeRule, listConditions, type Policy } from "../src/lib/policy/eligibility";
 import { judgeWindow, type PolicyWindow } from "../src/lib/policy/window";
 
 const policies = policyFile.policies;
@@ -22,6 +22,16 @@ describe("data/policies.json", () => {
       expect(policies.find((other) => other.id === id)?.exclusiveWith.map((back) => back.id)).toContain(policy.id);
     }
     expect(judgePolicy(policy as unknown as Policy, {}, { today: "2026-12-18", standards }).status).toBe("check");
+  });
+
+  it("uses the notice date of the open LH purchased rental notice for ages", () => {
+    const housing = policies.find(({ id }) => id === "999000000021") as unknown as Policy;
+    const ageOf = (birth: string) =>
+      judgeRule(housing.rule, (condition) =>
+        condition.type === "age" ? judgeCondition(condition, { birth: { earliest: birth, latest: birth } }, { today: "2026-12-18", standards })
+          : condition.type === "studentStatus" || condition.type === "timeSinceGraduation" ? "unmet" : "met");
+    // The notice itself says 1986.12.11. ~ 2007.12.10.
+    expect(["1986-12-10", "1986-12-11", "2007-12-10", "2007-12-11"].map(ageOf)).toEqual(["unmet", "met", "met", "unmet"]);
   });
 
   it("shows no apply button for the periods that have ended", () => {

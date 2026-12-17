@@ -68,6 +68,23 @@ describe("judgeAge", () => {
   });
 });
 
+describe("judgeAge: notice date not known yet", () => {
+  const condition: AgeCondition = { ...age(19, 39), basis: { kind: "noticeDate" } };
+
+  it("is unknown when a birthday within the next year decides it", () => {
+    expect(judgeAge(condition, born("2007-12-19"), TODAY)).toBe("unknown");
+    expect(judgeAge(condition, born("1987-12-18"), TODAY)).toBe("unknown");
+    expect(judgeAge(condition, born("1987-01-05"), TODAY)).toBe("unknown");
+  });
+
+  it("is settled when the age fits, or does not, all through the year", () => {
+    expect(judgeAge(condition, born("2007-12-18"), TODAY)).toBe("met");
+    expect(judgeAge(condition, born("1987-12-19"), TODAY)).toBe("met");
+    expect(judgeAge(condition, born("2008-12-19"), TODAY)).toBe("unmet");
+    expect(judgeAge(condition, born("1986-12-18"), TODAY)).toBe("unmet");
+  });
+});
+
 describe("judgeAge: military service", () => {
   // Aged 36 today.
   const aged36 = born("1990-06-01");
