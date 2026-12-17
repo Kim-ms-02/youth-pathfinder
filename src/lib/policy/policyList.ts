@@ -140,6 +140,8 @@ export interface ListedPolicy {
   field: string;
   region: PolicyRegion;
   url: string;
+  /** Source wording, shown as is. */
+  deadline: string;
   updatedAt: string;
 }
 
@@ -149,11 +151,20 @@ export interface ArrangedPolicyList {
   national: ListedPolicy[];
 }
 
+// Matches "2025", "'25.", "’25년" and "25년", but not phone numbers or "3년 이내".
+const YEAR = /(?<![\d-])(20\d{2})(?!\d)|['‘’`]\s*(\d{2})(?=\s*[.년])|(?<!\d)(2\d)(?=년)/g;
+
+export function hasOnlyPastYears(deadline: string, today: string): boolean {
+  const years = [...deadline.matchAll(YEAR)].map((match) => Number(match[1] ?? `20${match[2] ?? match[3]}`));
+  return years.length > 0 && years.every((year) => year < Number(today.slice(0, 4)));
+}
+
 // A policy open to both places is listed once, under the registered address.
 export function arrangePolicyList(
   policies: ListedPolicy[],
   purpose: keyof typeof PURPOSE_FIELDS,
   user: UserRegions,
+  today: string,
 ): ArrangedPolicyList {
   const fields: readonly string[] = PURPOSE_FIELDS[purpose];
   const arranged: ArrangedPolicyList = { registered: [], living: [], national: [] };
@@ -163,11 +174,17 @@ export function arrangePolicyList(
     else if (isShownInRegion(policy.region, { registered: user.registered })) arranged.registered.push(policy);
     else if (isShownInRegion(policy.region, { living: user.living })) arranged.living.push(policy);
   }
-  for (const group of Object.values(arranged)) group.sort(compareListed);
+  for (const group of [arranged.registered, arranged.living, arranged.national]) {
+    group.sort((a, b) => compareListed(a, b, today));
+  }
   return arranged;
 }
 
-function compareListed(a: ListedPolicy, b: ListedPolicy): number {
+function compareListed(a: ListedPolicy, b: ListedPolicy, today: string): number {
   const isCityPolicy = ({ region }: ListedPolicy) => region.scope === "local" && region.sigungu !== null;
-  return Number(isCityPolicy(b)) - Number(isCityPolicy(a)) || b.updatedAt.localeCompare(a.updatedAt);
+  return (
+    Number(hasOnlyPastYears(a.deadline, today)) - Number(hasOnlyPastYears(b.deadline, today)) ||
+    Number(isCityPolicy(b)) - Number(isCityPolicy(a)) ||
+    b.updatedAt.localeCompare(a.updatedAt)
+  );
 }

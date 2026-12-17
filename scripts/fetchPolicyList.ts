@@ -108,7 +108,9 @@ async function main(): Promise<void> {
     // "20261026152503" becomes "2026-10-26", the date shown next to each policy.
     const updatedAt = text(row, "수정일시")?.replace(/^(\d{4})(\d{2})(\d{2})\d{6}$/, "$1-$2-$3") ?? "";
     if (!/^\d{4}-\d{2}-\d{2}$/.test(updatedAt)) throw new Error(`${id}: unexpected update time`);
-    policies.push({ id, name, summary: text(row, "서비스목적요약"), agency, field, region, url, updatedAt });
+    const deadline = text(row, "신청기한");
+    if (!deadline) throw new Error(`${id}: no deadline text`);
+    policies.push({ id, name, summary: text(row, "서비스목적요약"), agency, field, region, url, deadline, updatedAt });
   }
   policies.sort((a, b) => (a.id < b.id ? -1 : 1));
 
