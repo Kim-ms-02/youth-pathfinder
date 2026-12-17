@@ -1,0 +1,172 @@
+{
+  "documents": [
+    {
+      "id": "rent-application",
+      "name": "월세지원 신청(변경)서",
+      "issuer": "복지로 또는 주민센터(서식)",
+      "url": null,
+      "online": true,
+      "linkCheck": null
+    },
+    {
+      "id": "income-asset-report",
+      "name": "소득·재산 신고서",
+      "issuer": "복지로 또는 주민센터(서식)",
+      "url": null,
+      "online": true,
+      "linkCheck": null
+    },
+    {
+      "id": "lease-contract",
+      "name": "임대차계약서 사본",
+      "issuer": "본인 보관",
+      "url": null,
+      "online": false,
+      "linkCheck": null
+    },
+    {
+      "id": "rent-transfer-proof",
+      "name": "월세 이체 증빙",
+      "issuer": "이용 은행",
+      "url": null,
+      "online": true,
+      "linkCheck": null
+    },
+    {
+      "id": "bankbook-copy",
+      "name": "통장 사본",
+      "issuer": "이용 은행",
+      "url": null,
+      "online": true,
+      "linkCheck": null
+    },
+    {
+      "id": "family-relation-cert",
+      "name": "가족관계증명서(상세)",
+      "issuer": "대법원 전자가족관계등록시스템",
+      "url": null,
+      "online": true,
+      "linkCheck": null
+    },
+    {
+      "id": "resident-register",
+      "name": "주민등록표 등본",
+      "issuer": "정부24, 주민센터",
+      "url": "https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=13100000015",
+      "online": true,
+      "linkCheck": null
+    },
+    {
+      "id": "income-proof",
+      "name": "소득 증빙(소득확인증명서, 원천징수영수증 등)",
+      "issuer": "국세청 홈택스, 직장",
+      "url": null,
+      "online": true,
+      "linkCheck": null
+    },
+    {
+      "id": "employment-proof",
+      "name": "재직 증빙(건강보험자격득실확인서 등)",
+      "issuer": "국민건강보험공단",
+      "url": null,
+      "online": true,
+      "linkCheck": null
+    },
+    {
+      "id": "deposit-receipt",
+      "name": "보증금 5% 이상 납입 영수증",
+      "issuer": "임대인",
+      "url": null,
+      "online": false,
+      "linkCheck": null
+    },
+    {
+      "id": "property-register",
+      "name": "등기사항전부증명서",
+      "issuer": "인터넷등기소",
+      "url": null,
+      "online": true,
+      "linkCheck": null
+    },
+    {
+      "id": "guarantee-fee-application",
+      "name": "보증료 지원 신청서",
+      "issuer": "정부24, 세종시(서식)",
+      "url": null,
+      "online": true,
+      "linkCheck": null
+    },
+    {
+      "id": "pledge",
+      "name": "서약서",
+      "issuer": "정부24, 세종시(서식)",
+      "url": null,
+      "online": true,
+      "linkCheck": null
+    },
+    {
+      "id": "guarantee-certificate",
+      "name": "전세보증금반환보증 보증서",
+      "issuer": "보증기관(HUG, HF, SGI)",
+      "url": null,
+      "online": true,
+      "linkCheck": null
+    },
+    {
+      "id": "guarantee-fee-receipt",
+      "name": "보증료 납부 증빙",
+      "issuer": "보증기관",
+      "url": null,
+      "online": true,
+      "linkCheck": null
+    },
+    {
+      "id": "lh-consent-forms",
+      "name": "LH 동의서·확인서 양식",
+      "issuer": "공고문 첨부파일",
+      "url": null,
+      "online": true,
+      "linkCheck": null
+    },
+    {
+      "id": "asset-statement",
+      "name": "자산 보유 사실 확인서",
+      "issuer": "공고문 첨부파일",
+      "url": null,
+      "online": true,
+      "linkCheck": null
+    },
+    {
+      "id": "id-card",
+      "name": "신분증",
+      "issuer": "본인 보관",
+      "url": null,
+      "online": false,
+      "linkCheck": null
+    },
+    {
+      "id": "enrollment-cert",
+      "name": "재학·휴학·졸업증명서",
+      "issuer": "학교",
+      "url": null,
+      "online": true,
+      "linkCheck": null
+    },
+    {
+      "id": "benefit-status-cert",
+      "name": "수급자·한부모·차상위 증명서",
+      "issuer": "주민센터",
+      "url": null,
+      "online": true,
+      "linkCheck": null
+    },
+    {
+      "id": "military-service-cert",
+      "name": "병적증명서",
+      "issuer": "병무청",
+      "url": null,
+      "online": true,
+      "linkCheck": null
+    }
+  ]
+}

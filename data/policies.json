@@ -10,31 +10,254 @@
         "housing"
       ],
       "region": "national",
-      "rule": null,
-      "checkBeforeApply": null,
-      "window": null,
+      "rule": {
+        "all": [
+          {
+            "type": "age",
+            "basis": {
+              "kind": "birthYear"
+            },
+            "minBirthYear": 1991,
+            "maxBirthYear": 2007,
+            "military": null,
+            "quote": "'26년 신청 가능 출생연도 : 1991년 ~ 2007년생",
+            "sourceUrl": "https://www.bokjiro.go.kr/ssis-tbu/cms/pc/customer/notice/1309500_1141.html"
+          },
+          {
+            "type": "separateFromParents",
+            "value": true,
+            "quote": "19~34세 부모님과 별도 거주 무주택 청년",
+            "sourceUrl": "https://www.bokjiro.go.kr/ssis-tbu/cms/pc/customer/notice/1309500_1141.html"
+          },
+          {
+            "type": "homeless",
+            "scope": "household",
+            "quote": "주택 소유자(분양권, 입주권 포함)",
+            "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000150973Fw8eD6z"
+          },
+          {
+            "type": "registeredAtResidence",
+            "value": true,
+            "quote": "임차물건지로 전입신고 필수",
+            "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000150973Fw8eD6z"
+          },
+          {
+            "type": "rentType",
+            "oneOf": [
+              "monthly",
+              "semiJeonse",
+              "dormitory"
+            ],
+            "quote": "기숙사 또는 고시원 거주 시 거주사실 입증서류 발급",
+            "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000150973Fw8eD6z"
+          },
+          {
+            "type": "householdIncome",
+            "scope": "own",
+            "table": "medianIncome",
+            "standardYear": 2026,
+            "deduction": {
+              "percent": 30,
+              "quote": "근로소득공제(근로·사업소득의 30%)",
+              "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000150973Fw8eD6z"
+            },
+            "maxPercent": 60,
+            "quote": "(청년가구) 기준 중위소득 60% 이하",
+            "sourceUrl": "https://www.bokjiro.go.kr/ssis-tbu/cms/pc/customer/notice/1309500_1141.html"
+          },
+          {
+            "type": "assets",
+            "scope": "household",
+            "max": 122000000,
+            "quote": "청년가구 소득 60% 이하이면서 재산 122백만원 이하",
+            "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000150973Fw8eD6z"
+          },
+          {
+            "any": [
+              {
+                "type": "age",
+                "basis": {
+                  "kind": "applicationDate"
+                },
+                "min": 30,
+                "max": null,
+                "military": null,
+                "quote": "만 30세 이상(신청일 기준)",
+                "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000150973Fw8eD6z"
+              },
+              {
+                "type": "maritalStatus",
+                "oneOf": [
+                  "married"
+                ],
+                "quote": "혼인*(이혼)",
+                "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000150973Fw8eD6z"
+              },
+              {
+                "type": "householdIncome",
+                "scope": "own",
+                "table": "medianIncome",
+                "standardYear": 2026,
+                "deduction": {
+                  "percent": 30,
+                  "quote": "근로소득공제(근로·사업소득의 30%)",
+                  "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000150973Fw8eD6z"
+                },
+                "minPercent": 50,
+                "quote": "만 30세 미만 미혼 청년가구의 소득이 중위소득 50% 이상으로 부모와 생계를 달리하는 청년",
+                "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000150973Fw8eD6z"
+              },
+              {
+                "all": [
+                  {
+                    "type": "householdIncome",
+                    "scope": "withParents",
+                    "table": "medianIncome",
+                    "standardYear": 2026,
+                    "deduction": {
+                      "percent": 30,
+                      "quote": "근로소득공제(근로·사업소득의 30%)",
+                      "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000150973Fw8eD6z"
+                    },
+                    "maxPercent": 100,
+                    "quote": "(원가구) 기준 중위소득 100% 이하",
+                    "sourceUrl": "https://www.bokjiro.go.kr/ssis-tbu/cms/pc/customer/notice/1309500_1141.html"
+                  },
+                  {
+                    "type": "assets",
+                    "scope": "withParents",
+                    "max": 470000000,
+                    "quote": "원가구 소득 100% 이하이면서 재산 470백만원 이하",
+                    "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000150973Fw8eD6z"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "receivingBenefit",
+            "noneOf": [
+              "publicRental"
+            ],
+            "quote": "공공주택특별법에 따른 공공임대주택(공공주택특별법 상 공공주택사업자가 공급하는 주택, 공무원연금공단 공무원임대주택 포함) 거주",
+            "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000150973Fw8eD6z"
+          },
+          {
+            "type": "receivingBenefit",
+            "noneOf": [
+              "youthRentSupport"
+            ],
+            "quote": "국토부 또는 지자체에서 시행하는 월세지원 수혜 중인 자(수혜 종료 후 신청 가능)",
+            "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000150973Fw8eD6z"
+          }
+        ]
+      },
+      "checkBeforeApply": [
+        {
+          "label": "부모·형제 등 2촌 이내 가족의 집을 빌린 경우가 아닌지",
+          "reason": "드문 제외 대상",
+          "quote": "직계존속·형제·자매 등 2촌 이내 주택 임차(배우자의 2촌 이내 혈족 포함)",
+          "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000150973Fw8eD6z"
+        },
+        {
+          "label": "한 방을 여러 명이 나눠 빌린 전대차가 아닌지",
+          "reason": "드문 제외 대상",
+          "quote": "1실(방)에 다수가 거주하는 방식의 전대차인 경우",
+          "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000150973Fw8eD6z"
+        },
+        {
+          "label": "이미 청년월세를 24회 모두 받지 않았는지",
+          "reason": "기관이 지급 기록으로 확인",
+          "quote": "기존 청년월세 한시 특별지원에서 24회를 모두 지원받은 사람",
+          "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000150973Fw8eD6z"
+        }
+      ],
+      "window": {
+        "kind": "fixed",
+        "start": "2026-03-30",
+        "end": "2026-05-29",
+        "endTime": "16:00",
+        "lastPeriod": null,
+        "nextExpected": {
+          "text": "2027년 3월",
+          "estimated": true,
+          "quote": "내년도 모집은 '27년 3월 예정입니다.",
+          "sourceUrl": "https://www.gov.kr/portal/rcvfvrSvc/dtlEx/569000000412"
+        },
+        "quote": "2026년 3월 30일(월) 09시 ~ 2026년 5월 29일(금) 16시",
+        "sourceUrl": "https://www.bokjiro.go.kr/ssis-tbu/cms/pc/customer/notice/1309500_1141.html"
+      },
       "apply": {
-        "url": "http://www.bokjiro.go.kr",
-        "methods": null,
-        "description": null,
-        "place": null,
+        "url": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004661",
+        "methods": [
+          "online",
+          "visit"
+        ],
+        "description": "복지로에서 본인이 신청하거나 세종시청 청년정책담당관(4층)에 방문",
+        "place": "복지로, 세종시청 청년정책담당관",
         "linkCheck": null
       },
-      "documents": null,
-      "exclusiveWith": null,
+      "documents": [
+        "rent-application",
+        "income-asset-report",
+        "pledge",
+        "lease-contract",
+        "rent-transfer-proof",
+        "bankbook-copy",
+        "family-relation-cert"
+      ],
+      "exclusiveWith": [
+        {
+          "id": "999000000026",
+          "quote": "공공주택특별법에 따른 공공임대주택(공공주택특별법 상 공공주택사업자가 공급하는 주택, 공무원연금공단 공무원임대주택 포함) 거주",
+          "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000150973Fw8eD6z"
+        },
+        {
+          "id": "999000000021",
+          "quote": "공공주택특별법에 따른 공공임대주택(공공주택특별법 상 공공주택사업자가 공급하는 주택, 공무원연금공단 공무원임대주택 포함) 거주",
+          "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000150973Fw8eD6z"
+        },
+        {
+          "id": "999000000022",
+          "quote": "공공주택특별법에 따른 공공임대주택(공공주택특별법 상 공공주택사업자가 공급하는 주택, 공무원연금공단 공무원임대주택 포함) 거주",
+          "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000150973Fw8eD6z"
+        },
+        {
+          "id": "161300000101",
+          "quote": "공공주택특별법에 따른 공공임대주택(공공주택특별법 상 공공주택사업자가 공급하는 주택, 공무원연금공단 공무원임대주택 포함) 거주",
+          "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000150973Fw8eD6z"
+        }
+      ],
       "sources": [
         {
           "type": "api",
           "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=805687&bnefType=all&svcId=161300000099",
           "checkedAt": "2026-12-17"
+        },
+        {
+          "type": "notice",
+          "url": "https://www.bokjiro.go.kr/ssis-tbu/cms/pc/customer/notice/1309500_1141.html",
+          "checkedAt": "2026-12-17"
+        },
+        {
+          "type": "notice",
+          "url": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000150973Fw8eD6z",
+          "checkedAt": "2026-12-17"
         }
       ],
-      "notes": [],
+      "notes": [
+        "API는 보증금 5천만 원·월세 60만 원(환산 합산 70만 원) 한도를 적었다. 국토교통부는 2024-04-12부터 이 거주 요건을 폐지했고(https://www.korea.kr/news/policyNewsView.do?newsId=148928112), 2026년 세종시 공고와 국토교통부 안내에도 한도가 없다. 그래서 한도를 판정에 넣지 않았다.",
+        "재산 기준(청년가구 1억 2,200만 원, 원가구 4억 7,000만 원)은 2026년 세종시 공고와 국토교통부 안내(https://www.korea.kr/news/policyNewsView.do?newsId=148961039)가 같다.",
+        "나이는 만 나이가 아니라 출생연도로 본다. 1991년생은 2026년에 만 35세가 되어도 신청할 수 있었다.",
+        "기관은 근로·사업소득의 30%를 뺀 소득평가액으로 본다. 세전 소득이 기준을 넘어도 30%를 빼면 기준 안에 들 수 있는 구간은 모름으로 판정한다. \"중위소득 50% 이상\" 조건은 반대로 30%를 빼도 50%를 넘을 때만 충족이다.",
+        "30세 미만이고 이혼한 사람과 미혼부모도 원가구를 보지 않지만, 혼인 여부를 미혼/기혼으로만 물어 구분하지 못한다."
+      ],
       "reviewed": false,
       "api": {
         "updatedAt": "2026-05-08",
         "textHash": "be1c3aad0ed16c67"
-      }
+      },
+      "resultNotes": []
     },
     {
       "id": "999000000025",
@@ -45,31 +268,180 @@
         "housing"
       ],
       "region": "national",
-      "rule": null,
-      "checkBeforeApply": null,
-      "window": null,
+      "rule": {
+        "all": [
+          {
+            "type": "age",
+            "basis": {
+              "kind": "applicationDate"
+            },
+            "min": 19,
+            "max": null,
+            "military": null,
+            "quote": "대출접수일 현재 민법상 성년인 세대주",
+            "sourceUrl": "https://nhuf.molit.go.kr/FP/FP05/FP0502/FP05020201.jsp"
+          },
+          {
+            "type": "householdHead",
+            "value": true,
+            "quote": "대출실행일로부터 1개월 이내에 세대분가 또는 세대합가로 인한 세대주 예정자 포함",
+            "sourceUrl": "https://nhuf.molit.go.kr/FP/FP05/FP0502/FP05020201.jsp"
+          },
+          {
+            "type": "homeless",
+            "scope": "household",
+            "quote": "세대주를 포함한 세대원 전원이 무주택인 자",
+            "sourceUrl": "https://nhuf.molit.go.kr/FP/FP05/FP0502/FP05020201.jsp"
+          },
+          {
+            "type": "rentType",
+            "oneOf": [
+              "monthly",
+              "semiJeonse"
+            ],
+            "quote": "보증금 1억원 이하 및 월세 60만원 이하",
+            "sourceUrl": "https://nhuf.molit.go.kr/FP/FP05/FP0502/FP05020201.jsp"
+          },
+          {
+            "type": "deposit",
+            "max": 100000000,
+            "quote": "보증금 1억원 이하 및 월세 60만원 이하",
+            "sourceUrl": "https://nhuf.molit.go.kr/FP/FP05/FP0502/FP05020201.jsp"
+          },
+          {
+            "type": "monthlyRent",
+            "max": 600000,
+            "quote": "보증금 1억원 이하 및 월세 60만원 이하",
+            "sourceUrl": "https://nhuf.molit.go.kr/FP/FP05/FP0502/FP05020201.jsp"
+          },
+          {
+            "type": "personalIncome",
+            "scope": "couple",
+            "max": 50000000,
+            "quote": "(일반형) 부부합산 연소득 5천만원 이하자 중 우대형에 해당하지 아니한 자",
+            "sourceUrl": "https://nhuf.molit.go.kr/FP/FP05/FP0502/FP05020201.jsp"
+          },
+          {
+            "type": "assets",
+            "scope": "couple",
+            "basis": "net",
+            "max": 345000000,
+            "quote": "2026년도 기준 3.45억원",
+            "sourceUrl": "https://nhuf.molit.go.kr/FP/FP05/FP0502/FP05020201.jsp"
+          },
+          {
+            "type": "receivingBenefit",
+            "noneOf": [
+              "housingFundLoan",
+              "jeonseLoan",
+              "mortgage"
+            ],
+            "quote": "주택도시기금대출, 은행재원 전세자금대출 및 주택담보대출 미이용자",
+            "sourceUrl": "https://nhuf.molit.go.kr/FP/FP05/FP0502/FP05020201.jsp"
+          },
+          {
+            "type": "receivingBenefit",
+            "noneOf": [
+              "publicRental"
+            ],
+            "quote": "대출접수일 현재 공공임대주택에 입주하고 있는 경우 불가",
+            "sourceUrl": "https://nhuf.molit.go.kr/FP/FP05/FP0502/FP05020201.jsp"
+          },
+          {
+            "any": [
+              {
+                "type": "receivingBenefit",
+                "noneOf": [
+                  "studentLoan"
+                ],
+                "quote": "차주 및 배우자(결혼예정 또는 분리된 배우자 포함)가 학자금대출을 이용 중이면 대출 불가",
+                "sourceUrl": "https://nhuf.molit.go.kr/FP/FP05/FP0502/FP05020201.jsp"
+              },
+              {
+                "type": "studentStatus",
+                "oneOf": [
+                  "graduated"
+                ],
+                "quote": "단, 대학교 졸업증명서를 제출하는 경우 제외",
+                "sourceUrl": "https://nhuf.molit.go.kr/FP/FP05/FP0502/FP05020201.jsp"
+              }
+            ]
+          }
+        ]
+      },
+      "checkBeforeApply": [
+        {
+          "label": "임대차계약을 맺고 보증금의 5% 이상을 냈는지",
+          "reason": "신청 직전에 갖추는 조건",
+          "quote": "주택임대차계약을 체결하고 임차보증금의 5% 이상을 지불한 자",
+          "sourceUrl": "https://nhuf.molit.go.kr/FP/FP05/FP0502/FP05020201.jsp"
+        },
+        {
+          "label": "연체 등 신용 문제가 없는지",
+          "reason": "은행이 신용정보로 심사",
+          "quote": "아래의 신용정보 및 해제 정보가 남아있는 경우 대출 불가능",
+          "sourceUrl": "https://nhuf.molit.go.kr/FP/FP05/FP0502/FP05020201.jsp"
+        },
+        {
+          "label": "집 전용면적이 85㎡ 이하인지",
+          "reason": "계약할 집에 따라 달라짐",
+          "quote": "임차 전용면적 85㎡",
+          "sourceUrl": "https://nhuf.molit.go.kr/FP/FP05/FP0502/FP05020201.jsp"
+        }
+      ],
+      "window": {
+        "kind": "always",
+        "lastPeriod": null,
+        "nextExpected": null,
+        "quote": "임대차계약서 만기일이내에서 대출신청",
+        "sourceUrl": "https://nhuf.molit.go.kr/FP/FP05/FP0502/FP05020201.jsp"
+      },
       "apply": {
-        "url": "https://enhuf.molit.go.kr",
-        "methods": null,
-        "description": null,
-        "place": null,
+        "url": "https://nhuf.molit.go.kr/FP/FP05/FP0502/FP05020201.jsp",
+        "methods": [
+          "online",
+          "visit"
+        ],
+        "description": "기금e든든에서 신청하거나 수탁은행 방문",
+        "place": "기금e든든, 우리·국민·기업·농협·신한은행",
         "linkCheck": null
       },
-      "documents": null,
-      "exclusiveWith": null,
+      "documents": [
+        "lease-contract",
+        "resident-register",
+        "income-proof",
+        "employment-proof"
+      ],
+      "exclusiveWith": [
+        {
+          "id": "161300000076",
+          "quote": "주택도시기금대출, 은행재원 전세자금대출 및 주택담보대출 미이용자",
+          "sourceUrl": "https://nhuf.molit.go.kr/FP/FP05/FP0502/FP05020201.jsp"
+        }
+      ],
       "sources": [
         {
           "type": "api",
           "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999077&bnefType=all&svcId=999000000025",
           "checkedAt": "2026-12-17"
+        },
+        {
+          "type": "agency",
+          "url": "https://nhuf.molit.go.kr/FP/FP05/FP0502/FP05020201.jsp",
+          "checkedAt": "2026-12-17"
         }
       ],
-      "notes": [],
+      "notes": [
+        "API의 대출한도(960만 원, 월 40만 원)는 옛 값이다. 기금 안내는 1,440만 원(월 60만 원)이다.",
+        "우대형(취업준비생, 사회초년생 등)은 금리만 다르고 소득 한도는 일반형 안에 들어가므로 따로 나누지 않았다.",
+        "공공임대 거주자도 그 집에 대한 대출이거나 퇴거할 예정이면 가능하다는 예외가 있다."
+      ],
       "reviewed": false,
       "api": {
         "updatedAt": "2026-05-08",
         "textHash": "6312177ea76b0e7d"
-      }
+      },
+      "resultNotes": []
     },
     {
       "id": "161300000076",
@@ -80,31 +452,204 @@
         "housing"
       ],
       "region": "national",
-      "rule": null,
-      "checkBeforeApply": null,
-      "window": null,
+      "rule": {
+        "all": [
+          {
+            "type": "householdHead",
+            "value": true,
+            "quote": "대출실행일로부터 1개월 이내에 세대분가 또는 세대합가로 인한 세대주 예정자 포함",
+            "sourceUrl": "https://nhuf.molit.go.kr/FP/FP05/FP0502/FP05020101.jsp"
+          },
+          {
+            "type": "homeless",
+            "scope": "household",
+            "quote": "세대주를 포함한 세대원 전원이 무주택인 자",
+            "sourceUrl": "https://nhuf.molit.go.kr/FP/FP05/FP0502/FP05020101.jsp"
+          },
+          {
+            "type": "rentType",
+            "oneOf": [
+              "jeonse",
+              "semiJeonse",
+              "monthly"
+            ],
+            "quote": "전(월세) 계약서상 임차보증금 70%",
+            "sourceUrl": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=739245&bnefType=all&svcId=161300000076"
+          },
+          {
+            "type": "personalIncome",
+            "scope": "couple",
+            "max": 50000000,
+            "quote": "대출신청인과 배우자의 합산 총소득이 연간 5천만원 이하인 자",
+            "sourceUrl": "https://nhuf.molit.go.kr/FP/FP05/FP0502/FP05020101.jsp"
+          },
+          {
+            "type": "assets",
+            "scope": "couple",
+            "basis": "net",
+            "max": 345000000,
+            "quote": "2026년도 기준 3.45억원",
+            "sourceUrl": "https://nhuf.molit.go.kr/FP/FP05/FP0502/FP05020101.jsp"
+          },
+          {
+            "type": "receivingBenefit",
+            "noneOf": [
+              "housingFundLoan",
+              "jeonseLoan",
+              "mortgage"
+            ],
+            "quote": "주택도시기금대출, 은행재원 전세자금대출",
+            "sourceUrl": "https://nhuf.molit.go.kr/FP/FP05/FP0502/FP05020101.jsp"
+          },
+          {
+            "type": "receivingBenefit",
+            "noneOf": [
+              "publicRental"
+            ],
+            "quote": "대출접수일 현재 공공임대주택에 입주하고 있는 경우 불가",
+            "sourceUrl": "https://nhuf.molit.go.kr/FP/FP05/FP0502/FP05020101.jsp"
+          },
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "type": "age",
+                    "basis": {
+                      "kind": "applicationDate"
+                    },
+                    "min": 19,
+                    "max": null,
+                    "military": null,
+                    "quote": "대출접수일 현재 민법상 성년인 세대주",
+                    "sourceUrl": "https://nhuf.molit.go.kr/FP/FP05/FP0502/FP05020101.jsp"
+                  },
+                  {
+                    "type": "deposit",
+                    "max": 200000000,
+                    "quote": "일반가구 : 수도권 3억원, 수도권외 2억원",
+                    "sourceUrl": "https://nhuf.molit.go.kr/FP/FP05/FP0502/FP05020101.jsp"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "type": "age",
+                    "basis": {
+                      "kind": "applicationDate"
+                    },
+                    "min": 19,
+                    "max": 34,
+                    "military": null,
+                    "quote": "대출접수일 현재 만19세 이상 만34세 이하의 세대주(예비 세대주 포함)",
+                    "sourceUrl": "https://nhuf.molit.go.kr/FP/FP05/FP0502/FP05020301.jsp"
+                  },
+                  {
+                    "type": "deposit",
+                    "max": 300000000,
+                    "quote": "3억원 이하",
+                    "sourceUrl": "https://nhuf.molit.go.kr/FP/FP05/FP0502/FP05020301.jsp"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "checkBeforeApply": [
+        {
+          "label": "임대차계약을 맺고 보증금의 5% 이상을 냈는지",
+          "reason": "신청 직전에 갖추는 조건",
+          "quote": "주택임대차계약을 체결하고 임차보증금의 5% 이상을 지불한 자",
+          "sourceUrl": "https://nhuf.molit.go.kr/FP/FP05/FP0502/FP05020101.jsp"
+        },
+        {
+          "label": "연체 등 신용 문제가 없는지",
+          "reason": "은행이 신용정보로 심사",
+          "quote": "아래의 신용정보 및 해제 정보가 남아있는 경우 대출 불가능",
+          "sourceUrl": "https://nhuf.molit.go.kr/FP/FP05/FP0502/FP05020101.jsp"
+        },
+        {
+          "label": "집 전용면적이 85㎡ 이하인지",
+          "reason": "계약할 집에 따라 달라짐",
+          "quote": "임차 전용면적 85㎡",
+          "sourceUrl": "https://nhuf.molit.go.kr/FP/FP05/FP0502/FP05020101.jsp"
+        },
+        {
+          "label": "만 25세 미만 단독세대주라면 60㎡ 이하 집인지",
+          "reason": "계약할 집에 따라 달라짐",
+          "quote": "단, 만25세미만 단독세대주인 경우 60㎡ 이하 주택",
+          "sourceUrl": "https://nhuf.molit.go.kr/FP/FP05/FP0502/FP05020301.jsp"
+        },
+        {
+          "label": "잔금일과 전입일 중 빠른 날부터 3개월이 지나지 않았는지",
+          "reason": "계약 날짜에 따라 달라짐",
+          "quote": "임대차계약서상 잔금지급일과 주민등록등본상 전입일 중 빠른 날로부터 3개월이내까지 신청",
+          "sourceUrl": "https://nhuf.molit.go.kr/FP/FP05/FP0502/FP05020101.jsp"
+        }
+      ],
+      "window": {
+        "kind": "always",
+        "lastPeriod": null,
+        "nextExpected": null,
+        "quote": "임대차계약서상 잔금지급일과 주민등록등본상 전입일 중 빠른 날로부터 3개월이내까지 신청",
+        "sourceUrl": "https://nhuf.molit.go.kr/FP/FP05/FP0502/FP05020101.jsp"
+      },
       "apply": {
-        "url": "https://enhuf.molit.go.kr",
-        "methods": null,
-        "description": null,
-        "place": null,
+        "url": "https://nhuf.molit.go.kr/FP/FP05/FP0502/FP05020301.jsp",
+        "methods": [
+          "online",
+          "visit"
+        ],
+        "description": "기금e든든에서 신청하거나 수탁은행 방문",
+        "place": "기금e든든, 우리·국민·기업·농협·신한은행",
         "linkCheck": null
       },
-      "documents": null,
-      "exclusiveWith": null,
+      "documents": [
+        "lease-contract",
+        "deposit-receipt",
+        "resident-register",
+        "property-register",
+        "income-proof",
+        "employment-proof"
+      ],
+      "exclusiveWith": [
+        {
+          "id": "999000000025",
+          "quote": "주택도시기금대출, 은행재원 전세자금대출",
+          "sourceUrl": "https://nhuf.molit.go.kr/FP/FP05/FP0502/FP05020101.jsp"
+        }
+      ],
       "sources": [
         {
           "type": "api",
           "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=739245&bnefType=all&svcId=161300000076",
           "checkedAt": "2026-12-17"
+        },
+        {
+          "type": "agency",
+          "url": "https://nhuf.molit.go.kr/FP/FP05/FP0502/FP05020101.jsp",
+          "checkedAt": "2026-12-17"
+        },
+        {
+          "type": "agency",
+          "url": "https://nhuf.molit.go.kr/FP/FP05/FP0502/FP05020301.jsp",
+          "checkedAt": "2026-12-17"
         }
       ],
-      "notes": [],
+      "notes": [
+        "일반 버팀목과 청년전용 버팀목을 한 정책으로 묶고, 둘 중 하나만 맞으면 되게 했다. 보증금 한도는 세종(수도권 외) 기준이다.",
+        "API는 단독세대주를 만 25세 이상으로 적었지만 현재 기금 안내에는 그 조건이 없다. 청년전용은 만 25세 미만 단독세대주를 면적과 한도로만 제한한다.",
+        "청년전용은 중소·중견기업 재직자 등의 병역 기간을 최대 만 39세까지 더해 준다. 재직 기업 조건이 붙어 판정에 넣지 않았다.",
+        "신혼가구(7,500만 원)와 2자녀 이상 가구(6,000만 원)의 높은 소득 한도는 넣지 않았다."
+      ],
       "reviewed": false,
       "api": {
         "updatedAt": "2026-05-08",
         "textHash": "5602d178ccca39fb"
-      }
+      },
+      "resultNotes": []
     },
     {
       "id": "569000000375",
@@ -115,31 +660,122 @@
         "housing"
       ],
       "region": "sejong",
-      "rule": null,
-      "checkBeforeApply": null,
-      "window": null,
+      "rule": {
+        "all": [
+          {
+            "type": "registeredRegion",
+            "value": "sejong",
+            "quote": "신청일 기준 신청인의 주민등록상 주소가 세종시인 자(또는 부부)",
+            "sourceUrl": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2108201&bnefType=all&svcId=569000000375"
+          },
+          {
+            "type": "registeredAtResidence",
+            "value": true,
+            "quote": "신청일 기준 주민등록상 주소와 일치하는 주택",
+            "sourceUrl": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2108201&bnefType=all&svcId=569000000375"
+          },
+          {
+            "type": "homeless",
+            "scope": "self",
+            "quote": "무주택자로 보증금 3억원 이하의 주택·아파트·주거용 오피스텔 거주자",
+            "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000130886Tt5qY7b"
+          },
+          {
+            "type": "rentType",
+            "oneOf": [
+              "jeonse",
+              "semiJeonse"
+            ],
+            "quote": "임차보증금 3억원 이하의 (반)전세 주택(주거용 오피스텔 포함)",
+            "sourceUrl": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2108201&bnefType=all&svcId=569000000375"
+          },
+          {
+            "type": "deposit",
+            "max": 300000000,
+            "quote": "임차보증금 3억원 이하의 (반)전세 주택(주거용 오피스텔 포함)",
+            "sourceUrl": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2108201&bnefType=all&svcId=569000000375"
+          },
+          {
+            "type": "depositInsured",
+            "value": true,
+            "quote": "신청일 기준 유효한 전세보증금반환보증(HUG, HF, SGI) 가입자",
+            "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000130886Tt5qY7b"
+          },
+          {
+            "type": "personalIncome",
+            "scope": "self",
+            "max": 50000000,
+            "quote": "연소득 청년(5천만원), 청년 외*(6천만원), 신혼부부**(7.5천만원) 이하",
+            "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000130886Tt5qY7b"
+          }
+        ]
+      },
+      "checkBeforeApply": [
+        {
+          "label": "집주인이 등록임대사업자인 집이 아닌지",
+          "reason": "사용자가 알기 어려움",
+          "quote": "등록임대사업자의 임대주택에 거주하는 임차인",
+          "sourceUrl": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2108201&bnefType=all&svcId=569000000375"
+        },
+        {
+          "label": "회사 명의로 빌린 집이 아닌지",
+          "reason": "드문 제외 대상",
+          "quote": "임차인이 법인인 경우(회사 지원 숙소 등)",
+          "sourceUrl": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2108201&bnefType=all&svcId=569000000375"
+        }
+      ],
+      "window": {
+        "kind": "always",
+        "closesWhenBudgetEnds": true,
+        "lastPeriod": null,
+        "nextExpected": null,
+        "quote": "연중 상시(예산 소진 시 조기마감)",
+        "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000130886Tt5qY7b"
+      },
       "apply": {
-        "url": null,
-        "methods": null,
-        "description": null,
-        "place": null,
+        "url": "https://www.gov.kr/portal/rcvfvrSvc/dtlEx/569000000375",
+        "methods": [
+          "online",
+          "visit"
+        ],
+        "description": "정부24에서 신청하거나 세종시 주택과 방문",
+        "place": "정부24, 세종시 주택과",
         "linkCheck": null
       },
-      "documents": null,
-      "exclusiveWith": null,
+      "documents": [
+        "guarantee-fee-application",
+        "pledge",
+        "guarantee-certificate",
+        "guarantee-fee-receipt",
+        "lease-contract",
+        "bankbook-copy",
+        "property-register"
+      ],
+      "exclusiveWith": [],
       "sources": [
         {
           "type": "api",
           "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2108201&bnefType=all&svcId=569000000375",
           "checkedAt": "2026-12-17"
+        },
+        {
+          "type": "notice",
+          "url": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000130886Tt5qY7b",
+          "checkedAt": "2026-12-17"
         }
       ],
-      "notes": [],
+      "notes": [
+        "2026년 세종시 공고를 고시/공고, 공지사항, 열린광장, 보도자료에서 찾았으나 없었다(2026-12-17). 주택과의 2025-05-23 공고와 API 원문(2026-10-22 수정)을 근거로 했고, 겹치는 조건은 서로 같다.",
+        "청년은 만 19~39세다. 청년 소득 기준(5천만 원)만 넣었다. 청년이 아닌 사람(6천만 원)과 신혼부부(합산 7,500만 원)의 높은 한도는 넣지 않았다.",
+        "원문의 \"(반)전세\"를 전세와 반전세로 적었다. 월세라고 답하면 해당 없음이다.",
+        "올해 예산이 남았는지 확인하지 못했다."
+      ],
       "reviewed": false,
       "api": {
         "updatedAt": "2026-10-22",
         "textHash": "30828ee8f58dd368"
-      }
+      },
+      "resultNotes": []
     },
     {
       "id": "999000000026",
@@ -150,31 +786,200 @@
         "housing"
       ],
       "region": "national",
-      "rule": null,
-      "checkBeforeApply": null,
-      "window": null,
+      "rule": {
+        "all": [
+          {
+            "type": "homeless",
+            "scope": "self",
+            "quote": "대학생, 청년 계층의 주택 소유여부는 신청자 본인에 한하여 검증합니다.",
+            "sourceUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020207&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026"
+          },
+          {
+            "type": "maritalStatus",
+            "oneOf": [
+              "single"
+            ],
+            "quote": "혼인 중이 아닐 것",
+            "sourceUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020207&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026"
+          },
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "any": [
+                      {
+                        "type": "studentStatus",
+                        "oneOf": [
+                          "enrolled",
+                          "onLeave",
+                          "expectedGraduate"
+                        ],
+                        "quote": "(대학생) ‘대학’에 재학 중이거나 다음 학기에 입학 또는 복학 예정일 것",
+                        "sourceUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020207&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026"
+                      },
+                      {
+                        "type": "timeSinceGraduation",
+                        "maxYears": 2,
+                        "quote": "(취업준비생) ‘대학 또는 고등학교’를 졸업 또는 중퇴한 지 2년 이내일 것",
+                        "sourceUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020207&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "householdIncome",
+                    "scope": "withParents",
+                    "table": "urbanWorkerIncome",
+                    "standardYear": 2026,
+                    "maxPercent": 100,
+                    "maxPercentBySize": {
+                      "1": 120,
+                      "2": 110
+                    },
+                    "quote": "신청자 부모와 본인의 월평균소득 합계가 전년도 도시근로자 가구원수별 가구당 월평균소득의 100퍼센트 이하",
+                    "sourceUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020207&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026"
+                  },
+                  {
+                    "type": "assets",
+                    "scope": "self",
+                    "basis": "net",
+                    "max": 108000000,
+                    "quote": "신청자 본인의 총 자산가액 합산기준이 10,800만원 이하",
+                    "sourceUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020207&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026"
+                  },
+                  {
+                    "type": "carValue",
+                    "scope": "self",
+                    "max": 0,
+                    "quote": "자동차가액 산출대상 자동차를 소유하고 있지 않을 것",
+                    "sourceUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020207&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "type": "age",
+                    "basis": {
+                      "kind": "noticeDate"
+                    },
+                    "min": 19,
+                    "max": 39,
+                    "military": null,
+                    "quote": "19세 이상 39세 이하인 자(출생일 1986.06.26∼2007.06.25)",
+                    "sourceUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020207&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026"
+                  },
+                  {
+                    "type": "householdIncome",
+                    "scope": "own",
+                    "table": "urbanWorkerIncome",
+                    "standardYear": 2026,
+                    "maxPercent": 100,
+                    "maxPercentBySize": {
+                      "1": 120,
+                      "2": 110
+                    },
+                    "quote": "월평균소득이 전년도 도시근로자 가구원수별 가구당 월평균소득의 100퍼센트 이하",
+                    "sourceUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020207&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026"
+                  },
+                  {
+                    "type": "assets",
+                    "scope": "household",
+                    "basis": "net",
+                    "max": 251000000,
+                    "quote": "총 자산가액이 25,100만원 이하",
+                    "sourceUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020207&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026"
+                  },
+                  {
+                    "type": "carValue",
+                    "scope": "household",
+                    "max": 45420000,
+                    "quote": "자동차가액이 4,542만원 이하",
+                    "sourceUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020207&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "checkBeforeApply": [
+        {
+          "label": "입주 전까지 주택청약종합저축에 가입할 수 있는지(청년 계층)",
+          "reason": "입주 전까지 갖추면 되는 조건",
+          "quote": "본인 입주전까지 주택청약종합저축(청약저축 포함) 가입사실을 증명할 수 있을 것",
+          "sourceUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020207&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026"
+        },
+        {
+          "label": "지역 순위: 세종·대전·청주·공주·천안에 살거나 그곳 대학에 다니거나 일하면 1순위",
+          "reason": "자격이 아니라 순위",
+          "quote": "거주지나 재학중인 대학소재지가 세종특별자치시, 대전광역시, 청주시, 공주시, 천안시인 자",
+          "sourceUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020207&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026"
+        }
+      ],
+      "window": {
+        "kind": "byNotice",
+        "lastPeriod": {
+          "start": "2026-07-07",
+          "end": "2026-07-09",
+          "title": "세종서창·해밀 행복주택 예비입주자 모집",
+          "sourceUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020207&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026"
+        },
+        "nextExpected": null
+      },
       "apply": {
-        "url": "http://myhome.go.kr",
-        "methods": null,
-        "description": null,
-        "place": null,
+        "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancList.do?mi=1026",
+        "methods": [
+          "online"
+        ],
+        "description": "LH청약플러스에서 공고별로 신청",
+        "place": "LH청약플러스",
         "linkCheck": null
       },
-      "documents": null,
-      "exclusiveWith": null,
+      "documents": [
+        "lh-consent-forms",
+        "asset-statement",
+        "resident-register",
+        "id-card",
+        "family-relation-cert",
+        "enrollment-cert"
+      ],
+      "exclusiveWith": [
+        {
+          "id": "161300000099",
+          "quote": "공공주택특별법에 따른 공공임대주택(공공주택특별법 상 공공주택사업자가 공급하는 주택, 공무원연금공단 공무원임대주택 포함) 거주",
+          "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000150973Fw8eD6z"
+        }
+      ],
       "sources": [
         {
           "type": "api",
           "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999079&bnefType=all&svcId=999000000026",
           "checkedAt": "2026-12-17"
+        },
+        {
+          "type": "notice",
+          "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020207&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
+          "checkedAt": "2026-12-17"
+        },
+        {
+          "type": "notice",
+          "url": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000150973Fw8eD6z",
+          "checkedAt": "2026-12-17"
         }
       ],
-      "notes": [],
+      "notes": [
+        "세종서창·해밀 공고(2026-06-25)를 기준으로 했다. 공고마다 기준이 완화될 수 있다(예: 2026-07-09 새나루12단지는 입주자격 완화 공고).",
+        "공고문은 \"전년도 도시근로자\" 소득이라고 적고 금액을 함께 실었다. 그 금액이 금액표의 2026년 적용 금액과 같아 2026으로 적었다.",
+        "사회초년생(소득 활동 5년 이내), 신혼부부, 고령자, 주거급여수급자 계층은 넣지 않았다. 결혼한 사람은 \"해당 없음\"이 되므로 화면에 대상 범위를 알려야 한다.",
+        "API의 자산 기준(대학생 1억 원, 청년 2.73억 원)은 옛 값이다."
+      ],
       "reviewed": false,
       "api": {
         "updatedAt": "2026-05-08",
         "textHash": "c3fc8e2025b8213e"
-      }
+      },
+      "resultNotes": []
     },
     {
       "id": "999000000021",
@@ -185,31 +990,220 @@
         "housing"
       ],
       "region": "national",
-      "rule": null,
-      "checkBeforeApply": null,
-      "window": null,
+      "rule": {
+        "all": [
+          {
+            "type": "homeless",
+            "scope": "self",
+            "quote": "공고일 현재 무주택자인 미혼 청년으로서 소득 및 자산 기준을 충족하는",
+            "sourceUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021186&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
+          },
+          {
+            "type": "maritalStatus",
+            "oneOf": [
+              "single"
+            ],
+            "quote": "공고일 현재 무주택자인 미혼 청년으로서 소득 및 자산 기준을 충족하는",
+            "sourceUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021186&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
+          },
+          {
+            "any": [
+              {
+                "type": "age",
+                "basis": {
+                  "kind": "noticeDate"
+                },
+                "min": 19,
+                "max": 39,
+                "military": null,
+                "quote": "19세 이상인 사람 (1986.12.11. ~ 2007.12.10. 출생자)",
+                "sourceUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021186&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
+              },
+              {
+                "type": "studentStatus",
+                "oneOf": [
+                  "enrolled",
+                  "onLeave",
+                  "expectedGraduate"
+                ],
+                "quote": "대학교재학생(입학·복학 예정자 포함)",
+                "sourceUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021186&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
+              },
+              {
+                "all": [
+                  {
+                    "type": "timeSinceGraduation",
+                    "maxYears": 2,
+                    "quote": "졸업하거나 중퇴한 후 2년 이내인 사람(졸업유예자 포함)",
+                    "sourceUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300019376&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=17&mi=1026"
+                  },
+                  {
+                    "type": "jobStatus",
+                    "oneOf": [
+                      "unemployed"
+                    ],
+                    "quote": "직장에 재직 중이지 않은 19세 미만 또는 39세 초과 청년",
+                    "sourceUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300019376&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=17&mi=1026"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "type": "sensitiveStatus",
+                "oneOf": [
+                  "basicLivelihood",
+                  "singleParentFamily",
+                  "nearPoor"
+                ],
+                "quote": "생계·의료·주거급여 중 어느 하나에 해당하는 급여를 받는 수급자 가구",
+                "sourceUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021186&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
+              },
+              {
+                "all": [
+                  {
+                    "type": "householdIncome",
+                    "scope": "withParents",
+                    "table": "urbanWorkerIncome",
+                    "standardYear": 2026,
+                    "maxPercent": 100,
+                    "maxPercentBySize": {
+                      "1": 120,
+                      "2": 110
+                    },
+                    "quote": "본인과 부모의 월평균소득이 전년도 도시근로자 가구원수별 가구당 월평균소득의 100% 이하",
+                    "sourceUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021186&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
+                  },
+                  {
+                    "type": "assets",
+                    "scope": "withParents",
+                    "basis": "net",
+                    "max": 345000000,
+                    "quote": "총자산 34,500만원 이하",
+                    "sourceUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021186&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
+                  },
+                  {
+                    "type": "carValue",
+                    "scope": "withParents",
+                    "max": 45420000,
+                    "quote": "자동차 4,542만원 이하",
+                    "sourceUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021186&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "type": "personalIncome",
+                    "scope": "self",
+                    "period": "month",
+                    "max": 4576036,
+                    "quote": "(1인) 4,576,036원",
+                    "sourceUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021186&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
+                  },
+                  {
+                    "type": "assets",
+                    "scope": "self",
+                    "basis": "net",
+                    "max": 251000000,
+                    "quote": "총자산 25,100만원 이하",
+                    "sourceUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021186&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
+                  },
+                  {
+                    "type": "carValue",
+                    "scope": "self",
+                    "max": 45420000,
+                    "quote": "자동차 4,542만원 이하",
+                    "sourceUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021186&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "checkBeforeApply": [
+        {
+          "label": "외국인이 아닌지",
+          "reason": "드문 제외 대상",
+          "quote": "외국인은 신청 불가하며",
+          "sourceUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021186&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
+        }
+      ],
+      "window": {
+        "kind": "byNotice",
+        "lastPeriod": null,
+        "nextExpected": null,
+        "currentNotice": {
+          "start": "2026-12-21",
+          "end": "2026-12-23",
+          "rule": null,
+          "title": "[대전충남] 2026년 12월 청년 매입임대주택 예비입주자 모집",
+          "sourceUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021186&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
+        }
+      },
       "apply": {
-        "url": "https://apply.lh.or.kr/",
-        "methods": null,
-        "description": null,
-        "place": null,
+        "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancList.do?mi=1026",
+        "methods": [
+          "online"
+        ],
+        "description": "LH청약플러스에서 공고별로 신청",
+        "place": "LH청약플러스",
         "linkCheck": null
       },
-      "documents": null,
-      "exclusiveWith": null,
+      "documents": [
+        "resident-register",
+        "family-relation-cert",
+        "lh-consent-forms"
+      ],
+      "exclusiveWith": [
+        {
+          "id": "161300000099",
+          "quote": "공공주택특별법에 따른 공공임대주택(공공주택특별법 상 공공주택사업자가 공급하는 주택, 공무원연금공단 공무원임대주택 포함) 거주",
+          "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000150973Fw8eD6z"
+        }
+      ],
       "sources": [
         {
           "type": "api",
           "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999069&bnefType=all&svcId=999000000021",
           "checkedAt": "2026-12-17"
+        },
+        {
+          "type": "notice",
+          "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300019376&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=17&mi=1026",
+          "checkedAt": "2026-12-17"
+        },
+        {
+          "type": "notice",
+          "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021186&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+          "checkedAt": "2026-12-17"
+        },
+        {
+          "type": "notice",
+          "url": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000150973Fw8eD6z",
+          "checkedAt": "2026-12-17"
         }
       ],
-      "notes": [],
+      "notes": [
+        "청년 매입임대 공고(2026-12-10)를 기준으로 했다. 이 공고의 집은 대전·논산·천안·아산에 있고 세종은 없다.",
+        "공고 금액이 금액표의 2026년 적용 금액(1인 20%p, 2인 10%p 가산)과 같아 2026으로 적었다.",
+        "취업준비생의 \"졸업 후 2년 이내\" 정의는 이 공고 본문에 자세히 없어 LH 청년 전세임대 공고의 정의를 썼다.",
+        "일반(저소득층), 신혼부부 유형은 넣지 않았다."
+      ],
       "reviewed": false,
       "api": {
         "updatedAt": "2026-04-21",
         "textHash": "2f3369af348fcb28"
-      }
+      },
+      "resultNotes": [
+        {
+          "text": "현재 공고 주택은 대전·논산·천안·아산",
+          "when": null
+        }
+      ]
     },
     {
       "id": "999000000022",
@@ -220,31 +1214,242 @@
         "housing"
       ],
       "region": "national",
-      "rule": null,
-      "checkBeforeApply": null,
-      "window": null,
+      "rule": {
+        "all": [
+          {
+            "type": "homeless",
+            "scope": "self",
+            "quote": "(19~39세) 본인이 무주택자이고 19세 이상 39세 이하인 자",
+            "sourceUrl": "https://www.myhome.go.kr/hws/portal/cont/selectCharterRentalHouseView.do"
+          },
+          {
+            "any": [
+              {
+                "type": "age",
+                "basis": {
+                  "kind": "applicationDate"
+                },
+                "min": 19,
+                "max": 39,
+                "military": null,
+                "quote": "(19~39세) 본인이 무주택자이고 19세 이상 39세 이하인 자",
+                "sourceUrl": "https://www.myhome.go.kr/hws/portal/cont/selectCharterRentalHouseView.do"
+              },
+              {
+                "type": "studentStatus",
+                "oneOf": [
+                  "enrolled",
+                  "onLeave",
+                  "expectedGraduate"
+                ],
+                "quote": "(대학생) 본인이 무주택자이고 입주신청일 현재 해당연도 입학 및 복학 예정자를 포함한 대학생",
+                "sourceUrl": "https://www.myhome.go.kr/hws/portal/cont/selectCharterRentalHouseView.do"
+              },
+              {
+                "all": [
+                  {
+                    "type": "timeSinceGraduation",
+                    "maxYears": 2,
+                    "quote": "졸업하거나 중퇴한 후 2년 이내(졸업유예자 포함)",
+                    "sourceUrl": "https://www.myhome.go.kr/hws/portal/cont/selectCharterRentalHouseView.do"
+                  },
+                  {
+                    "type": "jobStatus",
+                    "oneOf": [
+                      "unemployed"
+                    ],
+                    "quote": "직장에 재직 중이지 않은 자",
+                    "sourceUrl": "https://www.myhome.go.kr/hws/portal/cont/selectCharterRentalHouseView.do"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "type": "sensitiveStatus",
+                "oneOf": [
+                  "basicLivelihood",
+                  "singleParentFamily",
+                  "nearPoor"
+                ],
+                "quote": "1순위 : 생계·의료·주거급여 수급가구, 차상위계층 가구, 보호대상 한부모가족 가구",
+                "sourceUrl": "https://www.myhome.go.kr/hws/portal/cont/selectCharterRentalHouseView.do"
+              },
+              {
+                "all": [
+                  {
+                    "type": "householdIncome",
+                    "scope": "withParents",
+                    "table": "urbanWorkerIncome",
+                    "standardYear": null,
+                    "maxPercent": 100,
+                    "quote": "2순위 : 본인과 부모의 월평균소득이 전년도 도시근로자 가구당 월평균 소득의 100% 이하이고 국민임대 자산 기준을 충족하는 자",
+                    "sourceUrl": "https://www.myhome.go.kr/hws/portal/cont/selectCharterRentalHouseView.do"
+                  },
+                  {
+                    "type": "assets",
+                    "scope": "withParents",
+                    "basis": "net",
+                    "max": 345000000,
+                    "quote": "세대구성원 전원이 보유하고 있는 모든 총자산가액 합산 기준 3억 4,500만원 이하",
+                    "sourceUrl": "https://www.myhome.go.kr/hws/portal/cont/selectNationalRentalHouseView.do"
+                  },
+                  {
+                    "type": "carValue",
+                    "scope": "withParents",
+                    "max": 45420000,
+                    "quote": "세대구성원 전원이 보유하고 있는 모든 자동차가액 4,542만원 이하",
+                    "sourceUrl": "https://www.myhome.go.kr/hws/portal/cont/selectNationalRentalHouseView.do"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "type": "householdIncome",
+                    "scope": "self",
+                    "table": "urbanWorkerIncome",
+                    "standardYear": null,
+                    "maxPercent": 100,
+                    "quote": "3순위 : 본인의 월평균소득이 전년도 도시근로자 가구당 월평균 소득 이하이고 행복주택(청년) 자산 기준을 충족하는 자",
+                    "sourceUrl": "https://www.myhome.go.kr/hws/portal/cont/selectCharterRentalHouseView.do"
+                  },
+                  {
+                    "type": "assets",
+                    "scope": "self",
+                    "basis": "net",
+                    "max": 251000000,
+                    "quote": "총 자산가액이 25,100만원 이하",
+                    "sourceUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020207&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026"
+                  },
+                  {
+                    "type": "carValue",
+                    "scope": "self",
+                    "max": 45420000,
+                    "quote": "자동차가액이 4,542만원 이하",
+                    "sourceUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020207&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "checkBeforeApply": [],
+      "window": {
+        "kind": "byNotice",
+        "lastPeriod": null,
+        "nextExpected": null,
+        "currentNotice": {
+          "start": "2026-02-24",
+          "end": "2026-12-31",
+          "endTime": "18:00",
+          "title": "2026년 청년 전세임대 1순위 수시모집",
+          "rule": {
+            "all": [
+              {
+                "type": "maritalStatus",
+                "oneOf": [
+                  "single"
+                ],
+                "quote": "신청일 현재 본인이 무주택자이면서 혼인 중이 아닌",
+                "sourceUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300019376&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=17&mi=1026"
+              },
+              {
+                "type": "sensitiveStatus",
+                "oneOf": [
+                  "basicLivelihood",
+                  "singleParentFamily",
+                  "nearPoor"
+                ],
+                "quote": "생계 · 주거 · 의료급여 수급 가구의 청년",
+                "sourceUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300019376&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=17&mi=1026"
+              }
+            ]
+          },
+          "quote": "2026. 02. 24. (화) 10:00 ~ 2026. 12. 31. (목) 18:00",
+          "sourceUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300019376&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=17&mi=1026"
+        }
+      },
       "apply": {
-        "url": "https://apply.lh.or.kr/",
-        "methods": null,
-        "description": null,
-        "place": null,
+        "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300019376&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=17&mi=1026",
+        "methods": [
+          "online"
+        ],
+        "description": "LH청약플러스에서만 신청(서류 스캔 첨부)",
+        "place": "LH청약플러스",
         "linkCheck": null
       },
-      "documents": null,
-      "exclusiveWith": null,
+      "documents": [
+        "resident-register",
+        "family-relation-cert",
+        "lh-consent-forms",
+        "benefit-status-cert"
+      ],
+      "exclusiveWith": [
+        {
+          "id": "161300000099",
+          "quote": "공공주택특별법에 따른 공공임대주택(공공주택특별법 상 공공주택사업자가 공급하는 주택, 공무원연금공단 공무원임대주택 포함) 거주",
+          "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000150973Fw8eD6z"
+        }
+      ],
       "sources": [
         {
           "type": "api",
           "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999070&bnefType=all&svcId=999000000022",
           "checkedAt": "2026-12-17"
+        },
+        {
+          "type": "notice",
+          "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020207&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
+          "checkedAt": "2026-12-17"
+        },
+        {
+          "type": "notice",
+          "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300019376&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=17&mi=1026",
+          "checkedAt": "2026-12-17"
+        },
+        {
+          "type": "agency",
+          "url": "https://www.myhome.go.kr/hws/portal/cont/selectCharterRentalHouseView.do",
+          "checkedAt": "2026-12-17"
+        },
+        {
+          "type": "agency",
+          "url": "https://www.myhome.go.kr/hws/portal/cont/selectNationalRentalHouseView.do",
+          "checkedAt": "2026-12-17"
+        },
+        {
+          "type": "notice",
+          "url": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000150973Fw8eD6z",
+          "checkedAt": "2026-12-17"
         }
       ],
-      "notes": [],
+      "notes": [
+        "정책 자체 자격(1~3순위)은 마이홈 안내를, 이번 공고 자격(1순위, 미혼)은 LH 공고를 근거로 나눠 적었다. 이번 공고의 \"지금 신청\"은 두 자격을 모두 충족할 때만 붙인다.",
+        "마이홈 안내에 2·3순위 소득의 기준 연도가 없어 비워 두었다. 그래서 2·3순위 소득은 모름으로 판정한다.",
+        "신청이 공급 물량을 넘으면 일찍 마감될 수 있다.",
+        "1순위에는 자립준비청년, 청소년복지시설 퇴소자도 있다. 이번 공고에서는 별도 경로(유스타트)로 신청한다.",
+        "일반(저소득층), 신혼·신생아, 다자녀 유형은 넣지 않았다."
+      ],
       "reviewed": false,
       "api": {
         "updatedAt": "2026-09-03",
         "textHash": "e63bb09cd794b7e9"
-      }
+      },
+      "resultNotes": [
+        {
+          "text": "해당하면 전세임대도 볼 수 있어요: 기초생활수급(생계·의료·주거급여) 가구, 차상위 가구, 보호대상 한부모가족",
+          "when": {
+            "type": "householdIncome",
+            "table": "medianIncome",
+            "standardYear": 2026,
+            "percent": 50
+          }
+        }
+      ]
     },
     {
       "id": "161300000088",
@@ -255,31 +1460,91 @@
         "housing"
       ],
       "region": "national",
-      "rule": null,
-      "checkBeforeApply": null,
-      "window": null,
+      "rule": {
+        "all": [
+          {
+            "type": "age",
+            "basis": {
+              "kind": "applicationDate"
+            },
+            "min": 19,
+            "max": 34,
+            "military": {
+              "kind": "subtract",
+              "maxYears": 6
+            },
+            "quote": "병역증명서에 의한 병역 이행기간이 증명되는 경우 현재 연령에서 병역 이행 기간(최대 6년)을 빼고 계산한 연령이 만 34세 이하인 사람 포함",
+            "sourceUrl": "https://nhuf.molit.go.kr/FP/FP07/FP0701/FP07010301.jsp"
+          },
+          {
+            "type": "homeless",
+            "scope": "self",
+            "quote": "주택을 소유하지 않은 무주택자",
+            "sourceUrl": "https://nhuf.molit.go.kr/FP/FP07/FP0701/FP07010301.jsp"
+          },
+          {
+            "type": "personalIncome",
+            "scope": "self",
+            "minExclusive": 0,
+            "max": 70000000,
+            "quote": "총급여액이 7천만원 이하인 근로소득자 또는 종합소득금액이 7천만원 이하인 사업·기타소득자",
+            "sourceUrl": "https://nhuf.molit.go.kr/FP/FP07/FP0701/FP07010301.jsp"
+          }
+        ]
+      },
+      "checkBeforeApply": [
+        {
+          "label": "직전 해 소득을 신고했거나 급여명세표로 증명할 수 있는지",
+          "reason": "은행이 서류로 확인",
+          "quote": "소득세 신고·납부 이행 등이 증빙된 자",
+          "sourceUrl": "https://nhuf.molit.go.kr/FP/FP07/FP0701/FP07010301.jsp"
+        }
+      ],
+      "window": {
+        "kind": "always",
+        "lastPeriod": null,
+        "nextExpected": null,
+        "quote": "상시신청",
+        "sourceUrl": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999078&bnefType=all&svcId=161300000088"
+      },
       "apply": {
-        "url": null,
-        "methods": null,
-        "description": null,
-        "place": null,
+        "url": "https://nhuf.molit.go.kr/FP/FP07/FP0701/FP07010301.jsp",
+        "methods": [
+          "visit"
+        ],
+        "description": "주택도시기금 수탁은행에서 가입",
+        "place": "주택도시기금 수탁은행",
         "linkCheck": null
       },
-      "documents": null,
-      "exclusiveWith": null,
+      "documents": [
+        "id-card",
+        "income-proof",
+        "military-service-cert"
+      ],
+      "exclusiveWith": [],
       "sources": [
         {
           "type": "api",
           "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999078&bnefType=all&svcId=161300000088",
           "checkedAt": "2026-12-17"
+        },
+        {
+          "type": "agency",
+          "url": "https://nhuf.molit.go.kr/FP/FP07/FP0701/FP07010301.jsp",
+          "checkedAt": "2026-12-17"
         }
       ],
-      "notes": [],
+      "notes": [
+        "API는 소득을 연 5천만 원 이하로 적었지만 기금 안내는 7천만 원 이하다. 기금 안내를 따랐다.",
+        "소득이 없으면 가입할 수 없다. 현역병 등 비과세 소득만 있는 사람의 예외는 넣지 않았다.",
+        "병역 기간은 최대 6년까지 나이에서 뺀다."
+      ],
       "reviewed": false,
       "api": {
         "updatedAt": "2026-05-08",
         "textHash": "81f6a685bc19776f"
-      }
+      },
+      "resultNotes": []
     },
     {
       "id": "161300000101",
@@ -290,31 +1555,126 @@
         "housing"
       ],
       "region": "national",
-      "rule": null,
-      "checkBeforeApply": null,
-      "window": null,
+      "rule": {
+        "all": [
+          {
+            "type": "homeless",
+            "scope": "self",
+            "quote": "무주택자로서 다음의 요건을 모두 갖춘 사람",
+            "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=154976247&bylClsCd=110201"
+          },
+          {
+            "type": "maritalStatus",
+            "oneOf": [
+              "single"
+            ],
+            "quote": "혼인 중이 아닐 것",
+            "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=154976247&bylClsCd=110201"
+          },
+          {
+            "type": "age",
+            "basis": {
+              "kind": "noticeDate"
+            },
+            "min": 18,
+            "max": 39,
+            "military": null,
+            "quote": "18세 이상 39세 이하일 것",
+            "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=154976247&bylClsCd=110201"
+          },
+          {
+            "type": "householdIncome",
+            "scope": "own",
+            "table": "medianIncome",
+            "standardYear": 2026,
+            "maxPercent": 150,
+            "maxPercentBySize": {
+              "1": 170,
+              "2": 160
+            },
+            "quote": "기준 중위소득”이라 한다)의 150퍼센트(가구원 수가 1명인 경우에는 170퍼센트, 2명인 경우에는 160퍼센트) 이하일 것",
+            "sourceUrl": "https://www.law.go.kr/LSW/flDownload.do?flSeq=154976247&bylClsCd=110201"
+          },
+          {
+            "type": "assets",
+            "scope": "household",
+            "basis": "net",
+            "max": 345000000,
+            "quote": "세대구성원 전원이 보유하고 있는 모든 총자산가액 합산 기준 3억 4,500만원 이하",
+            "sourceUrl": "https://www.myhome.go.kr/hws/portal/cont/selectIntegratedPubRentalHouseView.do"
+          },
+          {
+            "type": "carValue",
+            "scope": "household",
+            "max": 45420000,
+            "quote": "세대구성원 전원이 보유하고 있는 모든 자동차가액 4,542만원 이하",
+            "sourceUrl": "https://www.myhome.go.kr/hws/portal/cont/selectIntegratedPubRentalHouseView.do"
+          }
+        ]
+      },
+      "checkBeforeApply": [],
+      "window": {
+        "kind": "byNotice",
+        "lastPeriod": null,
+        "nextExpected": null
+      },
       "apply": {
         "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancList.do?mi=1026",
-        "methods": null,
-        "description": null,
-        "place": null,
+        "methods": [
+          "online"
+        ],
+        "description": "LH청약플러스에서 공고별로 신청",
+        "place": "LH청약플러스",
         "linkCheck": null
       },
-      "documents": null,
-      "exclusiveWith": null,
+      "documents": [
+        "lh-consent-forms",
+        "asset-statement",
+        "resident-register",
+        "family-relation-cert"
+      ],
+      "exclusiveWith": [
+        {
+          "id": "161300000099",
+          "quote": "공공주택특별법에 따른 공공임대주택(공공주택특별법 상 공공주택사업자가 공급하는 주택, 공무원연금공단 공무원임대주택 포함) 거주",
+          "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000150973Fw8eD6z"
+        }
+      ],
       "sources": [
         {
           "type": "api",
           "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2103502&bnefType=all&svcId=161300000101",
           "checkedAt": "2026-12-17"
+        },
+        {
+          "type": "law",
+          "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=154976247&bylClsCd=110201",
+          "checkedAt": "2026-12-17"
+        },
+        {
+          "type": "agency",
+          "url": "https://www.myhome.go.kr/hws/portal/cont/selectIntegratedPubRentalHouseView.do",
+          "checkedAt": "2026-12-17"
+        },
+        {
+          "type": "notice",
+          "url": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000150973Fw8eD6z",
+          "checkedAt": "2026-12-17"
         }
       ],
-      "notes": [],
+      "notes": [
+        "자격은 공공주택 특별법 시행규칙 별표 5의2(2025-08-01 개정), 자산 금액은 마이홈 안내를 근거로 했다. 세종 공고는 찾지 못했다.",
+        "소득 기준 연도는 법령에 없고, 마이홈 안내의 \"소득기준 (2026년도 적용기준)\"을 따라 2026으로 적었다.",
+        "1인 가구는 150%가 아니라 170%, 2인 가구는 160%까지 일반공급 자격이 된다.",
+        "서류는 공고마다 다르다. LH 임대주택에서 공통으로 받는 서류만 적었다.",
+        "신혼부부·고령자·일반 계층과 우선공급은 넣지 않았다."
+      ],
       "reviewed": false,
       "api": {
         "updatedAt": "2026-05-08",
         "textHash": "87cbdf39d12d6bdf"
-      }
+      },
+      "resultNotes": []
     },
     {
       "id": "569000000390",
