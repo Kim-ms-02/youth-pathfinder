@@ -1,0 +1,35 @@
+import { describe, expect, it } from "vitest";
+import documentFile from "../data/documents.json";
+import standards from "../data/income-standards.json";
+import policyFile from "../data/policies.json";
+import { isGroup, judgePolicy, listConditions, type Policy } from "../src/lib/policy/eligibility";
+import { judgeWindow, type PolicyWindow } from "../src/lib/policy/window";
+
+const policies = policyFile.policies;
+const ids = policies.map(({ id }) => id);
+
+describe("data/policies.json", () => {
+  it.each(policies.map((policy) => [policy.name, policy] as const))("%s is complete", (_, policy) => {
+    const rules = [policy.rule, policy.window.currentNotice?.rule].filter(Boolean) as Policy["rule"][];
+    for (const condition of [...rules.flatMap(listConditions), ...policy.checkBeforeApply, ...policy.exclusiveWith]) {
+      expect(isGroup(condition as never)).toBe(false);
+      expect(condition).toMatchObject({ quote: expect.stringMatching(/\S/), sourceUrl: expect.stringMatching(/^https:\/\//) });
+    }
+    const documentIds = documentFile.documents.map(({ id }) => id);
+    expect(policy.documents.filter((id) => !documentIds.includes(id))).toEqual([]);
+    for (const { id } of policy.exclusiveWith) {
+      expect(ids).toContain(id);
+      expect(policies.find((other) => other.id === id)?.exclusiveWith.map((back) => back.id)).toContain(policy.id);
+    }
+    expect(judgePolicy(policy as unknown as Policy, {}, { today: "2026-12-18", standards }).status).toBe("check");
+  });
+
+  it("shows no apply button for the periods that have ended", () => {
+    const statusOn = (date: string) =>
+      Object.fromEntries(policies.map(({ id, window }) => [id, judgeWindow(window as unknown as PolicyWindow, { date, time: "12:00" }, true)]));
+    const today = statusOn("2026-12-18");
+    expect(ids.filter((id) => today[id] === "closed")).toEqual(["161300000099", "569000000390", "569000000346", "134200000046"]);
+    expect(today["999000000021"]).toBe("byNotice");
+    expect(statusOn("2026-12-22")["999000000021"]).toBe("open");
+  });
+});
