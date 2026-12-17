@@ -1773,13 +1773,20 @@
       ],
       "window": {
         "kind": "fixed",
-        "start": "2026-03-30",
-        "end": "2026-04-23",
-        "endTime": "17:00",
-        "lastPeriod": null,
-        "nextExpected": null,
-        "quote": "2026. 3. 30.(월) ~ 4. 23.(목) 17:00 까지",
-        "sourceUrl": "https://www.jobaram.com/employ_service/view/id/177"
+        "lastPeriod": {
+          "start": "2026-03-30",
+          "end": "2026-04-23",
+          "endTime": "17:00",
+          "title": "2026년 세종시 청년 구직활동비 지원사업 모집 연장 공고",
+          "quote": "2026. 3. 30.(월) ~ 4. 23.(목) 17:00 까지",
+          "sourceUrl": "https://www.jobaram.com/employ_service/view/id/177"
+        },
+        "nextExpected": {
+          "text": "2027년 3~4월 (올해는 3월 30일에 시작)",
+          "estimated": true,
+          "quote": "2026. 3. 30.(월) ~ 4. 23.(목) 17:00 까지",
+          "sourceUrl": "https://www.jobaram.com/employ_service/view/id/177"
+        }
       },
       "apply": {
         "url": "https://www.jobaram.com/employ_service",
@@ -1840,7 +1847,7 @@
         "기관은 건강보험료로 소득을 확인한다. 가구원 수는 건강보험 자격확인서를 따르므로 부모의 피부양자면 부모 쪽 가구로 본다.",
         "워크넷 구직등록 조건은 진흥원 안내와 API에는 있지만 공고문 신청자격에는 없다.",
         "공고문 글자가 파일에서 뒤섞여 나와, 화면으로 공고문을 보고 인용문을 옮겨 적었다.",
-        "2027년 공고 시기는 근거 문장이 없어 비워 두었다. 2025년은 4월 말, 2026년은 3월 말에 모집을 시작했다."
+        "다음 공고 시기는 추정이다. 모집 시작이 2025년은 4월 말, 2026년은 3월 말이었다. 2027년 공고는 아직 없다."
       ],
       "reviewed": false,
       "api": {
