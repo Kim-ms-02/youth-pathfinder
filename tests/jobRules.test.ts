@@ -35,3 +35,40 @@ describe("Sejong interview suit rental", () => {
     expect(judge({ studentStatus: "enrolled", jobStatus: "over30Hours" })).toBe("unmet");
   });
 });
+
+describe("youth challenge programme: time away from work and study", () => {
+  const challenge = policyById("149200005033");
+  // Aged 18 to 34, outside Sejong, and not in one of the groups the agent never asks about.
+  const judge = (answers: Answers) =>
+    judgeRule(challenge?.rule as Rule, (condition) => {
+      if (condition.type === "age") return condition["max"] === 34 ? "met" : "unmet";
+      if (condition.type === "sensitiveStatus" || condition.type === "registeredRegion") return "unmet";
+      return judgeAnswer(condition, { studentStatus: "graduated", jobStatus: "unemployed", ...answers });
+    });
+  const sixMonths = { from: 6, to: null };
+  const underSixMonths = { from: 0, to: 5 };
+
+  it("is met after six months or more", () => {
+    expect(judge({ inactivePeriod: sixMonths })).toBe("met");
+  });
+
+  it("is unknown, not unmet, under six months because of the high school graduate exception", () => {
+    expect(judge({ inactivePeriod: underSixMonths })).toBe("unknown");
+    expect(judge({ studentStatus: "onLeave", inactivePeriod: underSixMonths })).toBe("unknown");
+    expect(judge({})).toBe("unknown");
+  });
+
+  it("is unmet for people who are studying or working 30 hours or more", () => {
+    for (const inactivePeriod of [sixMonths, underSixMonths, undefined]) {
+      expect(judge({ studentStatus: "enrolled", inactivePeriod })).toBe("unmet");
+      expect(judge({ studentStatus: "remoteUniversity", inactivePeriod })).toBe("unmet");
+      expect(judge({ jobStatus: "over30Hours", inactivePeriod })).toBe("unmet");
+    }
+  });
+
+  it("tells every user about the exception", () => {
+    expect(challenge?.resultNotes).toContainEqual({
+      text: "고등학교 졸업 후 진학하지 않은 사람 등은 6개월 미만이어도 참여할 수 있어요", when: null,
+    });
+  });
+});
