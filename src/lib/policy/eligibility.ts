@@ -35,7 +35,13 @@ export interface Condition {
 
 export type Rule = { all: Rule[] } | { any: Rule[] } | Condition;
 
-export type Answers = Record<string, string | boolean | readonly string[] | IncomeRange | undefined>;
+// Whole months, from `from` to `to` (null means no upper end).
+export interface MonthRange {
+  from: number;
+  to: number | null;
+}
+
+export type Answers = Record<string, string | boolean | readonly string[] | IncomeRange | MonthRange | undefined>;
 
 const isAll = (rule: Rule): rule is { all: Rule[] } => "all" in rule;
 const isAny = (rule: Rule): rule is { any: Rule[] } => "any" in rule;
@@ -63,10 +69,20 @@ export function judgeAnswer(condition: Condition, answers: Answers): Verdict {
     if (typeof limit !== "number") throw new Error(`${type}: no limit`);
     return answer === undefined ? "unknown" : compareIncome(answer as IncomeRange, { max: limit });
   }
+  if (type === "inactivePeriod") return judgeMonths(condition, answer as MonthRange | undefined);
   if (!oneOf && !noneOf && value === undefined) throw new Error(`Cannot judge ${type}`);
   if (answer === undefined) return "unknown";
   const chosen = Array.isArray(answer) ? (answer as string[]) : [answer];
   if (noneOf) return chosen.some((item) => noneOf.includes(String(item))) ? "unmet" : "met";
   if (oneOf) return chosen.some((item) => oneOf.includes(String(item))) ? "met" : "unmet";
   return answer === value ? "met" : "unmet";
+}
+
+function judgeMonths({ minMonths, underMonths }: Condition, answer: MonthRange | undefined): Verdict {
+  const limit = minMonths ?? underMonths;
+  if (typeof limit !== "number") throw new Error("inactivePeriod: no limit");
+  if (!answer) return "unknown";
+  const isLong = answer.from >= limit ? "met" : answer.to !== null && answer.to < limit ? "unmet" : "unknown";
+  if (minMonths !== undefined || isLong === "unknown") return isLong;
+  return isLong === "met" ? "unmet" : "met";
 }
