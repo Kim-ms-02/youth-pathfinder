@@ -1,11 +1,20 @@
 // Builds data/policy-list.json, the link-only list, from the Gov24 public service API.
 // Usage: npm run fetch-policy-list
-import { readFileSync, writeFileSync } from "node:fs";
+// extraPurposes is written by hand in the output file and kept on every run.
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { buildRegionIndex, isYouthPolicy, parseAgencyRegion, PURPOSE_FIELDS } from "../src/lib/policy/policyList.ts";
+import {
+  buildRegionIndex,
+  isYouthPolicy,
+  keepExtraPurposes,
+  parseAgencyRegion,
+  PURPOSE_FIELDS,
+  type ListedPolicy,
+} from "../src/lib/policy/policyList.ts";
 import { API_BASE, readServiceKey, text, todayInKorea, type ApiRow } from "./gov24.ts";
 
 const ROOT = join(import.meta.dirname, "..");
+const OUTPUT = join(ROOT, "data/policy-list.json");
 const PAGE_SIZE = 1000;
 
 // Reviewed by hand, national and Sejong only. Other regions are filtered by rule alone.
@@ -79,7 +88,7 @@ async function main(): Promise<void> {
   const index = buildRegionIndex(agencies("광역시도"), agencies("시군구"));
   const knownFields = new Set<string>(Object.values(PURPOSE_FIELDS).flat());
 
-  const policies = [];
+  const policies: ListedPolicy[] = [];
   const unknownRegion: string[] = [];
   for (const row of services) {
     const id = String(row["서비스ID"]);
@@ -117,10 +126,13 @@ async function main(): Promise<void> {
   const regions = Object.fromEntries(
     [...index.sigungusBySido].map(([sido, sigungus]) => [sido, sigungus.sort((a, b) => a.localeCompare(b, "ko"))]),
   );
+  const previous = existsSync(OUTPUT)
+    ? (JSON.parse(readFileSync(OUTPUT, "utf8")) as { policies: ListedPolicy[] }).policies
+    : [];
   // One policy per line keeps diffs readable.
-  const lines = policies.map((policy) => `    ${JSON.stringify(policy)}`).join(",\n");
+  const lines = keepExtraPurposes(previous, policies).map((policy) => `    ${JSON.stringify(policy)}`).join(",\n");
   writeFileSync(
-    join(ROOT, "data/policy-list.json"),
+    OUTPUT,
     `{\n  "snapshotDate": "${todayInKorea()}",\n  "regions": ${JSON.stringify(regions)},\n  "policies": [\n${lines}\n  ]\n}\n`,
   );
   console.log(`policies: ${policies.length} of ${services.length}, region unknown (left out): ${unknownRegion.length}`);

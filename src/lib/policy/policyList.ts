@@ -10,6 +10,17 @@ export const PURPOSE_FIELDS = {
   farmingFishing: ["농림축산어업"],
 } as const;
 
+export const PURPOSE_LABELS: Record<keyof typeof PURPOSE_FIELDS, string> = {
+  housing: "주거",
+  job: "취업",
+  education: "교육·자격증",
+  financeLiving: "금융·생활",
+  culture: "문화",
+  health: "건강",
+  welfareLegal: "복지·법률",
+  farmingFishing: "농어업",
+};
+
 export interface Place {
   sido: string;
   sigungu: string | null;
@@ -143,6 +154,22 @@ export interface ListedPolicy {
   /** Source wording, shown as is. */
   deadline: string;
   updatedAt: string;
+  /** Purpose names added by hand, for policies people would also look for elsewhere. */
+  extraPurposes?: string[];
+}
+
+// The source has no such field, so a new fetch must take it from the previous list.
+export function keepExtraPurposes(previous: ListedPolicy[], fetched: ListedPolicy[]): ListedPolicy[] {
+  const byId = new Map(
+    previous.flatMap(({ id, extraPurposes }) => (extraPurposes ? [[id, extraPurposes] as const] : [])),
+  );
+  const fetchedIds = new Set(fetched.map(({ id }) => id));
+  const lost = [...byId.keys()].filter((id) => !fetchedIds.has(id));
+  if (lost.length > 0) throw new Error(`extraPurposes set but no longer listed, remove by hand first: ${lost.join(", ")}`);
+  return fetched.map((policy) => {
+    const extraPurposes = byId.get(policy.id);
+    return extraPurposes ? { ...policy, extraPurposes } : policy;
+  });
 }
 
 export interface ArrangedPolicy extends ListedPolicy {
@@ -218,7 +245,7 @@ export function arrangePolicyList(
   const fields: readonly string[] = PURPOSE_FIELDS[purpose];
   const arranged: ArrangedPolicyList = { registered: [], living: [], national: [] };
   for (const listed of policies) {
-    if (!fields.includes(listed.field)) continue;
+    if (!fields.includes(listed.field) && !listed.extraPurposes?.includes(PURPOSE_LABELS[purpose])) continue;
     const end = findDeadlineEnd(listed.deadline);
     const policy = { ...listed, closed: end !== null && end < today };
     if (policy.region.scope === "national") arranged.national.push(policy);
