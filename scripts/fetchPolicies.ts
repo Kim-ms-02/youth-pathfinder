@@ -53,7 +53,6 @@ const SELECTIONS: Selection[] = [
   { id: "149200005006", purpose: "job", region: "national" },
   { id: "149200005023", purpose: "job", region: "national" },
   { id: "149200005033", purpose: "job", region: "national" },
-  { id: "174100000088", purpose: "job", region: "national" },
   { id: "134200000046", purpose: "job", region: "national" },
 ];
 
