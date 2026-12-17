@@ -12,7 +12,8 @@
     "start": "next start",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "fetch-policies": "node --env-file=.env.local scripts/fetchPolicies.ts"
+    "fetch-policies": "node --env-file=.env.local scripts/fetchPolicies.ts",
+    "fetch-policy-list": "node --env-file=.env.local scripts/fetchPolicyList.ts"
   },
   "dependencies": {
     "next": "16.5.3",
