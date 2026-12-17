@@ -46,6 +46,13 @@ export function birthRangeFromAge(age: number, today: string): BirthRange {
 
 export function judgeAge(condition: AgeCondition, { birth, militaryMonths }: AgePerson, today: string): Verdict {
   if (!birth) return "unknown";
+  if (condition.basis.kind === "noticeDate" && !condition.basis.date) {
+    // The next notice may come any day within a year, so both ends of that year must agree.
+    const [first, last] = [today, addMonths(today, 12)].map((date) =>
+      judgeAge({ ...condition, basis: { kind: "noticeDate", date } }, { birth, militaryMonths }, today),
+    );
+    return first !== undefined && first === last ? first : "unknown";
+  }
   if (!condition.military) return judgeWithService(condition, birth, 0, today);
   const limit = condition.military.maxYears * 12;
   if (militaryMonths !== undefined) return judgeWithService(condition, birth, Math.min(militaryMonths, limit), today);
@@ -61,7 +68,6 @@ function judgeWithService(condition: AgeCondition, birth: BirthRange, months: nu
     if (birth.latest < from || birth.earliest > to) return "unmet";
     return birth.earliest >= from && birth.latest <= to ? "met" : "unknown";
   }
-  // Without a date in the data, the notice is taken to be published today.
   const reference = date ?? today;
   const isOldEnough = (born: string) => ageOn(born, reference) >= (condition.min ?? 0);
   // Service extends the upper age only.
