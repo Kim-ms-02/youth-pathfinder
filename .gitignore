@@ -7,3 +7,6 @@ runs/
 .DS_Store
 *.tsbuildinfo
 notes/
+next-env.d.ts
+*.mp4
+*.mov
