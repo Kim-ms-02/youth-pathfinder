@@ -7,7 +7,9 @@ import {
   isShownInRegion,
   isYouthPolicy,
   parseAgencyRegion,
+  keepExtraPurposes,
   PURPOSE_FIELDS,
+  PURPOSE_LABELS,
   resolvePlace,
   type ListedPolicy,
   type UserRegions,
@@ -211,6 +213,16 @@ describe("arrangePolicyList", () => {
     expect(list.registered.filter(({ closed }) => closed).map(({ id }) => id)).toEqual(["cheonan-ended"]);
   });
 
+  it("also shows a policy under its extra purposes, without removing it from its own", () => {
+    const counselling = { ...policy("counselling", { scope: "national" }, "2026-01-01", "생활안정"), extraPurposes: ["취업"] };
+    const plain = policy("plain", { scope: "national" }, "2026-01-01", "생활안정");
+    const shown = (purpose: keyof typeof PURPOSE_FIELDS) =>
+      ids(arrangePolicyList([counselling, plain], purpose, {}, TODAY).national);
+    expect(shown("job")).toEqual(["counselling"]);
+    expect(shown("financeLiving")).toEqual(["counselling", "plain"]);
+    expect(shown("housing")).toEqual([]);
+  });
+
   it("keeps a policy open on its last day", () => {
     const lastDay = policy("last-day", { scope: "national" }, "2026-01-01", "고용·창업", "2026.12.01~2026.12.17");
     expect(arrangePolicyList([lastDay], "job", {}, TODAY).national[0]?.closed).toBe(false);
@@ -277,5 +289,37 @@ describe("findDeadlineEnd", () => {
 describe("data/policy-list.json deadlines", () => {
   it("keeps the source deadline text for every policy", () => {
     expect((snapshot.policies as ListedPolicy[]).every((policy) => policy.deadline?.trim())).toBe(true);
+  });
+});
+
+describe("keepExtraPurposes", () => {
+  const listed = (id: string, name = id) =>
+    ({ id, name, summary: null, agency: "", field: "생활안정", region: { scope: "national" }, url: "", deadline: "", updatedAt: "" }) as ListedPolicy;
+
+  it("carries the hand-written purposes over to newly fetched policies", () => {
+    const previous = [{ ...listed("a", "old name"), extraPurposes: ["취업"] }, listed("b")];
+    expect(keepExtraPurposes(previous, [listed("a", "new name"), listed("b"), listed("c")])).toEqual([
+      { ...listed("a", "new name"), extraPurposes: ["취업"] },
+      listed("b"),
+      listed("c"),
+    ]);
+  });
+
+  it("stops instead of losing them when the policy is no longer in the list", () => {
+    expect(() => keepExtraPurposes([{ ...listed("a"), extraPurposes: ["취업"] }], [listed("b")])).toThrow("a");
+  });
+});
+
+describe("data/policy-list.json extra purposes", () => {
+  const policies = snapshot.policies as ListedPolicy[];
+
+  it("uses only the purpose names shown on screen", () => {
+    const names: string[] = Object.values(PURPOSE_LABELS);
+    expect(policies.flatMap(({ extraPurposes }) => extraPurposes ?? []).filter((name) => !names.includes(name))).toEqual([]);
+  });
+
+  it("shows 구직자 도약보장 패키지 under job", () => {
+    const { national } = arrangePolicyList(policies, "job", {}, "2026-12-17");
+    expect(national.map(({ id }) => id)).toContain("174100000088");
   });
 });
