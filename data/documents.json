@@ -167,6 +167,118 @@
       "url": null,
       "online": true,
       "linkCheck": null
+    },
+    {
+      "id": "resident-register-abstract",
+      "name": "주민등록표 초본",
+      "issuer": "정부24, 주민센터",
+      "url": "https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=13100000015",
+      "online": true,
+      "linkCheck": null
+    },
+    {
+      "id": "privacy-consent",
+      "name": "개인정보 수집·이용 동의서",
+      "issuer": "신청 기관(서식)",
+      "url": null,
+      "online": true,
+      "linkCheck": null
+    },
+    {
+      "id": "resume-job-plan",
+      "name": "이력서와 구직활동계획서",
+      "issuer": "잡아람 공고 첨부파일(서식)",
+      "url": null,
+      "online": true,
+      "linkCheck": null
+    },
+    {
+      "id": "employment-insurance-history",
+      "name": "고용·산재보험 자격 이력 내역서",
+      "issuer": "근로복지공단",
+      "url": "https://total.comwel.or.kr",
+      "online": true,
+      "linkCheck": null
+    },
+    {
+      "id": "health-insurance-cert",
+      "name": "건강보험 자격확인서",
+      "issuer": "국민건강보험공단",
+      "url": "https://www.nhis.or.kr",
+      "online": true,
+      "linkCheck": null
+    },
+    {
+      "id": "health-insurance-payment",
+      "name": "건강보험료 납부확인서",
+      "issuer": "국민건강보험공단",
+      "url": "https://www.nhis.or.kr",
+      "online": true,
+      "linkCheck": null
+    },
+    {
+      "id": "health-insurance-history",
+      "name": "건강보험 자격득실확인서",
+      "issuer": "국민건강보험공단",
+      "url": "https://www.nhis.or.kr",
+      "online": true,
+      "linkCheck": null
+    },
+    {
+      "id": "interview-proof",
+      "name": "면접 증빙자료(면접 안내 문자 등)",
+      "issuer": "면접 볼 회사",
+      "url": null,
+      "online": false,
+      "linkCheck": null
+    },
+    {
+      "id": "job-seeker-cert",
+      "name": "구직등록증",
+      "issuer": "고용24",
+      "url": "https://www.work24.go.kr",
+      "online": true,
+      "linkCheck": null
+    },
+    {
+      "id": "employment-support-application",
+      "name": "취업지원 신청서",
+      "issuer": "고용24, 고용센터(서식)",
+      "url": null,
+      "online": true,
+      "linkCheck": null
+    },
+    {
+      "id": "employment-support-consent",
+      "name": "개인정보·행정정보 이용 동의서(가구원 포함)",
+      "issuer": "고용24, 고용센터(서식)",
+      "url": null,
+      "online": true,
+      "linkCheck": null
+    },
+    {
+      "id": "employment-support-checklist",
+      "name": "수급자격 조사 및 결정을 위한 확인서",
+      "issuer": "고용24, 고용센터(서식)",
+      "url": null,
+      "online": true,
+      "linkCheck": null
+    },
+    {
+      "id": "training-card-application",
+      "name": "국민내일배움카드 발급 신청서",
+      "issuer": "고용24, 고용센터(서식)",
+      "url": null,
+      "online": true,
+      "linkCheck": null
+    },
+    {
+      "id": "scholarship-spending-plan",
+      "name": "취·창업지원금 사용계획서",
+      "issuer": "한국장학재단(서식)",
+      "url": null,
+      "online": true,
+      "linkCheck": null
     }
   ]
 }

@@ -1685,31 +1685,169 @@
         "job"
       ],
       "region": "sejong",
-      "rule": null,
-      "checkBeforeApply": null,
-      "window": null,
+      "rule": {
+        "all": [
+          {
+            "type": "registeredRegion",
+            "value": "sejong",
+            "quote": "(거 주) 세종시 계속 주민등록이 된 자(공고일 기준)",
+            "sourceUrl": "https://www.jobaram.com/employ_service/view/id/177"
+          },
+          {
+            "type": "age",
+            "basis": {
+              "kind": "birthDate"
+            },
+            "minBirthDate": "1986-01-01",
+            "maxBirthDate": "2007-12-31",
+            "military": null,
+            "quote": "(출생일기준) 1986.1.1. ~ 2007.12.31.",
+            "sourceUrl": "https://www.jobaram.com/employ_service/view/id/177"
+          },
+          {
+            "type": "jobStatus",
+            "oneOf": [
+              "unemployed",
+              "under30Hours"
+            ],
+            "quote": "(미취업) 주 근로 시간이 30시간 미만이며, 사업자 미등록자",
+            "sourceUrl": "https://www.jobaram.com/employ_service/view/id/177"
+          },
+          {
+            "type": "jobSeekerRegistered",
+            "value": true,
+            "quote": "미취업 혹은 근로시간 주 30시간 미만, 워크넷 구직등록자",
+            "sourceUrl": "https://sjepa.or.kr/programs-jobs-youth-hope-card"
+          },
+          {
+            "type": "householdIncome",
+            "scope": "healthInsurance",
+            "table": "medianIncome",
+            "standardYear": 2026,
+            "maxPercent": 150,
+            "quote": "(소 득) 가구 기준 중위소득 150% 이하인 자",
+            "sourceUrl": "https://www.jobaram.com/employ_service/view/id/177"
+          },
+          {
+            "type": "studentStatus",
+            "oneOf": [
+              "expectedGraduate",
+              "graduated",
+              "none",
+              "remoteUniversity"
+            ],
+            "quote": "⑤ 고등·대학교 또는 대학원 재학생(휴학생 포함) ※ 단, 졸업유예(예정)자, 방통대 및 사이버대학 재학생, 직업계고 졸업반 은 지원 가능",
+            "sourceUrl": "https://www.jobaram.com/employ_service/view/id/177"
+          },
+          {
+            "type": "receivingBenefit",
+            "noneOf": [
+              "unemploymentBenefit"
+            ],
+            "quote": "④ 현재 고용노동부 실업급여 수급 중인 자",
+            "sourceUrl": "https://www.jobaram.com/employ_service/view/id/177"
+          },
+          {
+            "type": "receivingBenefit",
+            "noneOf": [
+              "jobSupportWithin6Months"
+            ],
+            "quote": "③ 6개월 이내 기타 국가 및 지자체가 운영하는 취업 지원사업*에 참여했던 자",
+            "sourceUrl": "https://www.jobaram.com/employ_service/view/id/177"
+          }
+        ]
+      },
+      "checkBeforeApply": [
+        {
+          "label": "예전에 세종 청년희망내일센터의 구직·창업활동비를 받은 적이 없는지",
+          "reason": "센터가 지급 기록으로 확인",
+          "quote": "① 세종 청년희망내일센터 구직 및 창업활동비 지원을 이미 받은 자",
+          "sourceUrl": "https://www.jobaram.com/employ_service/view/id/177"
+        },
+        {
+          "label": "구직활동계획서 심사로 80명을 뽑음",
+          "reason": "자격이 아니라 선발 방법",
+          "quote": "구직활동계획서는 최종 선정 심사에 반영되므로 작성에 유의",
+          "sourceUrl": "https://www.jobaram.com/employ_service/view/id/177"
+        }
+      ],
+      "window": {
+        "kind": "fixed",
+        "start": "2026-03-30",
+        "end": "2026-04-23",
+        "endTime": "17:00",
+        "lastPeriod": null,
+        "nextExpected": null,
+        "quote": "2026. 3. 30.(월) ~ 4. 23.(목) 17:00 까지",
+        "sourceUrl": "https://www.jobaram.com/employ_service/view/id/177"
+      },
       "apply": {
-        "url": "https://www.jobaram.com/",
-        "methods": null,
-        "description": null,
-        "place": null,
+        "url": "https://www.jobaram.com/employ_service",
+        "methods": [
+          "online"
+        ],
+        "description": "잡아람에서 온라인 신청",
+        "place": "잡아람(세종 일자리 종합 플랫폼)",
         "linkCheck": null
       },
-      "documents": null,
-      "exclusiveWith": null,
+      "documents": [
+        "privacy-consent",
+        "resume-job-plan",
+        "resident-register-abstract",
+        "enrollment-cert",
+        "employment-insurance-history",
+        "health-insurance-cert",
+        "health-insurance-payment",
+        "health-insurance-history"
+      ],
+      "exclusiveWith": [
+        {
+          "id": "149200005007",
+          "quote": "*국민취업지원제도 구직촉진수당, 고용촉진장려금 등 유사 사업(6개월 경과한 경우 지원 가능)",
+          "sourceUrl": "https://www.jobaram.com/employ_service/view/id/177"
+        },
+        {
+          "id": "149200005006",
+          "quote": "고용노동부, 타 부처 및 지방자치단체에서 주관하는 취업지원사업과 미래내일 일경험 사업에 동시에 참여할 수 없습니다.",
+          "sourceUrl": "https://yw.work24.go.kr/h/b/selectFaqDtal.do?ntcnTrgtSecd=E6T00&ntceStno=163"
+        }
+      ],
       "sources": [
         {
           "type": "api",
           "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2128546&bnefType=all&svcId=569000000390",
           "checkedAt": "2026-12-17"
+        },
+        {
+          "type": "notice",
+          "url": "https://www.jobaram.com/employ_service/view/id/177",
+          "checkedAt": "2026-12-17"
+        },
+        {
+          "type": "agency",
+          "url": "https://sjepa.or.kr/programs-jobs-youth-hope-card",
+          "checkedAt": "2026-12-17"
+        },
+        {
+          "type": "agency",
+          "url": "https://yw.work24.go.kr/h/b/selectFaqDtal.do?ntcnTrgtSecd=E6T00&ntceStno=163",
+          "checkedAt": "2026-12-17"
         }
       ],
-      "notes": [],
+      "notes": [
+        "API는 \"상시신청\"이라고 적었지만 2026년 공고의 접수기간은 3.30.~4.16.이었고 4.23.까지 한 번 연장됐다. 공고를 따랐다.",
+        "API의 \"1인 기준 3,342,668원\"은 옛 값이다. 2026년 공고는 1인 3,847,000원이고, 금액표의 2026년 중위소득 150%(3,846,357원)를 올린 값과 같다.",
+        "기관은 건강보험료로 소득을 확인한다. 가구원 수는 건강보험 자격확인서를 따르므로 부모의 피부양자면 부모 쪽 가구로 본다.",
+        "워크넷 구직등록 조건은 진흥원 안내와 API에는 있지만 공고문 신청자격에는 없다.",
+        "공고문 글자가 파일에서 뒤섞여 나와, 화면으로 공고문을 보고 인용문을 옮겨 적었다.",
+        "2027년 공고 시기는 근거 문장이 없어 비워 두었다. 2025년은 4월 말, 2026년은 3월 말에 모집을 시작했다."
+      ],
       "reviewed": false,
       "api": {
         "updatedAt": "2026-12-03",
         "textHash": "703b1e944102a571"
-      }
+      },
+      "resultNotes": []
     },
     {
       "id": "569000000391",
@@ -1720,31 +1858,116 @@
         "job"
       ],
       "region": "sejong",
-      "rule": null,
-      "checkBeforeApply": null,
-      "window": null,
+      "rule": {
+        "all": [
+          {
+            "any": [
+              {
+                "type": "registeredRegion",
+                "value": "sejong",
+                "quote": "공고일 기준 세종시 거주(주민등록)된 자",
+                "sourceUrl": "https://sjepa.or.kr/programs-jobs-youth-suit-rental"
+              },
+              {
+                "type": "sejongCompanyInterview",
+                "value": true,
+                "quote": "관외 거주자의 세종시 중소기업 면접 응시 건도 지원",
+                "sourceUrl": "https://sjepa.or.kr/programs-jobs-youth-suit-rental"
+              }
+            ]
+          },
+          {
+            "type": "age",
+            "basis": {
+              "kind": "applicationDate"
+            },
+            "min": 19,
+            "max": 39,
+            "military": null,
+            "quote": "19~39세 미취업 청년 구직자(직업계고 졸업예정자 포함)",
+            "sourceUrl": "https://sjepa.or.kr/programs-jobs-youth-suit-rental"
+          },
+          {
+            "type": "jobStatus",
+            "oneOf": [
+              "unemployed",
+              "under30Hours"
+            ],
+            "quote": "주 30시간 이상 취업 근로자(고용보험 가입자)",
+            "sourceUrl": "https://sjepa.or.kr/programs-jobs-youth-suit-rental"
+          },
+          {
+            "type": "jobSeekerRegistered",
+            "value": true,
+            "quote": "세종시 거주 중인 19세~39세 미취업 청년 중 워크넷 구직 등록자",
+            "sourceUrl": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2128547&bnefType=all&svcId=569000000391"
+          },
+          {
+            "type": "studentStatus",
+            "oneOf": [
+              "expectedGraduate",
+              "graduated",
+              "none"
+            ],
+            "quote": "관내 직업계 고등학교 졸업예정자 및 대학(원)생 중 졸업(예정)자",
+            "sourceUrl": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2128547&bnefType=all&svcId=569000000391"
+          }
+        ]
+      },
+      "checkBeforeApply": [
+        {
+          "label": "면접이 잡혀 있고 이를 보여 줄 자료가 있는지",
+          "reason": "신청할 때 내는 자료",
+          "quote": "면접증빙자료",
+          "sourceUrl": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2128547&bnefType=all&svcId=569000000391"
+        }
+      ],
+      "window": {
+        "kind": "always",
+        "lastPeriod": null,
+        "nextExpected": null,
+        "quote": "상시신청",
+        "sourceUrl": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2128547&bnefType=all&svcId=569000000391"
+      },
       "apply": {
-        "url": "http://www.jobaram.com",
-        "methods": null,
-        "description": null,
-        "place": null,
+        "url": "https://sjepa.or.kr/programs-jobs-youth-suit-rental",
+        "methods": [
+          "visit"
+        ],
+        "description": "잡아람에서 신청하고 정장대여실에 방문해 빌림(한 번에 3박 4일)",
+        "place": "세종청년희망내일센터 정장대여실(1533-1934)",
         "linkCheck": null
       },
-      "documents": null,
-      "exclusiveWith": null,
+      "documents": [
+        "resident-register-abstract",
+        "interview-proof",
+        "job-seeker-cert"
+      ],
+      "exclusiveWith": [],
       "sources": [
         {
           "type": "api",
           "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2128547&bnefType=all&svcId=569000000391",
           "checkedAt": "2026-12-17"
+        },
+        {
+          "type": "agency",
+          "url": "https://sjepa.or.kr/programs-jobs-youth-suit-rental",
+          "checkedAt": "2026-12-17"
         }
       ],
-      "notes": [],
+      "notes": [
+        "세종청년센터 정책 게시판에는 이 사업이 든 묶음의 운영기간이 \"26년 4월~12월\"이다(https://www.4242.or.kr/total_board/view/id/36822). 1~3월에는 쉬는지 센터에 확인이 필요하다.",
+        "나이를 어느 날 기준으로 보는지 적혀 있지 않아 신청일로 두었다.",
+        "진흥원 안내는 \"미취업 청년 구직자\"를 대상으로 하면서 제외 대상은 주 30시간 이상 근로자만 적었다. 주 30시간 미만 근로자는 되는 것으로 정리했다.",
+        "세종에 살지 않아도 세종 중소기업 면접을 보면 빌릴 수 있다."
+      ],
       "reviewed": false,
       "api": {
         "updatedAt": "2026-11-10",
         "textHash": "ad4d9d93835bdde3"
-      }
+      },
+      "resultNotes": []
     },
     {
       "id": "569000000346",
@@ -1755,31 +1978,131 @@
         "job"
       ],
       "region": "sejong",
-      "rule": null,
-      "checkBeforeApply": null,
-      "window": null,
+      "rule": {
+        "any": [
+          {
+            "all": [
+              {
+                "type": "registeredRegion",
+                "value": "sejong",
+                "quote": "공고일 현재 세종시에 주민등록이 되어 있는 19세 이상 39세 이하인",
+                "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000155492Et9lO7u&mno=sub02_01"
+              },
+              {
+                "type": "age",
+                "basis": {
+                  "kind": "noticeDate"
+                },
+                "min": 19,
+                "max": 39,
+                "military": null,
+                "quote": "공고일 현재 세종시에 주민등록이 되어 있는 19세 이상 39세 이하인",
+                "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000155492Et9lO7u&mno=sub02_01"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "type": "schoolRegion",
+                "value": "sejong",
+                "quote": "세종시 소재 대학에 재학중인 자",
+                "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000155492Et9lO7u&mno=sub02_01"
+              },
+              {
+                "type": "studentStatus",
+                "oneOf": [
+                  "enrolled",
+                  "expectedGraduate"
+                ],
+                "quote": "세종시 소재 대학에 재학중인 자",
+                "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000155492Et9lO7u&mno=sub02_01"
+              }
+            ]
+          }
+        ]
+      },
+      "checkBeforeApply": [
+        {
+          "label": "2024년 이후 세종시 행정인턴으로 일한 적이 없는지",
+          "reason": "시가 근무 기록으로 확인",
+          "quote": "세종시 행정인턴 근무경험(’24년 이후)이 있는 자, 심신상실자, 피한정후견인 제외",
+          "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000155492Et9lO7u&mno=sub02_01"
+        },
+        {
+          "label": "같은 세대에서 1명만 뽑힘",
+          "reason": "자격이 아니라 선발 방법",
+          "quote": "1세대 2인 이상 추첨선발 시 1명만 가능(1세대 1인 선발)",
+          "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000155492Et9lO7u&mno=sub02_01"
+        },
+        {
+          "label": "신청자가 많으면 추첨",
+          "reason": "자격이 아니라 선발 방법",
+          "quote": "신청자가 모집인원을 초과하는 경우 전산 추첨",
+          "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000155492Et9lO7u&mno=sub02_01"
+        }
+      ],
+      "window": {
+        "kind": "fixed",
+        "start": "2026-06-15",
+        "end": "2026-06-21",
+        "lastPeriod": null,
+        "nextExpected": {
+          "text": "2026년 12월 말 (작년 겨울 모집은 12월 29일에 시작)",
+          "estimated": true,
+          "quote": "2025. 12. 29.(월) ~ 2026. 1. 4.(일)",
+          "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000145631Ht9hC3q&mno=sub02_01"
+        },
+        "quote": "2026. 6. 15.(월) ~ 2026. 6. 21.(일)",
+        "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000155492Et9lO7u&mno=sub02_01"
+      },
       "apply": {
-        "url": "https://www.sejong.go.kr",
-        "methods": null,
-        "description": null,
-        "place": null,
+        "url": "https://www.sejong.go.kr/bbs/R0071/list.do",
+        "methods": [
+          "online"
+        ],
+        "description": "세종시 누리집의 시민참여 → 신청접수에서 신청. 공고는 공지사항에 올라옴",
+        "place": "세종시 누리집",
         "linkCheck": null
       },
-      "documents": null,
-      "exclusiveWith": null,
+      "documents": [
+        "resident-register-abstract",
+        "bankbook-copy",
+        "id-card",
+        "privacy-consent",
+        "enrollment-cert"
+      ],
+      "exclusiveWith": [],
       "sources": [
         {
           "type": "api",
           "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1003137&bnefType=all&svcId=569000000346",
           "checkedAt": "2026-12-17"
+        },
+        {
+          "type": "notice",
+          "url": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000145631Ht9hC3q&mno=sub02_01",
+          "checkedAt": "2026-12-17"
+        },
+        {
+          "type": "notice",
+          "url": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000155492Et9lO7u&mno=sub02_01",
+          "checkedAt": "2026-12-17"
         }
       ],
-      "notes": [],
+      "notes": [
+        "API의 신청기한(6.24.~6.26.)은 뽑힌 사람만 등록하는 기간이다. 모집 공고의 신청기간은 6.15.~6.21.이다.",
+        "서류는 뽑힌 뒤 등록할 때 낸다. 공고일 이후 발급분만 받는다.",
+        "세종 소재 대학 재학생은 주소지와 나이 조건이 따로 없다. 휴학생도 되는지는 공고에 없어 재학생만 넣었다.",
+        "우선선발(수급자, 차상위, 국가유공자 자녀, 자립준비청년, 시정활동 참여자)은 자격이 아니라 뽑는 순서라서 판정에 넣지 않았다.",
+        "2027년 겨울 모집 공고는 2026-12-17까지 세종시 공지사항에 없었다."
+      ],
       "reviewed": false,
       "api": {
         "updatedAt": "2026-12-11",
         "textHash": "ed5c08862e1af380"
-      }
+      },
+      "resultNotes": []
     },
     {
       "id": "149200005007",
@@ -1790,31 +2113,196 @@
         "job"
       ],
       "region": "national",
-      "rule": null,
-      "checkBeforeApply": null,
-      "window": null,
+      "rule": {
+        "all": [
+          {
+            "any": [
+              {
+                "type": "jobStatus",
+                "oneOf": [
+                  "unemployed",
+                  "under30Hours"
+                ],
+                "quote": "취업중인자(단, 임금근로자 주30시간 미만, 사업소득자 월소득 250만원 미만은 불완전 취업자로 참여가능)",
+                "sourceUrl": "https://www.work24.go.kr/ua/z/z/1300/selectEmssRqutIntro.do"
+              },
+              {
+                "all": [
+                  {
+                    "type": "jobStatus",
+                    "oneOf": [
+                      "selfEmployed"
+                    ],
+                    "quote": "사업소득자 월소득 250만원 미만은 불완전 취업자로 참여가능",
+                    "sourceUrl": "https://www.work24.go.kr/ua/z/z/1300/selectEmssRqutIntro.do"
+                  },
+                  {
+                    "type": "personalIncome",
+                    "scope": "self",
+                    "period": "month",
+                    "maxExclusive": 2500000,
+                    "quote": "사업소득자 월소득 250만원 미만은 불완전 취업자로 참여가능",
+                    "sourceUrl": "https://www.work24.go.kr/ua/z/z/1300/selectEmssRqutIntro.do"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "studentStatus",
+            "oneOf": [
+              "expectedGraduate",
+              "graduated",
+              "none"
+            ],
+            "quote": "학교에 재학 중인 경우 참여가 어려우나 졸업예정자는 참여 가능",
+            "sourceUrl": "https://www.work24.go.kr/ua/z/z/1300/selectEmssRqutIntro.do"
+          },
+          {
+            "type": "receivingBenefit",
+            "noneOf": [
+              "unemploymentBenefit"
+            ],
+            "quote": "구직급여 수급자(수급 종료 후 참여 가능)",
+            "sourceUrl": "https://www.work24.go.kr/ua/z/z/1300/selectEmssRqutIntro.do"
+          },
+          {
+            "type": "receivingBenefit",
+            "noneOf": [
+              "jobSeekingAllowance"
+            ],
+            "quote": "국가 또는 지방자치단체가 구직활동에 필요한 비용을 지원하는 수당을 수급 중인 사람(수급 종료 후 참여 가능)",
+            "sourceUrl": "https://www.work24.go.kr/ua/z/z/1300/selectEmssRqutIntro.do"
+          },
+          {
+            "any": [
+              {
+                "type": "age",
+                "basis": {
+                  "kind": "applicationDate"
+                },
+                "min": 15,
+                "max": 34,
+                "military": {
+                  "kind": "subtract",
+                  "maxYears": 3
+                },
+                "quote": "[청년연령]병역의무이행기간 가산 최대 37세",
+                "sourceUrl": "https://www.work24.go.kr/ua/z/z/1300/selectEmssRqutIntro.do"
+              },
+              {
+                "all": [
+                  {
+                    "type": "age",
+                    "basis": {
+                      "kind": "applicationDate"
+                    },
+                    "min": 35,
+                    "max": 69,
+                    "military": null,
+                    "quote": "35~69세",
+                    "sourceUrl": "https://www.work24.go.kr/ua/z/z/1300/selectEmssRqutIntro.do"
+                  },
+                  {
+                    "type": "householdIncome",
+                    "scope": "own",
+                    "table": "medianIncome",
+                    "standardYear": 2026,
+                    "maxPercent": 100,
+                    "quote": "중위소득 100% 이하",
+                    "sourceUrl": "https://www.work24.go.kr/ua/z/z/1300/selectEmssRqutIntro.do"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "checkBeforeApply": [
+        {
+          "label": "신청 전에 고용24에서 구직등록을 했는지",
+          "reason": "신청 직전에 하면 되는 절차",
+          "quote": "고용24(work24.go.kr)에 가입한 다음 '구직등록' 을 먼저 하셔야 합니다.",
+          "sourceUrl": "https://www.work24.go.kr/ua/z/z/1300/selectEmssRqutIntro.do"
+        },
+        {
+          "label": "정부가 돈을 대는 공공 일자리에 참여 중이 아닌지",
+          "reason": "어떤 일자리가 들어가는지 사용자가 알기 어려움",
+          "quote": "재정지원 일자리사업에 참여 중인 사람(종료후 참여가능)",
+          "sourceUrl": "https://www.work24.go.kr/ua/z/z/1300/selectEmssRqutIntro.do"
+        },
+        {
+          "label": "진학이나 전문자격증 준비로 학원을 다니는 중이 아닌지",
+          "reason": "상담에서 확인",
+          "quote": "상급학교 진학 및 전문자격증 취득을 목적으로 각종학교에 재학 또는 학원 등에서 수강중인 사람",
+          "sourceUrl": "https://www.work24.go.kr/ua/z/z/1300/selectEmssRqutIntro.do"
+        }
+      ],
+      "window": {
+        "kind": "always",
+        "lastPeriod": null,
+        "nextExpected": null,
+        "quote": "상시신청",
+        "sourceUrl": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=797786&bnefType=all&svcId=149200005007"
+      },
       "apply": {
-        "url": "https://www.work24.go.kr",
-        "methods": null,
-        "description": null,
-        "place": null,
+        "url": "https://www.work24.go.kr/ua/z/z/1300/selectEmssRqutIntro.do",
+        "methods": [
+          "online",
+          "visit"
+        ],
+        "description": "고용24에서 신청하거나 주소지 관할 고용센터 방문",
+        "place": "고용24, 고용센터",
         "linkCheck": null
       },
-      "documents": null,
-      "exclusiveWith": null,
+      "documents": [
+        "employment-support-application",
+        "employment-support-consent",
+        "employment-support-checklist"
+      ],
+      "exclusiveWith": [
+        {
+          "id": "569000000390",
+          "quote": "국가 또는 지방자치단체가 구직활동에 필요한 비용을 지원하는 수당을 수급 중인 사람(수급 종료 후 참여 가능)",
+          "sourceUrl": "https://www.work24.go.kr/ua/z/z/1300/selectEmssRqutIntro.do"
+        }
+      ],
       "sources": [
         {
           "type": "api",
           "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=797786&bnefType=all&svcId=149200005007",
           "checkedAt": "2026-12-17"
+        },
+        {
+          "type": "agency",
+          "url": "https://www.work24.go.kr/ua/z/z/1300/selectEmssRqutIntro.do",
+          "checkedAt": "2026-12-17"
         }
       ],
-      "notes": [],
+      "notes": [
+        "Ⅰ유형 조건에 맞는 사람은 모두 Ⅱ유형 조건에도 맞아서 분류는 Ⅱ유형으로 한다. 매달 수당이 나오는 Ⅰ유형은 결과 메모로 알려 준다.",
+        "Ⅰ유형은 생계급여 수급자, 실업급여가 끝난 지 6개월이 안 된 사람, 본인 월 소득이 1,538,543원을 넘는 사람을 뺀다.",
+        "소득을 보는 가구는 같은 주민등록표에 있는 본인, 배우자, 부모, 자녀다. 판정에서는 35세 이상에게만 소득을 쓴다.",
+        "병역 기간은 최대 3년을 더한다(시행령 제2조 제5항, https://www.law.go.kr/법령/구직자취업촉진및생활안정지원에관한법률시행령).",
+        "마지막 학기 휴학생도 참여할 수 있다. 학생 상태에서 \"졸업예정\"으로 답하게 안내해야 한다.",
+        "Ⅱ유형 특정계층(한부모, 북한이탈주민 등)은 나이와 소득이 달라도 참여할 수 있다. 민감한 상태라 묻지 않고 넣지 않았다."
+      ],
       "reviewed": false,
       "api": {
         "updatedAt": "2026-10-29",
         "textHash": "f052431d3a9a6c5a"
-      }
+      },
+      "resultNotes": [
+        {
+          "text": "만 34세 이하(병역 기간은 최대 3년 더함)이고 가구 재산이 5억 원 이하이면, 매달 수당이 나오는 Ⅰ유형에 뽑힐 수 있어요. 예산에 따라 안 될 수 있어요.",
+          "when": {
+            "type": "householdIncome",
+            "table": "medianIncome",
+            "standardYear": 2026,
+            "percent": 120
+          }
+        }
+      ]
     },
     {
       "id": "149200000026",
@@ -1825,31 +2313,143 @@
         "job"
       ],
       "region": "national",
-      "rule": null,
-      "checkBeforeApply": null,
-      "window": null,
+      "rule": {
+        "all": [
+          {
+            "type": "age",
+            "basis": {
+              "kind": "applicationDate"
+            },
+            "min": null,
+            "max": 74,
+            "military": null,
+            "quote": "2. 만 75세 이상인 사람",
+            "sourceUrl": "https://www.law.go.kr/행정규칙/국민내일배움카드운영규정"
+          },
+          {
+            "any": [
+              {
+                "type": "studentStatus",
+                "oneOf": [
+                  "expectedGraduate",
+                  "graduated",
+                  "none"
+                ],
+                "quote": "고등학교(이와 같은 수준의 학력을 인정받는 학교를 포함한다) 3학년에 재학 중인 사람은 제외한다.",
+                "sourceUrl": "https://www.law.go.kr/행정규칙/국민내일배움카드운영규정"
+              },
+              {
+                "type": "studentStatus",
+                "oneOf": [
+                  "remoteUniversity"
+                ],
+                "quote": "「고등교육법」 제2조제5호 에 따른 원격대학에 재학 중인 사람",
+                "sourceUrl": "https://www.law.go.kr/행정규칙/국민내일배움카드운영규정"
+              },
+              {
+                "type": "schoolYear",
+                "maxYearsLeft": 2,
+                "quote": "가. 졸업까지 남은 수업연한이 2년 이내인 사람",
+                "sourceUrl": "https://www.law.go.kr/행정규칙/국민내일배움카드운영규정"
+              }
+            ]
+          },
+          {
+            "type": "receivingBenefit",
+            "noneOf": [
+              "otherTrainingSupport"
+            ],
+            "quote": "6. 중앙행정기관 또는 지방자치단체로부터 훈련비를 지원받는 훈련(또는 사업)에 참여하는 사람",
+            "sourceUrl": "https://www.law.go.kr/행정규칙/국민내일배움카드운영규정"
+          }
+        ]
+      },
+      "checkBeforeApply": [
+        {
+          "label": "공무원, 사립학교 교직원, 군인이 아닌지",
+          "reason": "드문 제외 대상",
+          "quote": "「사립학교교직원 연금법」 을 적용받고 현재 재직 중인 사람",
+          "sourceUrl": "https://www.law.go.kr/행정규칙/국민내일배움카드운영규정"
+        },
+        {
+          "label": "직장인: 대규모기업 정규직이면서 월급이 300만 원 이상이 아닌지",
+          "reason": "회사가 대규모기업인지 사용자가 알기 어려움",
+          "quote": "대규모기업에 고용된 만 45세 미만인 사람으로서 최근 3개월간 월평균 임금이 300만 원 이상인 사람",
+          "sourceUrl": "https://www.law.go.kr/행정규칙/국민내일배움카드운영규정"
+        },
+        {
+          "label": "프리랜서·특수고용: 최근 3개월 월평균 소득이 500만 원 이상이 아닌지",
+          "reason": "일부에게만 해당하고 고용센터가 서류로 확인",
+          "quote": "최근 3개월간 월평균 소득이 500만 원 이상인 사람",
+          "sourceUrl": "https://www.law.go.kr/행정규칙/국민내일배움카드운영규정"
+        },
+        {
+          "label": "사업자: 사업한 지 1년이 넘고 1년 매출이 4억 원 미만인지",
+          "reason": "일부에게만 해당하고 고용센터가 서류로 확인",
+          "quote": "사업 기간이 1년 미만(사업자등록증의 개업연월일 기준)이거나, 최근 1년간 매출과세표준(수입금액)이 4억 원 이상인 사람",
+          "sourceUrl": "https://www.law.go.kr/행정규칙/국민내일배움카드운영규정"
+        },
+        {
+          "label": "생계급여를 받는다면 조건부 수급자인지",
+          "reason": "민감한 상태라 먼저 묻지 않음",
+          "quote": "생계급여를 수급받는 사람(단, 같은 법 제9조제5항 에 따른 조건부수급자와 같은 법 시행령 제8조제2항 에 따라 조건 부과를 유예받은 사람은 제외한다)",
+          "sourceUrl": "https://www.law.go.kr/행정규칙/국민내일배움카드운영규정"
+        },
+        {
+          "label": "고용센터가 훈련이 필요하다고 인정하는지",
+          "reason": "기관이 심사",
+          "quote": "16. 기타 직업훈련의 필요성이 인정되지 않는 사람",
+          "sourceUrl": "https://www.law.go.kr/행정규칙/국민내일배움카드운영규정"
+        }
+      ],
+      "window": {
+        "kind": "always",
+        "lastPeriod": null,
+        "nextExpected": null,
+        "quote": "상시신청",
+        "sourceUrl": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=754680&bnefType=all&svcId=149200000026"
+      },
       "apply": {
-        "url": "https://www.work24.go.kr",
-        "methods": null,
-        "description": null,
-        "place": null,
+        "url": "https://www.work24.go.kr/hr/h/a/1100/selectIssuGudn.do",
+        "methods": [
+          "online",
+          "visit"
+        ],
+        "description": "고용24에서 신청하거나 고용센터 방문",
+        "place": "고용24, 고용센터",
         "linkCheck": null
       },
-      "documents": null,
-      "exclusiveWith": null,
+      "documents": [
+        "id-card",
+        "training-card-application",
+        "privacy-consent"
+      ],
+      "exclusiveWith": [],
       "sources": [
         {
           "type": "api",
           "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=754680&bnefType=all&svcId=149200000026",
           "checkedAt": "2026-12-17"
+        },
+        {
+          "type": "law",
+          "url": "https://www.law.go.kr/행정규칙/국민내일배움카드운영규정",
+          "checkedAt": "2026-12-17"
         }
       ],
-      "notes": [],
+      "notes": [
+        "고용노동부고시 제2026-39호(2026-05-11 시행)를 근거로 했다.",
+        "고용24 안내는 \"남은 수업연한이 2년 이상\"이면 안 된다고 적었지만, 고시는 \"2년 이내\"면 된다고 적었다. 딱 2년 남은 사람이 갈리며, 고시를 따라 되는 것으로 했다.",
+        "고용보험에 가입한 직장인은 대학 재학 조건이 적용되지 않는다(고시 제4조 제3항). 이 예외는 판정에 넣지 않았다.",
+        "고시에는 휴학생을 어떻게 보는지 따로 적혀 있지 않다. 휴학생도 남은 수업연한으로 판정한다.",
+        "일경험과 동시에 훈련을 받을 수는 없지만 카드를 가지고 있는 것은 문제가 없어, 함께 받을 수 없는 정책으로 적지 않았다."
+      ],
       "reviewed": false,
       "api": {
         "updatedAt": "2026-11-04",
         "textHash": "7b28426a99db609d"
-      }
+      },
+      "resultNotes": []
     },
     {
       "id": "149200005006",
@@ -1860,31 +2460,122 @@
         "job"
       ],
       "region": "national",
-      "rule": null,
-      "checkBeforeApply": null,
-      "window": null,
+      "rule": {
+        "all": [
+          {
+            "type": "age",
+            "basis": {
+              "kind": "applicationDate"
+            },
+            "min": 15,
+            "max": 34,
+            "military": {
+              "kind": "subtract",
+              "maxYears": 5
+            },
+            "quote": "15세 이상 34세 이하 미취업 청년 은 누구나 참여할 수 있습니다. 다만, 군필자의 경우 의무복무기간에 비례하여 최고 39세까지 적용됩니다.",
+            "sourceUrl": "https://yw.work24.go.kr/search?query=%EC%B2%AD%EB%85%84"
+          },
+          {
+            "type": "jobStatus",
+            "oneOf": [
+              "unemployed",
+              "under30Hours"
+            ],
+            "quote": "신청일 기준으로 취업 중이거나 사업자등록 중인 자는 원칙적으로 참여가 제한됩니다. 다만, 주 30시간 미만으로 일하는 자는 미취업으로 간주",
+            "sourceUrl": "https://yw.work24.go.kr/search?query=%EC%B2%AD%EB%85%84"
+          }
+        ]
+      },
+      "checkBeforeApply": [
+        {
+          "label": "다른 취업지원사업이나 직업훈련과 기간이 겹치지 않는지",
+          "reason": "참여할 기간에 따라 달라짐",
+          "quote": "동일 시기에 2가지 이상 정부 지원사업(취업지원, 직업훈련 등)의 중복참여는 불가능합니다.",
+          "sourceUrl": "https://yw.work24.go.kr/h/b/selectFaqDtal.do?ntcnTrgtSecd=E6T00&ntceStno=163"
+        },
+        {
+          "label": "올해 사업기간에 이미 2번 참여하지 않았는지",
+          "reason": "기관이 참여 기록으로 확인",
+          "quote": "최대 2회까지 청년 일경험 프로그램에 참여 가능",
+          "sourceUrl": "https://yw.work24.go.kr/cmm/previewFile.do?athflSeq=NWP9Q2GuS%2Fnsc%2F6JvNn%2FZw%3D%3D&atchFsno=PfaS40DQqArk7s7XSVX7Gg%3D%3D"
+        },
+        {
+          "label": "참여할 회사 대표의 가족이 아닌지",
+          "reason": "드문 제외 대상",
+          "quote": "배우자, 직계존비속 또는 형제자매가 참여기업 사업주(대표자)인 자",
+          "sourceUrl": "https://yw.work24.go.kr/cmm/previewFile.do?athflSeq=NWP9Q2GuS%2Fnsc%2F6JvNn%2FZw%3D%3D&atchFsno=PfaS40DQqArk7s7XSVX7Gg%3D%3D"
+        }
+      ],
+      "window": {
+        "kind": "byNotice",
+        "lastPeriod": null,
+        "nextExpected": null,
+        "quote": "사업공고에 따름",
+        "sourceUrl": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=797590&bnefType=all&svcId=149200005006"
+      },
       "apply": {
-        "url": "https://yw.work24.go.kr",
-        "methods": null,
-        "description": null,
-        "place": null,
+        "url": "https://yw.work24.go.kr/d/d/selectPrneList.do",
+        "methods": [
+          "online"
+        ],
+        "description": "청년일경험 포털에서 프로그램을 골라 신청",
+        "place": "청년일경험 포털",
         "linkCheck": null
       },
-      "documents": null,
-      "exclusiveWith": null,
+      "documents": [],
+      "exclusiveWith": [
+        {
+          "id": "569000000390",
+          "quote": "고용노동부, 타 부처 및 지방자치단체에서 주관하는 취업지원사업과 미래내일 일경험 사업에 동시에 참여할 수 없습니다.",
+          "sourceUrl": "https://yw.work24.go.kr/h/b/selectFaqDtal.do?ntcnTrgtSecd=E6T00&ntceStno=163"
+        },
+        {
+          "id": "149200005033",
+          "quote": "고용노동부, 타 부처 및 지방자치단체에서 주관하는 취업지원사업과 미래내일 일경험 사업에 동시에 참여할 수 없습니다.",
+          "sourceUrl": "https://yw.work24.go.kr/h/b/selectFaqDtal.do?ntcnTrgtSecd=E6T00&ntceStno=163"
+        }
+      ],
       "sources": [
         {
           "type": "api",
           "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=797590&bnefType=all&svcId=149200005006",
           "checkedAt": "2026-12-17"
+        },
+        {
+          "type": "notice",
+          "url": "https://yw.work24.go.kr/cmm/previewFile.do?athflSeq=NWP9Q2GuS%2Fnsc%2F6JvNn%2FZw%3D%3D&atchFsno=PfaS40DQqArk7s7XSVX7Gg%3D%3D",
+          "checkedAt": "2026-12-17"
+        },
+        {
+          "type": "agency",
+          "url": "https://yw.work24.go.kr/search?query=%EC%B2%AD%EB%85%84",
+          "checkedAt": "2026-12-17"
+        },
+        {
+          "type": "agency",
+          "url": "https://yw.work24.go.kr/h/b/selectFaqDtal.do?ntcnTrgtSecd=E6T00&ntceStno=163",
+          "checkedAt": "2026-12-17"
         }
       ],
-      "notes": [],
+      "notes": [
+        "프로그램마다 공고가 따로 나온다. 나이 하한, 지역, 전공 조건이 프로그램마다 더 붙을 수 있다.",
+        "나이 기준일은 안내에 없어 신청일로 두었다. 2026년 ESG지원형 공고 하나는 프로그램 시작일을 기준으로 했다.",
+        "참여 횟수와 가족 제외는 전국 프로그램 공고 하나(Campus AX-Ton)에서 가져왔다. 고용노동부 지침 원문은 찾지 못했다.",
+        "서류는 운영기관마다 달라 비워 두었다.",
+        "국민취업지원제도 참여자는 운영기관과 고용센터에 알리면 함께 참여할 수 있다."
+      ],
       "reviewed": false,
       "api": {
         "updatedAt": "2026-11-05",
         "textHash": "90d9e895bd6a9afb"
-      }
+      },
+      "resultNotes": [
+        {
+          "text": "실업급여를 받는 동안에는 일경험 지원금을 받을 수 없어요.",
+          "when": null
+        }
+      ]
     },
     {
       "id": "149200005023",
@@ -1895,31 +2586,77 @@
         "job"
       ],
       "region": "national",
-      "rule": null,
-      "checkBeforeApply": null,
-      "window": null,
+      "rule": {
+        "all": [
+          {
+            "type": "age",
+            "basis": {
+              "kind": "birthDate"
+            },
+            "minBirthDate": "1991-01-01",
+            "maxBirthDate": null,
+            "military": null,
+            "quote": "만 34세 이하 청년 누구나(1991. 1. 1. 이후 출생)",
+            "sourceUrl": "https://q-net.or.kr/man004.do?ARTL_SEQ=5251124&BOARD_ID=Q001&gId=&gSite=Q&id=man00402"
+          }
+        ]
+      },
+      "checkBeforeApply": [
+        {
+          "label": "올해 이미 3번 지원받지 않았는지",
+          "reason": "큐넷이 기록으로 확인",
+          "quote": "1인당 연간 3회 한도",
+          "sourceUrl": "https://q-net.or.kr/man004.do?ARTL_SEQ=5251124&BOARD_ID=Q001&gId=&gSite=Q&id=man00402"
+        },
+        {
+          "label": "한국산업인력공단이 시행하는 국가기술자격시험인지",
+          "reason": "볼 시험에 따라 달라짐",
+          "quote": "한국산업인력공단 시행, 국가기술자격시험 응시료 50% 지원",
+          "sourceUrl": "https://q-net.or.kr/man004.do?ARTL_SEQ=5251124&BOARD_ID=Q001&gId=&gSite=Q&id=man00402"
+        }
+      ],
+      "window": {
+        "kind": "always",
+        "closesWhenBudgetEnds": true,
+        "lastPeriod": null,
+        "nextExpected": null,
+        "quote": "2026. 1. 6. ~ 지원예산 소진 시 까지",
+        "sourceUrl": "https://q-net.or.kr/man004.do?ARTL_SEQ=5251124&BOARD_ID=Q001&gId=&gSite=Q&id=man00402"
+      },
       "apply": {
-        "url": "http://www.q-net.or.kr",
-        "methods": null,
-        "description": null,
-        "place": null,
+        "url": "https://www.q-net.or.kr",
+        "methods": [
+          "online"
+        ],
+        "description": "큐넷에서 원서를 접수할 때 자동으로 적용",
+        "place": "큐넷",
         "linkCheck": null
       },
-      "documents": null,
-      "exclusiveWith": null,
+      "documents": [],
+      "exclusiveWith": [],
       "sources": [
         {
           "type": "api",
           "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2116314&bnefType=all&svcId=149200005023",
           "checkedAt": "2026-12-17"
+        },
+        {
+          "type": "notice",
+          "url": "https://q-net.or.kr/man004.do?ARTL_SEQ=5251124&BOARD_ID=Q001&gId=&gSite=Q&id=man00402",
+          "checkedAt": "2026-12-17"
         }
       ],
-      "notes": [],
+      "notes": [
+        "만 나이가 아니라 생년월일로 본다. 1991년생은 올해 만 35세가 되었어도 대상이다.",
+        "2026년 공지의 기준이다. 2027년에는 출생연도 기준이 바뀔 수 있다.",
+        "올해 예산이 남았는지 확인하지 못했다."
+      ],
       "reviewed": false,
       "api": {
         "updatedAt": "2026-10-29",
         "textHash": "069e49fd84f90147"
-      }
+      },
+      "resultNotes": []
     },
     {
       "id": "149200005033",
@@ -1930,31 +2667,194 @@
         "job"
       ],
       "region": "national",
-      "rule": null,
-      "checkBeforeApply": null,
-      "window": null,
+      "rule": {
+        "any": [
+          {
+            "all": [
+              {
+                "type": "age",
+                "basis": {
+                  "kind": "applicationDate"
+                },
+                "min": 18,
+                "max": 34,
+                "military": {
+                  "kind": "subtract",
+                  "maxYears": 5
+                },
+                "quote": "군 경력자는 복무기간에 비례하여 참여 제한 연령을 연동하여 적용(최고 만 39세로 한정)",
+                "sourceUrl": "https://www.4242.or.kr/sub0506/view/id/2515"
+              },
+              {
+                "any": [
+                  {
+                    "type": "inactivePeriod",
+                    "minMonths": 6,
+                    "quote": "사업 신청일 이전 6개월 이상 취 (창 )업 · 교육 · 직업훈련 참여 이력이 없고*",
+                    "sourceUrl": "https://www.4242.or.kr/sub0506/view/id/2515"
+                  },
+                  {
+                    "type": "sensitiveStatus",
+                    "oneOf": [
+                      "careLeaver",
+                      "youthFacility",
+                      "northKoreanDefector",
+                      "humidifierVictim"
+                    ],
+                    "quote": "자립준비청년, 청소년복지시설 입·퇴소 청년, 북한이탈청년, 가습기살균제피해청년",
+                    "sourceUrl": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2149937&bnefType=all&svcId=149200005033"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "type": "registeredRegion",
+                "value": "sejong",
+                "quote": "세종시 청년 기본 조례",
+                "sourceUrl": "https://www.4242.or.kr/sub0506/view/id/2515"
+              },
+              {
+                "any": [
+                  {
+                    "all": [
+                      {
+                        "type": "age",
+                        "basis": {
+                          "kind": "applicationDate"
+                        },
+                        "min": 35,
+                        "max": 39,
+                        "military": null,
+                        "quote": "취(창)업·교육·직업훈련 참여 이력이 없는 만35~39세 구직단념청년(세종시 청년기본 조례상 청년 나이)",
+                        "sourceUrl": "https://www.4242.or.kr/sub0506/view/id/2515"
+                      },
+                      {
+                        "type": "inactivePeriod",
+                        "minMonths": 3,
+                        "quote": "사업 신청일 이전 3개월 이상 취(창)업·교육·직업훈련 참여 이력이 없는",
+                        "sourceUrl": "https://www.4242.or.kr/sub0506/view/id/2515"
+                      }
+                    ]
+                  },
+                  {
+                    "all": [
+                      {
+                        "type": "age",
+                        "basis": {
+                          "kind": "applicationDate"
+                        },
+                        "min": 18,
+                        "max": 39,
+                        "military": null,
+                        "quote": "만 18~39세 청년",
+                        "sourceUrl": "https://www.4242.or.kr/sub0506/view/id/2515"
+                      },
+                      {
+                        "type": "jobStatus",
+                        "oneOf": [
+                          "under30Hours"
+                        ],
+                        "quote": "생계형 아르바이트(주 30시간 미만) 근로 청년",
+                        "sourceUrl": "https://www.4242.or.kr/sub0506/view/id/2515"
+                      },
+                      {
+                        "type": "personalIncome",
+                        "scope": "self",
+                        "period": "month",
+                        "max": 1400000,
+                        "quote": "월 소득이 최저임금 기준 주 30시간 환산액(2026년 기준 약 140만원) 이하인 경우",
+                        "sourceUrl": "https://www.4242.or.kr/sub0506/view/id/2515"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "checkBeforeApply": [
+        {
+          "label": "상담에서 하는 구직단념청년 문답표가 21점 이상인지(30점 만점)",
+          "reason": "기관이 상담하며 확인",
+          "quote": "구직단념청년 문답표 21점 이상인 만18세~34세 청년",
+          "sourceUrl": "https://www.4242.or.kr/sub0506/view/id/2515"
+        },
+        {
+          "label": "6개월 안에 입대할 예정이거나 군 복무 중이 아닌지",
+          "reason": "드문 제외 대상",
+          "quote": "6개월 이내 의무복무 예정자 또는 군인(사회복무요원) 참여 불가",
+          "sourceUrl": "https://www.4242.or.kr/sub0506/view/id/2515"
+        }
+      ],
+      "window": {
+        "kind": "byNotice",
+        "lastPeriod": {
+          "start": "2026-04-20",
+          "end": "2026-11-16",
+          "title": "세종청년센터 2026년 청년도전지원사업 참여자 모집",
+          "sourceUrl": "https://www.4242.or.kr/sub0506/view/id/2515"
+        },
+        "nextExpected": null
+      },
       "apply": {
-        "url": "https://www.work24.go.kr",
-        "methods": null,
-        "description": null,
-        "place": null,
+        "url": "https://youth-up.kr/challenge-agency",
+        "methods": [
+          "online",
+          "visit"
+        ],
+        "description": "고용24에서 신청하거나 운영기관 방문. 지역특화는 세종청년센터에 따로 신청",
+        "place": "고용24, 세종청년센터(1551-3242)",
         "linkCheck": null
       },
-      "documents": null,
-      "exclusiveWith": null,
+      "documents": [
+        "bankbook-copy"
+      ],
+      "exclusiveWith": [
+        {
+          "id": "149200005006",
+          "quote": "고용노동부, 타 부처 및 지방자치단체에서 주관하는 취업지원사업과 미래내일 일경험 사업에 동시에 참여할 수 없습니다.",
+          "sourceUrl": "https://yw.work24.go.kr/h/b/selectFaqDtal.do?ntcnTrgtSecd=E6T00&ntceStno=163"
+        }
+      ],
       "sources": [
         {
           "type": "api",
           "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2149937&bnefType=all&svcId=149200005033",
           "checkedAt": "2026-12-17"
+        },
+        {
+          "type": "notice",
+          "url": "https://www.4242.or.kr/sub0506/view/id/2515",
+          "checkedAt": "2026-12-17"
+        },
+        {
+          "type": "agency",
+          "url": "https://yw.work24.go.kr/h/b/selectFaqDtal.do?ntcnTrgtSecd=E6T00&ntceStno=163",
+          "checkedAt": "2026-12-17"
         }
       ],
-      "notes": [],
+      "notes": [
+        "API는 \"상시신청\"이지만 세종청년센터의 2026년 모집은 11월 16일에 끝났고 \"모집완료\"로 표시돼 있다. 공고문에는 \"2026. 4. 20. ~상시모집\"이라고 적혀 있어 게시판의 기간을 따랐다.",
+        "\"지역특화\"는 세종 청년만 되는지 공고에 딱 잘라 적혀 있지 않다. 세종시 청년기본조례를 근거로 들어 세종 주민등록으로 정리했다. 확인이 필요하다.",
+        "지역특화 중 유관기관 추천을 받은 청년과, 3개월 이상 쉰 청년 가운데 시가 필요하다고 인정한 청년은 사용자가 미리 알 수 없어 넣지 않았다.",
+        "고등학교를 졸업하고 진학하지 않은 사람 등은 6개월을 쉬지 않았어도 참여할 수 있다. 이 예외는 판정에 넣지 않았다.",
+        "아르바이트 청년은 월 소득 \"약 140만 원\" 이하라고만 적혀 있어 140만 원으로 두었다. 근로계약서와 최근 3개월 임금 자료도 내야 한다."
+      ],
       "reviewed": false,
       "api": {
         "updatedAt": "2026-11-13",
         "textHash": "c44cc283e210f30f"
-      }
+      },
+      "resultNotes": [
+        {
+          "text": "자립준비청년, 청소년복지시설 입·퇴소 청년, 북한이탈청년, 가습기살균제 피해 청년은 쉰 기간과 상관없이 신청할 수 있어요.",
+          "when": null
+        }
+      ]
     },
     {
       "id": "174100000088",
@@ -1965,31 +2865,63 @@
         "job"
       ],
       "region": "national",
-      "rule": null,
-      "checkBeforeApply": null,
-      "window": null,
+      "rule": {
+        "all": []
+      },
+      "checkBeforeApply": [
+        {
+          "label": "진로, 이직, 재취업 등 경력 고민으로 상담이 필요한지",
+          "reason": "기관이 기초상담으로 정함",
+          "quote": "경력 준비·유지·전환 등을 고민하는 구직자",
+          "sourceUrl": "https://www.korea.kr/news/policyNewsView.do?newsId=148913821"
+        }
+      ],
+      "window": {
+        "kind": "always",
+        "lastPeriod": null,
+        "nextExpected": null,
+        "quote": "상시신청",
+        "sourceUrl": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2128278&bnefType=all&svcId=174100000088"
+      },
       "apply": {
-        "url": null,
-        "methods": null,
-        "description": null,
-        "place": null,
+        "url": "https://www.gov.kr/portal/rcvfvrSvc/dtlEx/174100000088",
+        "methods": [
+          "visit"
+        ],
+        "description": "운영하는 고용센터에 전화로 확인하고 방문",
+        "place": "고용센터(1350)",
         "linkCheck": null
       },
-      "documents": null,
-      "exclusiveWith": null,
+      "documents": [],
+      "exclusiveWith": [],
       "sources": [
         {
           "type": "api",
           "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2128278&bnefType=all&svcId=174100000088",
           "checkedAt": "2026-12-17"
+        },
+        {
+          "type": "agency",
+          "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148913821",
+          "checkedAt": "2026-12-17"
         }
       ],
-      "notes": [],
+      "notes": [
+        "나이, 소득, 주소지 조건이 원문에 없다. 그래서 판정할 조건이 하나도 없고 모든 사람이 \"받을 가능성 높음\"이 된다.",
+        "2023년 정책브리핑의 운영 센터 24곳에 세종은 없다. 가까운 곳은 대전, 청주, 천안이다. 지금은 세종에서도 하는지 1350에 확인해야 한다.",
+        "고용24의 제도 안내는 주소로 바로 열리지 않아 정책브리핑(2023)과 API(2026-10-30 수정)를 근거로 했다."
+      ],
       "reviewed": false,
       "api": {
         "updatedAt": "2026-10-30",
         "textHash": "2e460673fb5d5185"
-      }
+      },
+      "resultNotes": [
+        {
+          "text": "모든 고용센터에서 하지는 않아요. 가기 전에 1350에서 가까운 운영 센터를 확인하세요.",
+          "when": null
+        }
+      ]
     },
     {
       "id": "134200000046",
@@ -2000,31 +2932,119 @@
         "job"
       ],
       "region": "national",
-      "rule": null,
-      "checkBeforeApply": null,
-      "window": null,
+      "rule": {
+        "all": [
+          {
+            "type": "studentStatus",
+            "oneOf": [
+              "enrolled",
+              "expectedGraduate"
+            ],
+            "quote": "재학 학적이 아닌 경우(휴학, 졸업(유예) 등)에는 지원 불가",
+            "sourceUrl": "https://www.kosaf.go.kr/ko/scholar.do?pg=scholarship05_14_01"
+          },
+          {
+            "type": "schoolYear",
+            "minYear": {
+              "university": 3,
+              "college": 2
+            },
+            "quote": "일반대 3학년 이상, 전문대 2학년 이상",
+            "sourceUrl": "https://www.kosaf.go.kr/ko/scholar.do?pg=scholarship05_14_01"
+          },
+          {
+            "type": "receivingBenefit",
+            "noneOf": [
+              "kosafMeritScholarship"
+            ],
+            "quote": "동일 학기에 한국장학재단에서 운영 중인 타 장학금* 수혜자 또는 장학생 자격 유지자",
+            "sourceUrl": "https://www.kosaf.go.kr/ko/scholar.do?pg=scholarship05_14_01"
+          }
+        ]
+      },
+      "checkBeforeApply": [
+        {
+          "label": "직전 학기 성적이 백분위 70점 이상이고 최소 이수학점을 채웠는지",
+          "reason": "학교 학칙으로 환산한 점수라 학교에서 확인",
+          "quote": "대학 학칙에 따라 산출된 백분위 점수가 70점 이상",
+          "sourceUrl": "https://www.kosaf.go.kr/ko/scholar.do?pg=scholarship05_14_01"
+        },
+        {
+          "label": "다니는 대학이 이 사업에 참여하는지",
+          "reason": "학교에 확인",
+          "quote": "참여대학 신청이 완료되어야 소속학교 학생이 장학 신청 가능",
+          "sourceUrl": "https://www.kosaf.go.kr/ko/scholar.do?pg=scholarship05_14_01"
+        },
+        {
+          "label": "졸업 뒤 중소·중견기업에서 일정 기간 일할 수 있는지",
+          "reason": "받은 뒤의 의무",
+          "quote": "졸업(졸업유예, 수료) 이후 재단이 인정하는 중소·중견기업에서 일정기간 취·창업 의무종사 이행 필요",
+          "sourceUrl": "https://www.kosaf.go.kr/ko/scholar.do?pg=scholarship05_14_01"
+        },
+        {
+          "label": "계약학과 학생이 아닌지",
+          "reason": "드문 제외 대상",
+          "quote": "계약학과 학생은 지원대상에서 제외되나",
+          "sourceUrl": "https://www.kosaf.go.kr/ko/scholar.do?pg=scholarship05_14_01"
+        }
+      ],
+      "window": {
+        "kind": "fixed",
+        "start": "2026-09-01",
+        "end": "2026-09-18",
+        "endTime": "18:00",
+        "lastPeriod": null,
+        "nextExpected": {
+          "text": "2027년 1학기 (학기 초)",
+          "estimated": true,
+          "quote": "매 학기 시작 전 신청",
+          "sourceUrl": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=762662&bnefType=all&svcId=134200000046"
+        },
+        "quote": "2026. 9. 1. (화) ~ 2026. 9. 18. (금), 18:00까지",
+        "sourceUrl": "https://www.kosaf.go.kr/ko/scholar.do?pg=scholarship05_14_01"
+      },
       "apply": {
-        "url": "http://www.kosaf.go.kr",
-        "methods": null,
-        "description": null,
-        "place": null,
+        "url": "https://www.kosaf.go.kr/ko/scholar.do?pg=scholarship05_14_01",
+        "methods": [
+          "online"
+        ],
+        "description": "한국장학재단에서 온라인 신청. 온라인 사전교육과 진단평가를 먼저 마쳐야 함",
+        "place": "한국장학재단",
         "linkCheck": null
       },
-      "documents": null,
-      "exclusiveWith": null,
+      "documents": [
+        "scholarship-spending-plan"
+      ],
+      "exclusiveWith": [],
       "sources": [
         {
           "type": "api",
           "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=762662&bnefType=all&svcId=134200000046",
           "checkedAt": "2026-12-17"
+        },
+        {
+          "type": "agency",
+          "url": "https://www.kosaf.go.kr/ko/scholar.do?pg=scholarship05_14_01",
+          "checkedAt": "2026-12-17"
         }
       ],
-      "notes": [],
+      "notes": [
+        "API는 \"매 학기 시작 전 신청\"이라고 적었지만 2026년 2학기 신청은 학기가 시작된 뒤인 9.1.~9.18.이었다.",
+        "같은 학기에 함께 받을 수 없는 장학금은 대통령과학장학금, 국가우수장학금(이공계) 등이다. 국가장학금은 이 목록에 없다.",
+        "직접일자리 사업과는 함께 참여할 수 없다. 세종 행정인턴이 여기에 드는지는 확인하지 못했다.",
+        "등록금을 받고 의무종사를 하지 않으면 돌려줘야 한다."
+      ],
       "reviewed": false,
       "api": {
         "updatedAt": "2026-07-29",
         "textHash": "2d7622e029a4259f"
-      }
+      },
+      "resultNotes": [
+        {
+          "text": "졸업 뒤 중소·중견기업에서 일정 기간 일해야 하고, 지키지 않으면 장학금을 돌려줘야 해요.",
+          "when": null
+        }
+      ]
     }
   ]
 }
