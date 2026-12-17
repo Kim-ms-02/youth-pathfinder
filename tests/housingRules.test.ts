@@ -16,8 +16,10 @@ function judge(id: string, types: string[], answers: Answers, age?: number): Ver
 }
 
 describe("Sejong deposit guarantee fee: yearly income", () => {
+  const ageAndIncome = (answers: Answers, age?: number) =>
+    judge("569000000375", ["age", "personalIncome", "maritalStatus"], answers, age);
   const withIncome = (over: number, upTo: number | null, age?: number) =>
-    judge("569000000375", ["age", "personalIncome"], { personalIncome: { over, upTo } }, age);
+    ageAndIncome({ maritalStatus: "single", personalIncome: { over, upTo } }, age);
 
   it("limits people aged 19 to 39 to 50,000,000 won", () => {
     for (const age of [19, 39]) {
@@ -36,6 +38,19 @@ describe("Sejong deposit guarantee fee: yearly income", () => {
   it("depends on age only between the two limits", () => {
     expect(withIncome(50_000_000, 60_000_000)).toBe("unknown");
     expect(withIncome(60_000_000, null)).toBe("unmet");
+  });
+
+  // Newlyweds have a higher limit on the couple's income, which is never asked.
+  it("stays unknown for married people at any income and age", () => {
+    for (const age of [18, 30, 40, undefined]) {
+      expect(ageAndIncome({ maritalStatus: "married", personalIncome: { over: 0, upTo: 50_000_000 } }, age)).toBe("unknown");
+      expect(ageAndIncome({ maritalStatus: "married", personalIncome: { over: 60_000_000, upTo: null } }, age)).toBe("unknown");
+      expect(ageAndIncome({ maritalStatus: "married" }, age)).toBe("unknown");
+    }
+  });
+
+  it("does not rule anyone out by income until the marital status is known", () => {
+    expect(ageAndIncome({ personalIncome: { over: 60_000_000, upTo: null } }, 30)).toBe("unknown");
   });
 });
 
