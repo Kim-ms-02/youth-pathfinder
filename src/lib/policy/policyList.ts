@@ -145,18 +145,67 @@ export interface ListedPolicy {
   updatedAt: string;
 }
 
-export interface ArrangedPolicyList {
-  registered: ListedPolicy[];
-  living: ListedPolicy[];
-  national: ListedPolicy[];
+export interface ArrangedPolicy extends ListedPolicy {
+  /** Shown with a "마감" label. */
+  closed: boolean;
 }
 
-// Matches "2025", "'25.", "’25년" and "25년", but not phone numbers or "3년 이내".
-const YEAR = /(?<![\d-])(20\d{2})(?!\d)|['‘’`]\s*(\d{2})(?=\s*[.년])|(?<!\d)(2\d)(?=년)/g;
+export interface ArrangedPolicyList {
+  registered: ArrangedPolicy[];
+  living: ArrangedPolicy[];
+  national: ArrangedPolicy[];
+}
 
-export function hasOnlyPastYears(deadline: string, today: string): boolean {
-  const years = [...deadline.matchAll(YEAR)].map((match) => Number(match[1] ?? `20${match[2] ?? match[3]}`));
-  return years.length > 0 && years.every((year) => year < Number(today.slice(0, 4)));
+// Words that mean more periods may follow, so a past date does not settle that it is closed.
+const MORE_MAY_FOLLOW = /예정|미정|수시|연중|매월/;
+
+// Returns the last day as "YYYY-MM-DD", or null unless the text clearly states when it ends.
+export function findDeadlineEnd(deadline: string): string | null {
+  // Text after "※" is a side note, not the period.
+  const period = deadline.replace(/※[\s\S]*/, "");
+  if (MORE_MAY_FOLLOW.test(period)) return null;
+  const text = period
+    .replace(/\([월화수목금토일]\)/g, "")
+    .replace(/(?<!\d)(20\d{2})(\d{2})(\d{2})(?!\d)/g, "$1.$2.$3")
+    .replace(/\d{1,2}:\d{2}|\d{1,2}시(?!까지)/g, "")
+    .replace(/['‘’`]\s*(\d{2})(?=\s*[.년])/g, "20$1")
+    .replace(/(?<!\d)(2\d)(?=년)/g, "20$1")
+    .replace(/월\s*(말|초|중순|중)/g, "월")
+    .replace(/\s+/g, "")
+    .replace(/년|월|일|(?<=\d)[-/](?=\d)/g, ".")
+    .replace(/\.+/g, ".");
+
+  const range = /(?:(20\d{2})\D{0,9}?)?(?<!\d)(\d{1,2})(?:\.(\d{1,2}))?\.?~\.?(?:(20\d{2})\.)?(\d{1,2})(?!\d)(?:\.(\d{1,2})(?!\d))?/g;
+  const ends: (string | null)[] = [];
+  let year: string | undefined;
+  let scanned = 0;
+  for (const match of text.matchAll(range)) {
+    const [whole, startYear, startMonth, startDay, endYear, endMonth, endDay] = match;
+    year = startYear ?? text.slice(scanned, match.index).match(/20\d{2}(?!\d)/g)?.at(-1) ?? year;
+    scanned = match.index + whole.length;
+    // "3.9.~15" does not say whether 15 is a day or a month.
+    const isUnclear = startDay !== undefined && endDay === undefined && endYear === undefined;
+    const start = toDate(year, startMonth, startDay ?? "1");
+    year = endYear ?? year;
+    const end = isUnclear ? null : toDate(year, endMonth, endDay);
+    ends.push(start && end && start <= end ? end : null);
+  }
+  if (!text.includes("~")) {
+    const until = text.match(/(20\d{2})\.(\d{1,2})(?:\.(\d{1,2}))?\.?까지/);
+    return until ? toDate(until[1], until[2], until[3]) : null;
+  }
+  // Every "~" must have been read, otherwise one period may still be open.
+  if (ends.length !== text.split("~").length - 1 || ends.includes(null)) return null;
+  return (ends as string[]).sort().at(-1) ?? null;
+}
+
+// Without a day, returns the last day of the month. Returns null for dates that do not exist.
+function toDate(year?: string, month?: string, day?: string): string | null {
+  if (!year || !month || Number(month) < 1 || Number(month) > 12) return null;
+  const lastDay = new Date(Date.UTC(Number(year), Number(month), 0)).getUTCDate();
+  const date = day === undefined ? lastDay : Number(day);
+  if (date < 1 || date > lastDay) return null;
+  return `${year}-${month.padStart(2, "0")}-${String(date).padStart(2, "0")}`;
 }
 
 // A policy open to both places is listed once, under the registered address.
@@ -168,22 +217,24 @@ export function arrangePolicyList(
 ): ArrangedPolicyList {
   const fields: readonly string[] = PURPOSE_FIELDS[purpose];
   const arranged: ArrangedPolicyList = { registered: [], living: [], national: [] };
-  for (const policy of policies) {
-    if (!fields.includes(policy.field)) continue;
+  for (const listed of policies) {
+    if (!fields.includes(listed.field)) continue;
+    const end = findDeadlineEnd(listed.deadline);
+    const policy = { ...listed, closed: end !== null && end < today };
     if (policy.region.scope === "national") arranged.national.push(policy);
     else if (isShownInRegion(policy.region, { registered: user.registered })) arranged.registered.push(policy);
     else if (isShownInRegion(policy.region, { living: user.living })) arranged.living.push(policy);
   }
   for (const group of [arranged.registered, arranged.living, arranged.national]) {
-    group.sort((a, b) => compareListed(a, b, today));
+    group.sort(compareArranged);
   }
   return arranged;
 }
 
-function compareListed(a: ListedPolicy, b: ListedPolicy, today: string): number {
+function compareArranged(a: ArrangedPolicy, b: ArrangedPolicy): number {
   const isCityPolicy = ({ region }: ListedPolicy) => region.scope === "local" && region.sigungu !== null;
   return (
-    Number(hasOnlyPastYears(a.deadline, today)) - Number(hasOnlyPastYears(b.deadline, today)) ||
+    Number(a.closed) - Number(b.closed) ||
     Number(isCityPolicy(b)) - Number(isCityPolicy(a)) ||
     b.updatedAt.localeCompare(a.updatedAt)
   );
