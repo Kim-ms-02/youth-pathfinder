@@ -39,7 +39,7 @@
             "type": "registeredAtResidence",
             "value": true,
             "quote": "임차물건지로 전입신고 필수",
-            "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000150973Fw8eD6z"
+            "sourceUrl": "https://www.sejong.go.kr/cmm/fms/FileDown.do?atchFileId=FILE_0000445744Ayxi3&fileSn=1"
           },
           {
             "type": "rentType",
@@ -49,7 +49,7 @@
               "dormitory"
             ],
             "quote": "기숙사 또는 고시원 거주 시 거주사실 입증서류 발급",
-            "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000150973Fw8eD6z"
+            "sourceUrl": "https://www.sejong.go.kr/cmm/fms/FileDown.do?atchFileId=FILE_0000445744Ayxi3&fileSn=1"
           },
           {
             "type": "householdIncome",
@@ -59,7 +59,7 @@
             "deduction": {
               "percent": 30,
               "quote": "근로소득공제(근로·사업소득의 30%)",
-              "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000150973Fw8eD6z"
+              "sourceUrl": "https://www.sejong.go.kr/cmm/fms/FileDown.do?atchFileId=FILE_0000445744Ayxi3&fileSn=1"
             },
             "maxPercent": 60,
             "quote": "(청년가구) 기준 중위소득 60% 이하",
@@ -83,7 +83,7 @@
                 "max": null,
                 "military": null,
                 "quote": "만 30세 이상(신청일 기준)",
-                "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000150973Fw8eD6z"
+                "sourceUrl": "https://www.sejong.go.kr/cmm/fms/FileDown.do?atchFileId=FILE_0000445744Ayxi3&fileSn=1"
               },
               {
                 "type": "maritalStatus",
@@ -91,7 +91,7 @@
                   "married"
                 ],
                 "quote": "혼인*(이혼)",
-                "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000150973Fw8eD6z"
+                "sourceUrl": "https://www.sejong.go.kr/cmm/fms/FileDown.do?atchFileId=FILE_0000445744Ayxi3&fileSn=1"
               },
               {
                 "type": "householdIncome",
@@ -101,11 +101,11 @@
                 "deduction": {
                   "percent": 30,
                   "quote": "근로소득공제(근로·사업소득의 30%)",
-                  "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000150973Fw8eD6z"
+                  "sourceUrl": "https://www.sejong.go.kr/cmm/fms/FileDown.do?atchFileId=FILE_0000445744Ayxi3&fileSn=1"
                 },
                 "minPercent": 50,
                 "quote": "만 30세 미만 미혼 청년가구의 소득이 중위소득 50% 이상으로 부모와 생계를 달리하는 청년",
-                "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000150973Fw8eD6z"
+                "sourceUrl": "https://www.sejong.go.kr/cmm/fms/FileDown.do?atchFileId=FILE_0000445744Ayxi3&fileSn=1"
               },
               {
                 "all": [
@@ -117,7 +117,7 @@
                     "deduction": {
                       "percent": 30,
                       "quote": "근로소득공제(근로·사업소득의 30%)",
-                      "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000150973Fw8eD6z"
+                      "sourceUrl": "https://www.sejong.go.kr/cmm/fms/FileDown.do?atchFileId=FILE_0000445744Ayxi3&fileSn=1"
                     },
                     "maxPercent": 100,
                     "quote": "(원가구) 기준 중위소득 100% 이하",
@@ -243,6 +243,11 @@
           "type": "notice",
           "url": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000150973Fw8eD6z",
           "checkedAt": "2026-12-17"
+        },
+        {
+          "type": "notice",
+          "url": "https://www.sejong.go.kr/cmm/fms/FileDown.do?atchFileId=FILE_0000445744Ayxi3&fileSn=1",
+          "checkedAt": "2026-12-17"
         }
       ],
       "notes": [
@@ -250,7 +255,8 @@
         "재산 기준(청년가구 1억 2,200만 원, 원가구 4억 7,000만 원)은 2026년 세종시 공고와 국토교통부 안내(https://www.korea.kr/news/policyNewsView.do?newsId=148961039)가 같다.",
         "나이는 만 나이가 아니라 출생연도로 본다. 1991년생은 2026년에 만 35세가 되어도 신청할 수 있었다.",
         "기관은 근로·사업소득의 30%를 뺀 소득평가액으로 본다. 세전 소득이 기준을 넘어도 30%를 빼면 기준 안에 들 수 있는 구간은 모름으로 판정한다. \"중위소득 50% 이상\" 조건은 반대로 30%를 빼도 50%를 넘을 때만 충족이다.",
-        "30세 미만이고 이혼한 사람과 미혼부모도 원가구를 보지 않지만, 혼인 여부를 미혼/기혼으로만 물어 구분하지 못한다."
+        "30세 미만이고 이혼한 사람과 미혼부모도 원가구를 보지 않지만, 혼인 여부를 미혼/기혼으로만 물어 구분하지 못한다.",
+        "기숙사·고시원 거주자의 \"거주사실 입증서류\"는 첨부 PDF 구비 서류 표에서 \"임대차계약서 없는 경우\"의 서류다. 임대차계약서를 대신할 뿐 전입신고를 면제한다는 문구는 없어, 기숙사일 때도 전입신고 조건을 그대로 두었다."
       ],
       "reviewed": false,
       "api": {
@@ -702,11 +708,67 @@
             "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000130886Tt5qY7b"
           },
           {
-            "type": "personalIncome",
-            "scope": "self",
-            "max": 50000000,
-            "quote": "연소득 청년(5천만원), 청년 외*(6천만원), 신혼부부**(7.5천만원) 이하",
-            "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000130886Tt5qY7b"
+            "any": [
+              {
+                "all": [
+                  {
+                    "type": "age",
+                    "basis": {
+                      "kind": "applicationDate"
+                    },
+                    "min": 19,
+                    "max": 39,
+                    "military": null,
+                    "quote": "청년: 만 19~39세",
+                    "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000130886Tt5qY7b"
+                  },
+                  {
+                    "type": "personalIncome",
+                    "scope": "self",
+                    "max": 50000000,
+                    "quote": "연소득 청년(5천만원), 청년 외*(6천만원), 신혼부부**(7.5천만원) 이하",
+                    "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000130886Tt5qY7b"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "any": [
+                      {
+                        "type": "age",
+                        "basis": {
+                          "kind": "applicationDate"
+                        },
+                        "min": null,
+                        "max": 18,
+                        "military": null,
+                        "quote": "청년: 만 19~39세",
+                        "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000130886Tt5qY7b"
+                      },
+                      {
+                        "type": "age",
+                        "basis": {
+                          "kind": "applicationDate"
+                        },
+                        "min": 40,
+                        "max": null,
+                        "military": null,
+                        "quote": "청년: 만 19~39세",
+                        "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000130886Tt5qY7b"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "personalIncome",
+                    "scope": "self",
+                    "max": 60000000,
+                    "quote": "연소득 청년(5천만원), 청년 외*(6천만원), 신혼부부**(7.5천만원) 이하",
+                    "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000130886Tt5qY7b"
+                  }
+                ]
+              }
+            ]
           }
         ]
       },
@@ -766,7 +828,7 @@
       ],
       "notes": [
         "2026년 세종시 공고를 고시/공고, 공지사항, 열린광장, 보도자료에서 찾았으나 없었다(2026-12-17). 주택과의 2025-05-23 공고와 API 원문(2026-10-22 수정)을 근거로 했고, 겹치는 조건은 서로 같다.",
-        "청년은 만 19~39세다. 청년 소득 기준(5천만 원)만 넣었다. 청년이 아닌 사람(6천만 원)과 신혼부부(합산 7,500만 원)의 높은 한도는 넣지 않았다.",
+        "청년(만 19~39세)은 연소득 5천만 원, 그 외 나이는 6천만 원 이하로 정리했다. 공고에 나이 기준일이 없어 신청일로 보았다. 신혼부부(합산 7,500만 원)의 높은 한도는 넣지 않았다.",
         "원문의 \"(반)전세\"를 전세와 반전세로 적었다. 월세라고 답하면 해당 없음이다.",
         "올해 예산이 남았는지 확인하지 못했다."
       ],
@@ -1138,7 +1200,9 @@
         "nextExpected": null,
         "currentNotice": {
           "start": "2026-12-21",
+          "startTime": "10:00",
           "end": "2026-12-23",
+          "endTime": "16:00",
           "rule": null,
           "title": "[대전충남] 2026년 12월 청년 매입임대주택 예비입주자 모집",
           "sourceUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021186&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
