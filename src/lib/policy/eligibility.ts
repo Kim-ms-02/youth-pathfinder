@@ -138,6 +138,8 @@ export interface PolicyResult {
   status: PolicyStatus;
   unmet: Condition[];
   unknown: Condition[];
+  /** Not eligible, unless the person is in one of these groups. The agent never asks about them. */
+  exceptFor?: Condition[];
 }
 
 const SEJONG = "세종특별자치시";
@@ -158,18 +160,27 @@ export function listConditions(rule: Rule): Condition[] {
 
 export function judgePolicy(policy: Policy, profile: Profile, context: JudgeContext): PolicyResult {
   const judge = (condition: Condition) => judgeCondition(condition, profile, context);
-  const verdict = judgeRule(policy.rule, judge);
-  // Follows only the groups that led to the verdict.
-  const causes = (rule: Rule): Condition[] => {
-    if (judgeRule(rule, judge) !== verdict) return [];
-    return isGroup(rule) ? (isAll(rule) ? rule.all : rule.any).flatMap(causes) : [rule];
+  const { id, rule } = policy;
+  const verdict = judgeRule(rule, judge);
+  if (verdict === "met") return { id, status: "likely", unmet: [], unknown: [] };
+  if (verdict === "unmet") return { id, status: "notEligible", unmet: findCauses(rule, judge, verdict), unknown: [] };
+
+  const unknown = findCauses(rule, judge, verdict);
+  if (!unknown.every(isSensitive)) return { id, status: "check", unmet: [], unknown };
+  const outsideGroups = (condition: Condition) => {
+    const own = judge(condition);
+    return own === "unknown" && isSensitive(condition) ? "unmet" : own;
   };
-  return {
-    id: policy.id,
-    status: verdict === "met" ? "likely" : verdict === "unmet" ? "notEligible" : "check",
-    unmet: verdict === "unmet" ? causes(policy.rule) : [],
-    unknown: verdict === "unknown" ? causes(policy.rule) : [],
-  };
+  const unmet = findCauses(rule, outsideGroups, "unmet").filter((condition) => !isSensitive(condition));
+  return { id, status: "notEligible", unmet, unknown: [], exceptFor: unknown };
+}
+
+const isSensitive = ({ type }: Condition) => type === "sensitiveStatus";
+
+// Follows only the groups that led to the verdict.
+function findCauses(rule: Rule, judge: (condition: Condition) => Verdict, verdict: Verdict): Condition[] {
+  if (judgeRule(rule, judge) !== verdict) return [];
+  return isGroup(rule) ? (isAll(rule) ? rule.all : rule.any).flatMap((child) => findCauses(child, judge, verdict)) : [rule];
 }
 
 export function judgeCondition(condition: Condition, profile: Profile, context: JudgeContext): Verdict {
