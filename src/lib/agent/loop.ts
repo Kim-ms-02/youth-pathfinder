@@ -188,6 +188,7 @@ export async function runStep(state: AgentState, event: StepEvent, deps: StepDep
     if (blockedInRow >= 2) {
       if (!top) return done(null);
       log({ tool: "ask_user(code)", input: { key: top.key }, outcome: "sent" });
+      state.counts.codeChosenQuestions += 1;
       return ask(top.key, defaultQuestion(top.key), "막힌 질문이 두 번 이어져 코드가 순위 1번을 물음");
     }
     respond({ blocked: check.reason, allowedKeys: ranked.map((rank) => rank.key) }, true);

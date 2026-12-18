@@ -117,5 +117,5 @@ const { usage, counts } = state;
 console.log(
   `모델 ${model} · 질문 ${counts.questions}개 · 호출 ${counts.calls}번 · 입력 ${usage.inputTokens}(캐시 읽기 ${usage.cacheReadTokens}, 쓰기 ${usage.cacheWriteTokens}) · 출력 ${usage.outputTokens} 토큰 · $${usage.costUsd.toFixed(4)} · ${seconds.toFixed(1)}초`,
 );
-console.log(`막힌 질문 ${JSON.stringify(counts.blocked)} · 버린 조건 ${counts.droppedConditions} · 바꾼 분류 ${counts.changedClassifications}${notes.length ? ` · ${notes.join("; ")}` : ""}`);
+console.log(`막힌 질문 ${JSON.stringify(counts.blocked)} · 코드가 대신 고른 질문 ${counts.codeChosenQuestions} · 버린 조건 ${counts.droppedConditions} · 바꾼 분류 ${counts.changedClassifications}${notes.length ? ` · ${notes.join("; ")}` : ""}`);
 console.log(`기록: ${file}`);

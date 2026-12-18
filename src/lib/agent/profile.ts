@@ -43,6 +43,8 @@ export interface AgentState {
     blocked: Record<string, number>;
     droppedConditions: number;
     changedClassifications: number;
+    /** Questions the code asked after two blocked questions in a row. Included in `questions`. */
+    codeChosenQuestions: number;
   };
   usage: Usage;
   status: "running" | "waiting" | "done" | "failed";
@@ -63,7 +65,7 @@ export function createState(purpose: Purpose, input: string): AgentState {
     conditions: {},
     unknown: [],
     questions: [],
-    counts: { questions: 0, calls: 0, blocked: {}, droppedConditions: 0, changedClassifications: 0 },
+    counts: { questions: 0, calls: 0, blocked: {}, droppedConditions: 0, changedClassifications: 0, codeChosenQuestions: 0 },
     usage: { inputTokens: 0, outputTokens: 0, cacheReadTokens: 0, cacheWriteTokens: 0, costUsd: 0 },
     status: "running",
   };
