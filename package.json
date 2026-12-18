@@ -14,7 +14,8 @@
     "typecheck": "tsc --noEmit",
     "fetch-policies": "node --env-file=.env.local scripts/fetchPolicies.ts",
     "fetch-policy-list": "node --env-file=.env.local scripts/fetchPolicyList.ts",
-    "sim": "node --env-file=.env.local scripts/simUser.ts"
+    "sim": "node --env-file=.env.local scripts/simUser.ts",
+    "check-links": "node scripts/checkLinks.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.22.0",
