@@ -11,6 +11,10 @@ import {
   PURPOSE_FIELDS,
   PURPOSE_LABELS,
   resolvePlace,
+  isListedAlready,
+  youthCenterField,
+  youthCenterPeriod,
+  youthCenterRegion,
   type ListedPolicy,
   type UserRegions,
 } from "../src/lib/policy/policyList";
@@ -321,5 +325,63 @@ describe("data/policy-list.json extra purposes", () => {
   it("shows 구직자 도약보장 패키지 under job", () => {
     const { national } = arrangePolicyList(policies, "job", {}, "2026-12-17");
     expect(national.map(({ id }) => id)).toContain("174100000088");
+  });
+});
+
+describe("youth center policies: supplement for Sejong and national policies only", () => {
+  const provinces = ["11", "26", "36", "41"];
+
+  it("takes Sejong only when Sejong is the only area", () => {
+    expect(youthCenterRegion({ zipCd: "36110", institutions: ["청년정책담당관"] }, provinces))
+      .toEqual({ scope: "local", sido: "세종특별자치시", sigungu: null });
+    expect(youthCenterRegion({ zipCd: "36110,11110", institutions: [] }, provinces)).toBeNull();
+  });
+
+  it("calls a policy national only when it covers every province and no institution is a local government", () => {
+    const everywhere = "11110,26110,36110,41110";
+    expect(youthCenterRegion({ zipCd: everywhere, institutions: ["한국콘텐츠진흥원"] }, provinces)).toEqual({ scope: "national" });
+    expect(youthCenterRegion({ zipCd: everywhere, institutions: ["전남광주통합특별시 무안청사", "청년정책과"] }, provinces)).toBeNull();
+    expect(youthCenterRegion({ zipCd: everywhere, institutions: ["경상북도 상주시 경제산업국"] }, provinces)).toBeNull();
+    expect(youthCenterRegion({ zipCd: "11110,26110", institutions: ["고용노동부"] }, provinces)).toBeNull();
+  });
+
+  it("maps categories to the list's fields, and leaves out policy infrastructure and participation", () => {
+    expect(youthCenterField("일자리", "취업")).toBe("고용·창업");
+    expect(youthCenterField("일자리,교육", "취업,미래역량강화")).toBe("고용·창업");
+    expect(youthCenterField("주거", "전월세 및 주거급여 지원")).toBe("주거·자립");
+    expect(youthCenterField("교육･직업훈련", "교육비지원")).toBe("보육·교육");
+    expect(youthCenterField("금융･복지･문화", "취약계층 및 금융지원")).toBe("생활안정");
+    expect(youthCenterField("복지문화", "문화활동")).toBe("문화·환경");
+    expect(youthCenterField("금융･복지･문화", "건강")).toBe("보건·의료");
+    expect(youthCenterField("참여권리", "권익보호")).toBe("행정·안전");
+    expect(youthCenterField("참여･기반", "정책인프라구축")).toBeNull();
+    expect(youthCenterField("참여･기반", "청년참여")).toBeNull();
+  });
+
+  it("writes the application period so the list can tell when it ended", () => {
+    expect(youthCenterPeriod("20260119 ~ 20260209")).toBe("2026.01.19 ~ 2026.02.09");
+    expect(findDeadlineEnd(youthCenterPeriod("20260119 ~ 20260209"))).toBe("2026-02-09");
+    expect(findDeadlineEnd(youthCenterPeriod(""))).toBeNull();
+  });
+
+  it("skips policies already listed in the same area, ignoring spaces, brackets and words like 안내", () => {
+    const sejong = { scope: "local" as const, sido: "세종특별자치시", sigungu: null };
+    const listed = [{ name: "세종시 청년 구직활동비 지원", region: sejong }, { name: "국민내일배움카드", region: { scope: "national" as const } }];
+    expect(isListedAlready({ name: "세종시 청년구직활동비 지원(2026)", region: sejong }, listed)).toBe(true);
+    expect(isListedAlready({ name: "국민내일배움카드 안내", region: { scope: "national" } }, listed)).toBe(true);
+    expect(isListedAlready({ name: "국민내일배움카드", region: sejong }, listed)).toBe(false);
+    expect(isListedAlready({ name: "청년 소상공인 지원 패키지", region: sejong }, listed)).toBe(false);
+    // The region name in front says nothing new inside the same region.
+    expect(isListedAlready({ name: "청년 구직활동비 지원", region: sejong }, listed)).toBe(true);
+    expect(isListedAlready({ name: "세종특별자치시 청년 구직활동비 지원", region: sejong }, listed)).toBe(true);
+    expect(isListedAlready({ name: "청년 구직활동비 지원 사업 운영", region: sejong }, listed)).toBe(true);
+  });
+
+  it("matches judged policies in any region, because they are shown above the list", () => {
+    const judged = [{ name: "청년도전지원사업 안내", region: { scope: "national" as const } }];
+    const sejong = { scope: "local" as const, sido: "세종특별자치시", sigungu: null };
+    expect(isListedAlready({ name: "청년도전 지원사업 운영", region: sejong }, [], judged)).toBe(true);
+    expect(isListedAlready({ name: "청년도전 지원사업 운영", region: sejong }, judged)).toBe(false);
+    expect(isListedAlready({ name: "청년도전지원사업", region: { scope: "national" } }, [], judged)).toBe(true);
   });
 });
