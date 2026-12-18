@@ -9,7 +9,8 @@ export interface IncomeRange {
   upTo: number | null;
 }
 
-export type IncomeLimit = ({ max: number } | { min: number }) & { deductionPercent?: number };
+// An unsure limit is one the notice may or may not grant, so passing only under it leaves the answer unknown.
+export type IncomeLimit = ({ max: number } | { min: number }) & { deductionPercent?: number; unsure?: boolean };
 
 // Agencies deduct part of earned income before comparing, but users answer with pre-tax income.
 // Not every income is deductible, so the real figure lies between the deducted and the pre-tax amount.
@@ -238,19 +239,28 @@ export function amountLimits(condition: Condition, { standards }: JudgeContext, 
   }
   const amount = standards[String(condition["table"])]?.byYear[String(condition["standardYear"])]?.amounts[String(size)];
   if (amount === undefined) return null;
-  const { maxPercent, minPercent, maxPercentBySize, deduction } = condition as unknown as {
-    maxPercent?: number; minPercent?: number; maxPercentBySize?: Record<string, number>; deduction?: { percent: number };
+  const { maxPercent, minPercent, maxPercentBySize, unsurePercentBySize, deduction } = condition as unknown as {
+    maxPercent?: number; minPercent?: number; maxPercentBySize?: Record<string, number>;
+    unsurePercentBySize?: Record<string, number>; deduction?: { percent: number };
   };
   const percentOf = (percent: number) => Math.round((amount * percent) / 100);
   const deducted = deduction ? { deductionPercent: deduction.percent } : {};
   if (minPercent !== undefined) return [{ min: percentOf(minPercent), ...deducted }];
   if (maxPercent === undefined) throw new Error("householdIncome: no limit");
-  return [{ max: percentOf(maxPercentBySize?.[String(size)] ?? maxPercent), ...deducted }];
+  const limits: IncomeLimit[] = [{ max: percentOf(maxPercentBySize?.[String(size)] ?? maxPercent), ...deducted }];
+  const unsure = unsurePercentBySize?.[String(size)];
+  if (unsure !== undefined) limits.push({ max: percentOf(unsure), ...deducted, unsure: true });
+  return limits;
 }
 
 function judgeHouseholdIncome(condition: Condition, answer: HouseholdIncome | undefined, context: JudgeContext): Verdict {
-  const limit = answer && amountLimits(condition, context, answer.size)?.[0];
-  if (!limit) return "unknown";
+  const limits = answer && amountLimits(condition, context, answer.size);
+  const limit = limits?.find(({ unsure }) => !unsure);
+  if (!answer || !limit) return "unknown";
+  const unsureLimit = limits?.find(({ unsure }) => unsure);
+  if (unsureLimit && compareIncome(answer.monthly, limit) !== "met") {
+    return compareIncome(answer.monthly, unsureLimit) === "unmet" ? "unmet" : "unknown";
+  }
   const verdict = compareIncome(answer.monthly, limit);
   // The limit for eight people is higher than the one for seven.
   if (answer.size >= LARGEST_HOUSEHOLD && verdict === ("max" in limit ? "unmet" : "met")) return "unknown";
