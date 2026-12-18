@@ -64,6 +64,47 @@ export function checkQuestion(conditionType: string, known: KnownConditions): Qu
   return { allowed: true };
 }
 
+export interface RateLimits {
+  conversationsPerHour: number;
+  callsPerDay: number;
+}
+
+const HOUR = 60 * 60 * 1000;
+const KOREA_OFFSET = 9 * HOUR;
+const koreanDay = (time: number) => new Date(time + KOREA_OFFSET).toISOString().slice(0, 10);
+
+// Kept in memory, so each server instance counts on its own. The console spending limit is the final guard.
+export function createRateLimiter(limits: RateLimits) {
+  const starts = new Map<string, number[]>();
+  let day = "";
+  let calls = 0;
+  const resetDay = (time: number) => {
+    if (koreanDay(time) !== day) {
+      day = koreanDay(time);
+      calls = 0;
+    }
+  };
+  return {
+    startConversation(address: string, time: number): boolean {
+      const recent = (starts.get(address) ?? []).filter((start) => time - start < HOUR);
+      if (recent.length >= limits.conversationsPerHour) {
+        starts.set(address, recent);
+        return false;
+      }
+      starts.set(address, [...recent, time]);
+      return true;
+    },
+    canCall(time: number): boolean {
+      resetDay(time);
+      return calls < limits.callsPerDay;
+    },
+    addCalls(count: number, time: number) {
+      resetDay(time);
+      calls += count;
+    },
+  };
+}
+
 export function checkAsk(key: string, text: string, context: AskContext): AskCheck {
   if (context.questionsAsked >= LIMITS.questions) return { allowed: false, reason: "questionLimit" };
   if (FORBIDDEN.some((pattern) => pattern.test(text))) return { allowed: false, reason: "forbidden" };
