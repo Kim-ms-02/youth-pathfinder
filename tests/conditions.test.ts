@@ -67,10 +67,10 @@ describe("household income", () => {
     expect(judge(perHousehold, own(3, 8_168_429, null))).toBe("unmet");
   });
 
-  it("reads LH jeonse rental ranks 2 and 3 with the 2026 table, without the small household bonus", () => {
+  it("reads LH jeonse rental rank 2 with the 2026 table, without the small household bonus", () => {
     const jeonse = policyFile.policies.find(({ id }) => id === "999000000022");
     const incomes = listConditions(jeonse?.rule as Rule).filter(({ type }) => type === "householdIncome");
-    expect(incomes.map(({ scope }) => scope)).toEqual(["withParents", "self"]);
+    expect(incomes.map(({ scope }) => scope)).toEqual(["withParents"]);
     for (const income of incomes) {
       expect(income).toMatchObject({ table: "urbanWorkerIncome", standardYear: 2026, maxPercent: 100, unsurePercentBySize: { "1": 120, "2": 110 } });
       expect(income["maxPercentBySize"]).toBeUndefined();

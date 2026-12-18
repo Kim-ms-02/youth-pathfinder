@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
+import standards from "../data/income-standards.json";
 import policyFile from "../data/policies.json";
-import { judgeAnswer, judgeRule, type Answers, type Condition, type Rule, type Verdict } from "../src/lib/policy/eligibility";
+import {
+  judgeAnswer, judgeCondition, judgeRule, listConditions, type Answers, type Condition, type Rule, type Verdict,
+} from "../src/lib/policy/eligibility";
 
 const policyById = (id: string) => policyFile.policies.find((policy) => policy.id === id);
 
@@ -63,6 +66,36 @@ describe("youth monthly rent: dormitory residents", () => {
     expect(inDormitory({ registeredAtResidence: true })).toBe("met");
     expect(inDormitory({ registeredAtResidence: false })).toBe("unmet");
     expect(inDormitory({})).toBe("unknown");
+  });
+});
+
+describe("LH jeonse rental: who can apply at all", () => {
+  const jeonse = policyById("999000000022");
+  const context = { today: "2026-12-18", standards };
+
+  it("needs the applicant not to be married, as in the 2026 youth jeonse rental notice", () => {
+    const judgeMarriage = (maritalStatus: string) =>
+      judgeRule(jeonse?.rule as Rule, (condition) => (condition.type === "maritalStatus" ? judgeAnswer(condition, { maritalStatus }) : "met"));
+    expect(judgeMarriage("married")).toBe("unmet");
+    expect(judgeMarriage("single")).toBe("met");
+  });
+
+  it("judges rank 3 by the applicant's own income, against the 2026 one person amount", () => {
+    const rankThree = listConditions(jeonse?.rule as Rule).filter(({ quote }) => String(quote).startsWith("3순위"));
+    expect(rankThree.map(({ type }) => type)).not.toContain("householdIncome");
+    const incomes = rankThree.filter(({ type }) => type === "personalIncome");
+    expect(incomes.length).toBeGreaterThan(0);
+    const judgeIncome = (over: number, upTo: number | null) =>
+      judgeRule(jeonse?.rule as Rule, (condition) => {
+        if (condition.type === "personalIncome") return judgeCondition(condition, { "personalIncome.self": { over, upTo } }, context);
+        // Only rank 3 can be met here.
+        if (condition.type === "householdIncome" || condition.type === "sensitiveStatus") return "unmet";
+        return "met";
+      });
+    expect(judgeIncome(-1, 0)).toBe("met");
+    expect(judgeIncome(40_000_000, 45_760_356)).toBe("met");
+    expect(judgeIncome(45_760_356, 50_000_000)).toBe("unknown");
+    expect(judgeIncome(54_912_432, null)).toBe("unmet");
   });
 });
 
