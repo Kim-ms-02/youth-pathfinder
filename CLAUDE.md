@@ -77,6 +77,7 @@
   - scripts/evaluate.ts: 가상 인물 전체 실행과 합격 기준 결과 표
   - scripts/simUser.ts: 평가용 가상 사용자. 에이전트 질문이 어떤 조건을 묻는지 보고 가상 인물의 숨긴 답에서 그대로 답한다(Claude 없이 코드로). 숨긴 답에 없는 조건이면 "모르겠어요"라고 답한다.
   - tests/, tests/fixtures/personas.json(가상 인물 30명, 자유 입력 문장, 숨긴 답, 정답)
+  - tests/personas.test.ts: 가상 인물 파일 점검(인원, 경우별 최소 수, 숨긴 답과 추출 기대값이 맞는지, 정답 칸 형식)
   - docs/spec/: 설명서 3개 / docs/prompt-log.md: 버전별 작업 기록 / docs/evidence/: README용 근거(스크린샷, 결과 표)
   - docs/readme-notes.md: 내가 README를 직접 쓸 때 참고할 메모 (아래 "README" 절 참고)
 - 실행 기록과 평가 결과 파일은 runs/에 저장하고 커밋하지 않는다.
