@@ -156,6 +156,8 @@ export interface ListedPolicy {
   updatedAt: string;
   /** Purpose names added by hand, for policies people would also look for elsewhere. */
   extraPurposes?: string[];
+  /** Set for policies from the Youth Center (온통청년) API. Others come from the Gov24 API. */
+  source?: "youthCenter";
 }
 
 // The source has no such field, so a new fetch must take it from the previous list.
@@ -264,5 +266,70 @@ function compareArranged(a: ArrangedPolicy, b: ArrangedPolicy): number {
     Number(a.closed) - Number(b.closed) ||
     Number(isCityPolicy(b)) - Number(isCityPolicy(a)) ||
     b.updatedAt.localeCompare(a.updatedAt)
+  );
+}
+
+// The Youth Center (온통청년) policy API adds policies the Gov24 list lacks. For now only Sejong and national ones:
+// its areas are five digit district codes without names, and a code table for all districts comes after deployment.
+const SEJONG_CODE = "36110";
+const PROVINCE_WORDS = /서울|부산|대구|인천|광주|대전|울산|세종|경기|강원|충청|충북|충남|전라|전북|전남|경상|경북|경남|제주/;
+
+export function youthCenterRegion(
+  { zipCd, institutions }: { zipCd: string; institutions: string[] },
+  allProvinces: string[],
+): PolicyRegion | null {
+  const codes = zipCd.split(",").map((code) => code.trim()).filter(Boolean);
+  if (codes.length === 1 && codes[0] === SEJONG_CODE) return { scope: "local", sido: "세종특별자치시", sigungu: null };
+  // Local governments also tag their policies with every area, so the institutions must not be local ones.
+  const provinces = new Set(codes.map((code) => code.slice(0, 2)));
+  const coversAll = allProvinces.every((province) => provinces.has(province));
+  return coversAll && !institutions.some((name) => PROVINCE_WORDS.test(name)) ? { scope: "national" } : null;
+}
+
+// Policy infrastructure and participation are not things a person applies for, so they are left out.
+export function youthCenterField(large: string, middle: string): string | null {
+  const first = (value: string) => value.split(",")[0]?.trim() ?? "";
+  const [category, sub] = [first(large), first(middle)];
+  if (category === "일자리") return "고용·창업";
+  if (category === "주거") return "주거·자립";
+  if (category.startsWith("교육")) return "보육·교육";
+  if (category === "금융･복지･문화" || category === "복지문화") {
+    if (sub === "건강") return "보건·의료";
+    if (sub.startsWith("문화활동") || sub === "예술인지원") return "문화·환경";
+    return "생활안정";
+  }
+  if (sub === "권익보호") return "행정·안전";
+  return null;
+}
+
+// "20260119 ~ 20260209" becomes "2026.01.19 ~ 2026.02.09", which findDeadlineEnd reads.
+export function youthCenterPeriod(applyPeriod: string): string {
+  const match = applyPeriod.match(/^\s*(\d{4})(\d{2})(\d{2})\s*~\s*(\d{4})(\d{2})(\d{2})\s*$/);
+  if (!match) return "신청 기간은 원문에서 확인하세요";
+  const [, y1, m1, d1, y2, m2, d2] = match;
+  return `${y1}.${m1}.${d1} ~ ${y2}.${m2}.${d2}`;
+}
+
+// Inside one region its name in front adds nothing, so "세종시 청년 행정인턴" and "청년 행정인턴" match.
+const policyNameKey = (name: string) =>
+  name
+    .replace(/\([^)]*\)/g, "")
+    .replace(/[\s·・･\-_"'“”‘’「」『』<>《》]/g, "")
+    .replace(/^(세종특별자치시|세종시|세종)/, "")
+    .replace(/(사업)?(안내|운영)*$/, "");
+
+const sameRegion = (a: PolicyRegion, b: PolicyRegion) =>
+  a.scope === b.scope && (a.scope === "national" || (b.scope === "local" && a.sido === b.sido && a.sigungu === b.sigungu));
+
+// Judged policies are shown above the list for every region, so they match by name alone.
+export function isListedAlready(
+  candidate: { name: string; region: PolicyRegion },
+  listed: { name: string; region: PolicyRegion }[],
+  judged: { name: string }[] = [],
+): boolean {
+  const key = policyNameKey(candidate.name);
+  return (
+    judged.some(({ name }) => policyNameKey(name) === key) ||
+    listed.some(({ name, region }) => sameRegion(region, candidate.region) && policyNameKey(name) === key)
   );
 }

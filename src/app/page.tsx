@@ -26,7 +26,10 @@ type Detail = {
   sourceUrl: string | null;
   documents: { id: string; name: string; issuer: string; url: string | null; online: boolean }[];
 };
-type Listed = { id: string; name: string; summary: string | null; agency: string; url: string; deadline: string; updatedAt: string; closed: boolean };
+type Listed = {
+  id: string; name: string; summary: string | null; agency: string; url: string; deadline: string; updatedAt: string; closed: boolean;
+  source?: "youthCenter";
+};
 type PolicyList = { registered: Listed[]; living: Listed[]; national: Listed[] };
 // The browser keeps the conversation and sends it back each step. The server checks it again.
 type AgentState = { status: string; counts: { questions: number; calls: number }; questions: { key: string; text: string; reason: string; answer: string | null; remainingBefore: number; remainingAfter: number | null }[] };
@@ -178,7 +181,9 @@ function ListSection({ title, items }: { title: string; items: Listed[] }) {
         {items.slice(0, shown).map((item) => (
           <li key={item.id}>
             <a href={item.url} target="_blank" rel="noreferrer">{item.name}</a>{item.closed && <strong> 마감</strong>}
-            <div className="meta">{item.agency} · 신청기한: {item.deadline} · {item.updatedAt} 수정</div>
+            <div className="meta">
+              {item.agency} · 신청기한: {item.deadline} · {item.updatedAt} 수정 · 출처 {item.source === "youthCenter" ? "온통청년" : "행정안전부"}
+            </div>
           </li>
         ))}
       </ul>

@@ -1,14 +1,20 @@
-// Builds data/policy-list.json, the link-only list, from the Gov24 public service API.
-// Usage: npm run fetch-policy-list
+// Builds data/policy-list.json, the link-only list, from the Gov24 public service API,
+// then adds Sejong and national policies from the Youth Center (온통청년) API that Gov24 lacks.
+// Usage: npm run fetch-policy-list            (both sources)
+//        npm run fetch-policy-list -- --youth-center-only   (keeps the Gov24 part of the current file)
 // extraPurposes is written by hand in the output file and kept on every run.
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import {
   buildRegionIndex,
+  isListedAlready,
   isYouthPolicy,
   keepExtraPurposes,
   parseAgencyRegion,
   PURPOSE_FIELDS,
+  youthCenterField,
+  youthCenterPeriod,
+  youthCenterRegion,
   type ListedPolicy,
 } from "../src/lib/policy/policyList.ts";
 import { API_BASE, readServiceKey, text, todayInKorea, type ApiRow } from "./gov24.ts";
@@ -75,7 +81,112 @@ function age(row: ApiRow, field: string): number | null {
   return value === null || value === undefined || value === "" ? null : Number(value);
 }
 
+const YOUTH_CENTER_ENDPOINT = "https://www.youthcenter.go.kr/go/ythip/getPlcy";
+const YOUTH_CENTER_DETAIL = "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/";
+type YouthRow = Record<string, string | null | undefined>;
+
+// Errors must not contain the request URL, because it carries the key. Stops unless every policy arrives.
+async function fetchYouthCenterRows(): Promise<YouthRow[]> {
+  const key = process.env.YOUTHCENTER_API_KEY?.trim();
+  if (!key) throw new Error("YOUTHCENTER_API_KEY is missing in .env.local");
+  const rows: YouthRow[] = [];
+  let total = 0;
+  for (let page = 1; page <= 200; page++) {
+    const url = new URL(YOUTH_CENTER_ENDPOINT);
+    url.searchParams.set("apiKeyNm", key);
+    url.searchParams.set("pageNum", String(page));
+    url.searchParams.set("pageSize", "100");
+    url.searchParams.set("rtnType", "json");
+    const response = await fetch(url, { signal: AbortSignal.timeout(60_000) });
+    if (!response.ok) throw new Error(`youth center page ${page}: HTTP ${response.status}`);
+    const body = (await response.json()) as { result?: { pagging?: { totCount?: number }; youthPolicyList?: YouthRow[] } };
+    total = body.result?.pagging?.totCount ?? 0;
+    const list = body.result?.youthPolicyList ?? [];
+    if (list.length === 0) break;
+    rows.push(...list);
+    if (rows.length >= total) break;
+  }
+  const distinct = new Set(rows.map((row) => row["plcyNo"])).size;
+  if (rows.length !== total || distinct !== total) {
+    throw new Error(`youth center: received ${rows.length} rows (${distinct} distinct) but the API reports ${total}`);
+  }
+  return rows;
+}
+
+const youthText = (row: YouthRow, field: string) => {
+  const value = String(row[field] ?? "").replace(/\s+/g, " ").trim();
+  return value === "" ? null : value;
+};
+
+// The judged policies in data/policies.json are shown above the list, so they match by name in every region.
+function judgedNames(): { name: string }[] {
+  return (JSON.parse(readFileSync(join(ROOT, "data/policies.json"), "utf8")) as { policies: { name: string }[] }).policies;
+}
+
+function youthCenterPolicies(rows: YouthRow[], listed: ListedPolicy[]): ListedPolicy[] {
+  const judged = judgedNames();
+  const allProvinces = [
+    ...new Set(rows.flatMap((row) => (youthText(row, "zipCd") ?? "").split(",").filter(Boolean).map((code) => code.trim().slice(0, 2)))),
+  ];
+  const added: ListedPolicy[] = [];
+  for (const row of rows) {
+    const name = youthText(row, "plcyNm");
+    const number = youthText(row, "plcyNo");
+    if (!name || !number) continue;
+    const institutions = ["rgtrInstCdNm", "rgtrUpInstCdNm", "rgtrHghrkInstCdNm", "sprvsnInstCdNm", "operInstCdNm"]
+      .map((field) => youthText(row, field))
+      .filter((value): value is string => value !== null);
+    const region = youthCenterRegion({ zipCd: youthText(row, "zipCd") ?? "", institutions }, allProvinces);
+    const field = youthCenterField(youthText(row, "lclsfNm") ?? "", youthText(row, "mclsfNm") ?? "");
+    if (!region || !field) continue;
+    const candidate = { name, region };
+    if (isListedAlready(candidate, [...listed, ...added], judged)) continue;
+    const agencyName = youthText(row, "sprvsnInstCdNm") ?? youthText(row, "rgtrInstCdNm") ?? "";
+    const agency = region.scope === "local" && !agencyName.includes("세종") ? `세종특별자치시 ${agencyName}`.trim() : agencyName;
+    const updatedAt = (youthText(row, "lastMdfcnDt") ?? "").slice(0, 10);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(updatedAt)) throw new Error(`${number}: unexpected update time`);
+    added.push({
+      id: `YC${number}`,
+      name,
+      summary: youthText(row, "plcyExplnCn"),
+      agency,
+      field,
+      region,
+      url: `${YOUTH_CENTER_DETAIL}${number}`,
+      deadline: youthCenterPeriod(youthText(row, "aplyYmd") ?? ""),
+      updatedAt,
+      source: "youthCenter",
+    });
+  }
+  return added.sort((a, b) => (a.id < b.id ? -1 : 1));
+}
+
+function writeList(snapshotDate: string, youthCenterDate: string, regions: Record<string, string[]>, policies: ListedPolicy[]) {
+  // One policy per line keeps diffs readable.
+  const lines = policies.map((policy) => `    ${JSON.stringify(policy)}`).join(",\n");
+  writeFileSync(
+    OUTPUT,
+    `{\n  "snapshotDate": "${snapshotDate}",\n  "youthCenterSnapshotDate": "${youthCenterDate}",\n  "regions": ${JSON.stringify(regions)},\n  "policies": [\n${lines}\n  ]\n}\n`,
+  );
+}
+
+// Keeps the Gov24 part of the current file and replaces only the Youth Center part.
+async function addYouthCenterOnly(): Promise<void> {
+  const current = JSON.parse(readFileSync(OUTPUT, "utf8")) as {
+    snapshotDate: string; regions: Record<string, string[]>; policies: ListedPolicy[];
+  };
+  const gov24 = current.policies.filter((policy) => policy.source !== "youthCenter");
+  const added = youthCenterPolicies(await fetchYouthCenterRows(), gov24);
+  writeList(current.snapshotDate, todayInKorea(), current.regions, [...gov24, ...added]);
+  const count = (scope: string) => added.filter(({ region }) => region.scope === scope).length;
+  console.log(`youth center policies added: ${added.length} (Sejong ${count("local")}, national ${count("national")})`);
+}
+
 async function main(): Promise<void> {
+  if (process.argv.includes("--youth-center-only")) {
+    await addYouthCenterOnly();
+    return;
+  }
   const key = readServiceKey();
   const services = await fetchAll("serviceList", key);
   const conditions = new Map((await fetchAll("supportConditions", key)).map((row) => [row["서비스ID"], row]));
@@ -129,13 +240,11 @@ async function main(): Promise<void> {
   const previous = existsSync(OUTPUT)
     ? (JSON.parse(readFileSync(OUTPUT, "utf8")) as { policies: ListedPolicy[] }).policies
     : [];
-  // One policy per line keeps diffs readable.
-  const lines = keepExtraPurposes(previous, policies).map((policy) => `    ${JSON.stringify(policy)}`).join(",\n");
-  writeFileSync(
-    OUTPUT,
-    `{\n  "snapshotDate": "${todayInKorea()}",\n  "regions": ${JSON.stringify(regions)},\n  "policies": [\n${lines}\n  ]\n}\n`,
-  );
+  const gov24 = keepExtraPurposes(previous, policies);
+  const added = youthCenterPolicies(await fetchYouthCenterRows(), gov24);
+  writeList(todayInKorea(), todayInKorea(), regions, [...gov24, ...added]);
   console.log(`policies: ${policies.length} of ${services.length}, region unknown (left out): ${unknownRegion.length}`);
+  console.log(`youth center policies added: ${added.length}`);
   if (unknownRegion.length > 0) console.log(unknownRegion.join("\n"));
 }
 
