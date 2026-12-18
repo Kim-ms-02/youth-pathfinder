@@ -107,40 +107,40 @@
       "dontKnow": [],
       "expected": {
         "161300000099": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "전입신고 안 함"
         },
         "999000000025": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "세대주 아님"
         },
         "161300000076": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "세대주 아님"
         },
         "569000000375": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "주소지 천안"
         },
         "999000000026": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "대학생 계층: 부모+본인 4인 소득·본인 자산 기준 안, 차 없음"
         },
         "999000000021": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "19~39세, 본인+부모 4인 소득 100%·자산 3.45억 안"
         },
         "999000000022": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "19~39세, 2순위(본인+부모 4인 소득 100%, 자산 3.45억) 충족"
         },
         "161300000088": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "소득 없음"
         },
         "161300000101": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "18~39세, 1인 소득 170% 안, 자산·차 기준 안"
         }
       }
     },
@@ -248,40 +248,40 @@
       "dontKnow": [],
       "expected": {
         "161300000099": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "전세라 월세 아님"
         },
         "999000000025": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "전세라 월세 아님"
         },
         "161300000076": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "세대주·무주택, 연소득 5천만 이하, 보증금 2억 이하"
         },
         "569000000375": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "세종 주소, 전입, (반)전세 3억 이하, 보증보험 가입, 청년 연소득 5천만 이하"
         },
         "999000000026": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "청년 계층: 1인 소득 120% 안, 자산·차 기준 안"
         },
         "999000000021": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "3순위 본인 월소득 4,576,036원 이하, 자산 2.51억 이하"
         },
         "999000000022": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "2순위 본인+부모 4인 100%·자산 충족"
         },
         "161300000088": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "27세, 무주택, 연소득 7천만 이하"
         },
         "161300000101": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "1인 소득 170% 안, 자산·차 기준 안"
         }
       }
     },
@@ -386,40 +386,40 @@
       "dontKnow": [],
       "expected": {
         "161300000099": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "전입신고 안 함(기숙사도 필요)"
         },
         "999000000025": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "세대주 아님"
         },
         "161300000076": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "세대주 아님"
         },
         "569000000375": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "주소지 대전"
         },
         "999000000026": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "대학생 계층: 부모+본인 3인 소득·본인 자산 기준 안"
         },
         "999000000021": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "공고일 기준 나이는 미달이나 대학생으로 해당, 2순위 소득·자산 충족"
         },
         "999000000022": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "대학생, 2순위 충족"
         },
         "161300000088": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "소득 없음"
         },
         "161300000101": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "만 19세, 1인 소득 170% 안, 세대 자산 3.45억 안"
         }
       }
     },
@@ -530,40 +530,40 @@
       "dontKnow": [],
       "expected": {
         "161300000099": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "2007년생 포함, 근로소득 30% 공제 후 청년가구 60% 안, 원가구 100%·재산 충족"
         },
         "999000000025": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "오늘 기준 만 18세(민법상 미성년)"
         },
         "161300000076": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "오늘 기준 만 18세"
         },
         "569000000375": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "월세라 (반)전세 아님"
         },
         "999000000026": {
-          "status": null,
-          "reason": null
+          "status": "check",
+          "reason": "청년 계층은 공고일 기준 나이 미달, 취업준비생 계층의 재직자 허용 여부 원문 확인 필요"
         },
         "999000000021": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "공고일 기준 나이 미달, 대학생 아님, 재직 중"
         },
         "999000000022": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "만 18세, 재직 중이라 취업준비생 아님"
         },
         "161300000088": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "만 18세"
         },
         "161300000101": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "만 18세(18~39), 1인 소득 170% 안"
         }
       }
     },
@@ -675,40 +675,40 @@
       "dontKnow": [],
       "expected": {
         "161300000099": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "전입신고 안 함"
         },
         "999000000025": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "세대주·무주택, 보증금 1억·월세 60만 이하, 연소득 5천만 이하"
         },
         "161300000076": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "일반 버팀목: 성년 세대주, 보증금 2억 이하, 연소득 5천만 이하"
         },
         "569000000375": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "주소지 서울, 월세"
         },
         "999000000026": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "공고일 기준 39세 이하, 1인 소득 120% 안"
         },
         "999000000021": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "공고일 기준 나이 안, 3순위 본인 소득·자산 충족"
         },
         "999000000022": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "오늘 만 34세, 2순위 충족"
         },
         "161300000088": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "오늘 만 34세, 무주택, 소득 있음 7천만 이하"
         },
         "161300000101": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "만 34세, 1인 소득 170% 안"
         }
       }
     },
@@ -821,40 +821,40 @@
       "dontKnow": [],
       "expected": {
         "161300000099": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "근로소득 30% 공제 후에도 청년가구 60% 초과"
         },
         "999000000025": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "세대주·무주택, 보증금·월세 한도 안, 연소득 5천만 이하"
         },
         "161300000076": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "일반 버팀목 조건 충족"
         },
         "569000000375": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "월세라 (반)전세 아님"
         },
         "999000000026": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "공고일 기준 39세 이하, 1인 소득 120% 안, 차 4,542만 이하"
         },
         "999000000021": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "공고일(12/10) 기준 만 34세, 3순위 충족"
         },
         "999000000022": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "만 35세(19~39), 2순위 충족"
         },
         "161300000088": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "만 35세에서 병역 18개월 빼면 34세 이하"
         },
         "161300000101": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "만 35세, 1인 소득 170% 안"
         }
       }
     },
@@ -965,40 +965,40 @@
       "dontKnow": [],
       "expected": {
         "161300000099": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "1986년생, 출생연도 범위 밖"
         },
         "999000000025": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "나이 상한 없음, 세대주·무주택, 연소득 5천만 이하"
         },
         "161300000076": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "일반 버팀목 조건 충족"
         },
         "569000000375": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "월세라 (반)전세 아님"
         },
         "999000000026": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "다음 공고일 기준 만 40세(지난 6월 공고 기준으로는 39세)"
         },
         "999000000021": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "현재 공고(12/10) 기준 만 39세, 3순위 충족"
         },
         "999000000022": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "신청일 기준 만 40세, 대학생·취업준비생 아님"
         },
         "161300000088": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "만 40세"
         },
         "161300000101": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "이미 만 40세라 앞으로의 공고일 기준 39세 초과"
         }
       }
     },
@@ -1118,40 +1118,40 @@
       "dontKnow": [],
       "expected": {
         "161300000099": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "부부 2인 소득이 30% 공제 후에도 청년가구 60% 초과"
         },
         "999000000025": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "반전세, 보증금 1억·월세 60만 이하, 부부 연소득 5천만 이하"
         },
         "161300000076": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "일반 버팀목: 보증금 2억 이하, 부부 연소득 5천만 이하"
         },
         "569000000375": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "신혼부부(혼인 2년) 기준 부부 연소득 7,500만 이하, 다른 조건 충족"
         },
         "999000000026": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "청년 계층은 미혼만(신혼부부 계층은 이 정책 데이터 범위 밖)"
         },
         "999000000021": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "청년 매입임대는 미혼만"
         },
         "999000000022": {
-          "status": null,
-          "reason": null
+          "status": "check",
+          "reason": "청년 전세임대가 기혼자도 되는지 원문 불분명"
         },
         "161300000088": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "만 31세, 무주택, 소득 7천만 이하"
         },
         "161300000101": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "청년 계층은 미혼만(신혼부부 계층은 범위 밖)"
         }
       }
     },
@@ -1262,40 +1262,40 @@
       "dontKnow": [],
       "expected": {
         "161300000099": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "30% 공제 후 청년가구 60% 안, 원가구 3인 100%·재산 충족"
         },
         "999000000025": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "월세대출 조건 충족"
         },
         "161300000076": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "버팀목 조건 충족"
         },
         "569000000375": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "월세라 (반)전세 아님"
         },
         "999000000026": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "청년 계층 충족"
         },
         "999000000021": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "3순위 충족"
         },
         "999000000022": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "3순위 충족"
         },
         "161300000088": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "만 26세, 소득 있음"
         },
         "161300000101": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "1인 소득 170% 안"
         }
       }
     },
@@ -1395,40 +1395,40 @@
       ],
       "expected": {
         "161300000099": {
-          "status": null,
-          "reason": null
+          "status": "check",
+          "reason": "만 30세 미만·미혼이라 원가구 소득·재산 필요한데 모름"
         },
         "999000000025": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "소득 없음(우대형 취업준비생 포함), 세대주·무주택"
         },
         "161300000076": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "연소득 5천만 이하, 세대주·무주택"
         },
         "569000000375": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "월세라 (반)전세 아님"
         },
         "999000000026": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "청년 계층: 본인 세대 소득·자산 기준 안"
         },
         "999000000021": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "3순위 본인 소득·자산 충족"
         },
         "999000000022": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "3순위 본인 소득·자산 충족"
         },
         "161300000088": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "소득 없음"
         },
         "161300000101": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "1인 소득 170% 안"
         }
       }
     },
@@ -1529,40 +1529,40 @@
       ],
       "expected": {
         "161300000099": {
-          "status": null,
-          "reason": null
+          "status": "check",
+          "reason": "전입신고 여부와 청년가구 소득을 모름"
         },
         "999000000025": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "세대주·무주택, 한도 안, 연소득 5천만 이하"
         },
         "161300000076": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "버팀목 조건 충족"
         },
         "569000000375": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "월세라 (반)전세 아님"
         },
         "999000000026": {
-          "status": null,
-          "reason": null
+          "status": "check",
+          "reason": "본인 세대 소득을 모름"
         },
         "999000000021": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "3순위 본인 월소득(연 2,600만대) 기준 안"
         },
         "999000000022": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "3순위 본인 소득 기준 안"
         },
         "161300000088": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "만 28세, 소득 있음"
         },
         "161300000101": {
-          "status": null,
-          "reason": null
+          "status": "check",
+          "reason": "본인 세대 소득을 모름"
         }
       }
     },
@@ -1676,40 +1676,40 @@
       "dontKnow": [],
       "expected": {
         "161300000099": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "전입신고 안 함"
         },
         "999000000025": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "세대주 아님"
         },
         "161300000076": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "세대주 아님"
         },
         "569000000375": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "주소지 공주"
         },
         "999000000026": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "청년 계층 충족(휴학 대학생 계층도 해당)"
         },
         "999000000021": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "차상위(본인이 먼저 말함) 1순위, 소득 기준도 충족"
         },
         "999000000022": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "차상위(본인이 먼저 말함) 1순위"
         },
         "161300000088": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "만 23세, 무주택, 소득 있음"
         },
         "161300000101": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "1인 소득 170% 안"
         }
       }
     },
@@ -1820,40 +1820,40 @@
       "dontKnow": [],
       "expected": {
         "161300000099": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "청년가구 소득 60%·재산 1.22억 초과"
         },
         "999000000025": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "연소득 5천만 초과"
         },
         "161300000076": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "연소득 5천만 초과"
         },
         "569000000375": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "월세라 (반)전세 아님"
         },
         "999000000026": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "1인 소득 120%(4,576,036원) 초과"
         },
         "999000000021": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "3순위는 초과지만 2순위(본인+부모 4인 100%·자산 3.45억) 충족"
         },
         "999000000022": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "2순위 충족"
         },
         "161300000088": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "만 29세, 소득 7천만 이하"
         },
         "161300000101": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "1인 소득 170% 초과"
         }
       }
     },
@@ -1956,40 +1956,40 @@
       "dontKnow": [],
       "expected": {
         "161300000099": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "주택 소유"
         },
         "999000000025": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "주택 소유"
         },
         "161300000076": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "주택 소유"
         },
         "569000000375": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "주택 소유"
         },
         "999000000026": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "주택 소유"
         },
         "999000000021": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "주택 소유"
         },
         "999000000022": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "주택 소유"
         },
         "161300000088": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "주택 소유, 소득 7천만 초과"
         },
         "161300000101": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "주택 소유"
         }
       }
     },
@@ -2101,40 +2101,40 @@
       "dontKnow": [],
       "expected": {
         "161300000099": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "전입신고 안 함"
         },
         "999000000025": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "세대주 아님"
         },
         "161300000076": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "세대주 아님"
         },
         "569000000375": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "전입 안 함, 보증보험 미가입"
         },
         "999000000026": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "졸업예정 대학생 계층: 부모+본인 4인 소득·본인 자산 기준 안"
         },
         "999000000021": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "2순위 본인+부모 4인 100%·자산·차 충족"
         },
         "999000000022": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "2순위 충족"
         },
         "161300000088": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "만 24세, 무주택, 소득 있음"
         },
         "161300000101": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "1인 소득 170% 안, 세대 자산·차 기준 안"
         }
       }
     },
@@ -2211,40 +2211,40 @@
       "dontKnow": [],
       "expected": {
         "569000000390": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "세종 주소, 1986~2007년생, 미취업, 구직등록, 건보 4인 150% 안, 졸업"
         },
         "569000000391": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "세종 주소, 19~39세 미취업 구직자"
         },
         "569000000346": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "세종 주소, 19~39세"
         },
         "149200005007": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "만 25세 미취업, 졸업"
         },
         "149200000026": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "졸업, 미취업"
         },
         "149200005006": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "만 25세 미취업"
         },
         "149200005023": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "2001년생"
         },
         "149200005033": {
-          "status": null,
-          "reason": null
+          "status": "check",
+          "reason": "쉰 기간 3~5개월이라 6개월 미만, 예외 해당 여부 모름"
         },
         "134200000046": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "졸업해 재학생 아님"
         }
       }
     },
@@ -2327,40 +2327,40 @@
       "dontKnow": [],
       "expected": {
         "569000000390": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "주소지 대전, 재학생"
         },
         "569000000391": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "세종 주소 아님, 세종 면접 아님"
         },
         "569000000346": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "세종 소재 대학 재학생"
         },
         "149200005007": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "대학 재학생(졸업예정 아님)"
         },
         "149200000026": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "4년제 3학년이라 남은 수업연한 2년 이내"
         },
         "149200005006": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "만 21세 미취업"
         },
         "149200005023": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "2005년생"
         },
         "149200005033": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "재학 중(민감 대상 해당 시만 가능)"
         },
         "134200000046": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "일반대 3학년 재학"
         }
       }
     },
@@ -2437,40 +2437,40 @@
       "dontKnow": [],
       "expected": {
         "569000000390": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "1990년생 범위 안, 세종 주소, 미취업, 구직등록, 소득 기준 안"
         },
         "569000000391": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "만 36세(19~39), 세종 주소, 미취업"
         },
         "569000000346": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "세종 주소, 39세 이하"
         },
         "149200005007": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "만 36세에서 병역 2년 빼면 34세(청년)"
         },
         "149200000026": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "미취업"
         },
         "149200005006": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "만 36세에서 병역 2년 빼면 34세"
         },
         "149200005023": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "1990년생"
         },
         "149200005033": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "병역 빼면 34세, 6개월 이상 쉼(7~8개월)"
         },
         "134200000046": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "졸업"
         }
       }
     },
@@ -2548,40 +2548,40 @@
       "dontKnow": [],
       "expected": {
         "569000000390": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "주소지 청주"
         },
         "569000000391": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "세종 주소 아님, 세종 면접 아님"
         },
         "569000000346": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "세종 주소·세종 대학 아님"
         },
         "149200005007": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "만 35세에서 병역 1.5년 빼면 34세 이하"
         },
         "149200000026": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "미취업"
         },
         "149200005006": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "병역 1.5년 빼면 34세 이하"
         },
         "149200005023": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "1991년 6월생(1991.1.1. 이후)"
         },
         "149200005033": {
-          "status": null,
-          "reason": null
+          "status": "check",
+          "reason": "병역 빼면 34세 이하지만 쉰 기간 1~2개월, 예외 여부 모름"
         },
         "134200000046": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "졸업"
         }
       }
     },
@@ -2659,40 +2659,40 @@
       "dontKnow": [],
       "expected": {
         "569000000390": {
-          "status": null,
-          "reason": null
+          "status": "check",
+          "reason": "건보 2인 가구 소득이 중위 150%(6,298,938원) 경계"
         },
         "569000000391": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "오늘 만 39세, 세종 주소, 미취업"
         },
         "569000000346": {
-          "status": null,
-          "reason": null
+          "status": "check",
+          "reason": "다음 공고일 기준 나이(1/5에 40세) 모름"
         },
         "149200005007": {
-          "status": null,
-          "reason": null
+          "status": "check",
+          "reason": "35세 이상이라 중위 100% 필요, 2인 소득이 경계"
         },
         "149200000026": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "미취업"
         },
         "149200005006": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "만 39세, 병역 없음"
         },
         "149200005023": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "1987년생"
         },
         "149200005033": {
-          "status": null,
-          "reason": null
+          "status": "check",
+          "reason": "35~39세 지역특화 대상 여부 공고 불분명"
         },
         "134200000046": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "졸업"
         }
       }
     },
@@ -2775,40 +2775,40 @@
       "dontKnow": [],
       "expected": {
         "569000000390": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "주소지 서울"
         },
         "569000000391": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "세종 주소 아님"
         },
         "569000000346": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "세종 주소·세종 대학 아님"
         },
         "149200005007": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "대학 휴학생(재학생으로 봄)"
         },
         "149200000026": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "2학년까지 마쳐 남은 수업연한 2년"
         },
         "149200005006": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "만 22세 미취업"
         },
         "149200005023": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "2004년생"
         },
         "149200005033": {
-          "status": null,
-          "reason": null
+          "status": "check",
+          "reason": "휴학 중, 쉰 기간 6개월 미만"
         },
         "134200000046": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "휴학생은 지원 불가"
         }
       }
     },
@@ -2886,40 +2886,40 @@
       "dontKnow": [],
       "expected": {
         "569000000390": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "졸업 학년 구직자, 세종 주소, 구직등록"
         },
         "569000000391": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "세종 주소, 졸업예정, 미취업"
         },
         "569000000346": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "세종 주소, 만 23세"
         },
         "149200005007": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "졸업예정자 참여 가능"
         },
         "149200000026": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "졸업예정"
         },
         "149200005006": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "만 23세 미취업"
         },
         "149200005023": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "2003년생"
         },
         "149200005033": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "재학 중(민감 대상 해당 시만 가능)"
         },
         "134200000046": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "4학년 재학(졸업예정)"
         }
       }
     },
@@ -2998,40 +2998,40 @@
       ],
       "expected": {
         "569000000390": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "주 30시간 이상 근로"
         },
         "569000000391": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "주 30시간 이상 근로"
         },
         "569000000346": {
-          "status": null,
-          "reason": null
+          "status": "check",
+          "reason": "세종 주소·나이는 맞으나 재직자 참여 가능 여부 원문 확인 필요"
         },
         "149200005007": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "주 30시간 이상 근로"
         },
         "149200000026": {
-          "status": null,
-          "reason": null
+          "status": "check",
+          "reason": "월급 300만 원 이상이라 대규모기업 정규직 여부 필요한데 모름"
         },
         "149200005006": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "재직 중"
         },
         "149200005023": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "1996년생"
         },
         "149200005033": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "재직 중(민감 대상 해당 시만 가능)"
         },
         "134200000046": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "졸업"
         }
       }
     },
@@ -3109,40 +3109,40 @@
       "dontKnow": [],
       "expected": {
         "569000000390": {
-          "status": null,
-          "reason": null
+          "status": "check",
+          "reason": "사업자 미등록 프리랜서가 미취업에 들어가는지 공고 불분명"
         },
         "569000000391": {
-          "status": null,
-          "reason": null
+          "status": "check",
+          "reason": "프리랜서가 미취업 구직자에 들어가는지 불분명"
         },
         "569000000346": {
-          "status": null,
-          "reason": null
+          "status": "check",
+          "reason": "세종 주소·나이는 맞으나 재직(프리랜서) 참여 가능 여부 확인 필요"
         },
         "149200005007": {
-          "status": null,
-          "reason": null
+          "status": "check",
+          "reason": "사업소득 월 250만 원 미만 경계(월 242~258만)"
         },
         "149200000026": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "사업자 미등록, 월소득 500만 원 미만"
         },
         "149200005006": {
-          "status": null,
-          "reason": null
+          "status": "check",
+          "reason": "사업자 미등록 프리랜서의 취업 상태 판단 불분명"
         },
         "149200005023": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "1998년생"
         },
         "149200005033": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "최근 6개월 안에 일한 이력 있음(민감 대상 해당 시만 가능)"
         },
         "134200000046": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "졸업"
         }
       }
     },
@@ -3225,40 +3225,40 @@
       "dontKnow": [],
       "expected": {
         "569000000390": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "2008년생(범위 밖)"
         },
         "569000000391": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "만 18세"
         },
         "569000000346": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "만 18세, 세종 소재 대학생 아님"
         },
         "149200005007": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "고3 졸업예정자 참여 가능, 만 18세(15~34)"
         },
         "149200000026": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "고등학교 3학년 재학 중 제외"
         },
         "149200005006": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "만 18세 미취업"
         },
         "149200005023": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "2008년생"
         },
         "149200005033": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "고등학생 재학 중(민감 대상 해당 시만 가능)"
         },
         "134200000046": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "고등학생"
         }
       }
     },
@@ -3335,40 +3335,40 @@
       "dontKnow": [],
       "expected": {
         "569000000390": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "주소지 천안"
         },
         "569000000391": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "세종 주소 아님"
         },
         "569000000346": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "세종 주소·세종 대학 아님"
         },
         "149200005007": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "만 26세 미취업, 졸업"
         },
         "149200000026": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "미취업, 졸업"
         },
         "149200005006": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "만 26세 미취업"
         },
         "149200005023": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "2000년생"
         },
         "149200005033": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "6개월 이상 쉼(8~9개월)"
         },
         "134200000046": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "졸업"
         }
       }
     },
@@ -3450,40 +3450,40 @@
       "dontKnow": [],
       "expected": {
         "569000000390": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "방통대 재학생 가능, 주 30시간 미만, 구직등록, 소득 기준 안"
         },
         "569000000391": {
-          "status": null,
-          "reason": null
+          "status": "check",
+          "reason": "방통대 재학생 해당 여부 안내에 없음"
         },
         "569000000346": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "세종 주소, 만 24세"
         },
         "149200005007": {
-          "status": null,
-          "reason": null
+          "status": "check",
+          "reason": "방통대 재학생 참여 가능 여부 원문 확인 필요"
         },
         "149200000026": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "원격대학 재학생 가능, 주 30시간 미만"
         },
         "149200005006": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "주 30시간 미만은 미취업으로 봄"
         },
         "149200005023": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "2002년생"
         },
         "149200005033": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "지역특화: 세종 주소, 주 30시간 미만 알바, 월소득 140만 원 이하"
         },
         "134200000046": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "방통대 2학년(3학년 이상 아님)"
         }
       }
     },
@@ -3561,40 +3561,40 @@
       "dontKnow": [],
       "expected": {
         "569000000390": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "주소지 서울"
         },
         "569000000391": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "세종 주소 아님"
         },
         "569000000346": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "세종 주소 아님"
         },
         "149200005007": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "주 30시간 이상 근로"
         },
         "149200000026": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "대규모기업 정규직, 만 45세 미만, 월급 300만 원 이상"
         },
         "149200005006": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "재직 중"
         },
         "149200005023": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "1989년생"
         },
         "149200005033": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "재직 중, 병역 빼도 34세 초과"
         },
         "134200000046": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "졸업"
         }
       }
     },
@@ -3658,40 +3658,40 @@
       ],
       "expected": {
         "569000000390": {
-          "status": null,
-          "reason": null
+          "status": "check",
+          "reason": "구직등록 여부와 건보 가구 소득을 모름"
         },
         "569000000391": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "세종 주소, 만 26세 미취업(구직등록은 신청 전 확인)"
         },
         "569000000346": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "세종 주소, 만 26세"
         },
         "149200005007": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "만 26세 미취업, 졸업"
         },
         "149200000026": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "미취업"
         },
         "149200005006": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "만 26세 미취업"
         },
         "149200005023": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "2000년생"
         },
         "149200005033": {
-          "status": null,
-          "reason": null
+          "status": "check",
+          "reason": "쉰 기간을 모름"
         },
         "134200000046": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "졸업"
         }
       }
     },
@@ -3771,40 +3771,40 @@
       "dontKnow": [],
       "expected": {
         "569000000390": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "세종 주소, 주 30시간 미만, 구직등록, 소득 기준 안, 학생 아님"
         },
         "569000000391": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "세종 주소, 만 21세, 주 30시간 미만"
         },
         "569000000346": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "세종 주소, 만 21세"
         },
         "149200005007": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "주 30시간 미만, 만 21세"
         },
         "149200000026": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "주 30시간 미만"
         },
         "149200005006": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "주 30시간 미만, 만 21세"
         },
         "149200005023": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "2005년생"
         },
         "149200005033": {
-          "status": null,
-          "reason": null
+          "status": "likely",
+          "reason": "자립준비청년(본인이 먼저 말함)"
         },
         "134200000046": {
-          "status": null,
-          "reason": null
+          "status": "notEligible",
+          "reason": "학생 아님"
         }
       }
     }
