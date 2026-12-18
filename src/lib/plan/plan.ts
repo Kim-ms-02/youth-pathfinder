@@ -42,3 +42,40 @@ export function groupByDocument(policies: PlannedPolicy[]): { documentId: string
     .filter(({ policyIds }) => policyIds.length > 1)
     .sort((a, b) => b.policyIds.length - a.policyIds.length);
 }
+
+export interface YouthCenter {
+  id: string;
+  name: string;
+  address: string;
+  phone: string | null;
+  url: string | null;
+  sido: string;
+  sigungu: string | null;
+}
+
+interface CenterPlace {
+  sido: string;
+  sigungu: string | null;
+}
+
+export interface FoundCenters {
+  centers: YouthCenter[];
+  match: "sigungu" | "sido" | null;
+  basedOn: "living" | "registered" | null;
+}
+
+// Centers to visit for policies that cannot be applied for online: where someone lives, else their registered address.
+// Their own district first, then anywhere in the same province.
+export function findCenters(
+  centers: YouthCenter[],
+  { living, registered }: { living?: CenterPlace | null; registered?: CenterPlace | null },
+): FoundCenters {
+  const place = living ?? registered;
+  const basedOn = living ? "living" : registered ? "registered" : null;
+  if (!place) return { centers: [], match: null, basedOn };
+  const sameSido = centers.filter(({ sido }) => sido === place.sido);
+  const sameSigungu = place.sigungu ? sameSido.filter(({ sigungu }) => sigungu === place.sigungu) : [];
+  if (sameSigungu.length > 0) return { centers: sameSigungu, match: "sigungu", basedOn };
+  if (sameSido.length > 0) return { centers: sameSido, match: "sido", basedOn };
+  return { centers: [], match: null, basedOn };
+}

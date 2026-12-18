@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import centerFile from "../../data/youth-centers.json";
 import { buildIcs, deadlineEvents } from "../lib/plan/ics.ts";
+import { findCenters, type YouthCenter } from "../lib/plan/plan.ts";
 import type { Period, PolicyWindow } from "../lib/policy/window.ts";
 
 type Place = { sido: string; sigungu: string | null };
@@ -185,7 +187,36 @@ function ListSection({ title, items }: { title: string; items: Listed[] }) {
   );
 }
 
-function Preparation({ result, details, known }: { result: Result; details: Detail[]; known: Known[] }) {
+// For policies that cannot be applied for online: centers near where the person lives, else the finder page.
+function CenterHint({ places }: { places: { living: Place | null; registered: Place | null } }) {
+  const found = findCenters(centerFile.centers as YouthCenter[], places);
+  const where = found.basedOn === "registered" ? "주소지" : "사는 곳";
+  return (
+    <div className="meta">
+      <p>온라인으로 신청할 수 없는 정책이에요. 가까운 청년센터에서 신청 준비를 상담받을 수 있어요.</p>
+      {found.centers.length > 0 ? (
+        <ul>
+          {found.centers.slice(0, 3).map((center) => (
+            <li key={center.id}>
+              {center.name} · {center.address}{center.phone && <> · {center.phone}</>}
+              {center.url && <> · <a href={center.url} target="_blank" rel="noreferrer">홈페이지</a></>}
+            </li>
+          ))}
+          {found.match === "sido" && <li>{where}의 시·군·구에는 등록된 센터가 없어 같은 시·도의 센터를 보여 드려요.</li>}
+        </ul>
+      ) : (
+        <p>
+          {found.basedOn ? `${where} 근처 센터 정보를 받지 못했어요. ` : ""}
+          <a href={centerFile.finderUrl} target="_blank" rel="noreferrer">온통청년 청년센터 찾기</a>에서 가까운 센터를 찾아보세요.
+        </p>
+      )}
+    </div>
+  );
+}
+
+function Preparation({ result, details, known, places }: {
+  result: Result; details: Detail[]; known: Known[]; places: { living: Place | null; registered: Place | null };
+}) {
   const byId = new Map(details.map((detail) => [detail.id, detail]));
   const outcomeOf = (id: string) => result.policies.find((policy) => policy.id === id);
   const ordered = result.order.map(({ id, reason }) => ({ detail: byId.get(id)!, outcome: outcomeOf(id)!, reason })).filter(({ detail }) => detail);
@@ -218,6 +249,7 @@ function Preparation({ result, details, known }: { result: Result; details: Deta
                 ? <a className="button" href={outcome.applyNowUrl} target="_blank" rel="noreferrer">지금 신청</a>
                 : <p>{WINDOW_LABELS[outcome.window]}. {deadlineText(detail)}</p>}
               <p className="meta">신청 방법: {detail.apply.description}</p>
+              {!detail.apply.methods.includes("online") && <CenterHint places={places} />}
               {detail.documents.length > 0 && (
                 <details>
                   <summary>준비 서류 {detail.documents.length}개</summary>
@@ -252,6 +284,15 @@ function Preparation({ result, details, known }: { result: Result; details: Deta
       {events.length === 0 && <span className="meta"> 아직 남은 마감일이 없어요.</span>}
     </section>
   );
+}
+
+// Places the agent learned win over the ones picked on the first screen.
+function placesOf(state: AgentState | null, picked: { living: Place | null; registered: Place | null }) {
+  const conditions = ((state as { conditions?: Record<string, { value?: Place } | undefined> } | null)?.conditions) ?? {};
+  return {
+    living: conditions["livingRegion"]?.value ?? picked.living,
+    registered: conditions["registeredRegion"]?.value ?? picked.registered,
+  };
 }
 
 export default function HomePage() {
@@ -390,7 +431,7 @@ export default function HomePage() {
                     </div>
                   );
                 })}
-                <Preparation result={result} details={details} known={known} />
+                <Preparation result={result} details={details} known={known} places={placesOf(state, { living, registered })} />
               </section>
             )}
             {output.kind === "listOnly" && <p>이 목적은 자격 판정 없이 정책 목록만 보여 드려요.</p>}

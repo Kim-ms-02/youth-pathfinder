@@ -1,8 +1,10 @@
 // Builds data/youth-centers.json from the Youth Center (온통청년) center API.
-// Usage: npm run fetch-centers
+// Usage: npm run fetch-centers [-- --allow-partial]
 // Stops without writing when the number of centers received differs from the total the API reports.
+// With --allow-partial it writes what it received and records the shortfall in the file.
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
+import type { YouthCenter } from "../src/lib/plan/plan.ts";
 import { todayInKorea } from "./gov24.ts";
 
 const ROOT = join(import.meta.dirname, "..");
@@ -10,18 +12,10 @@ const OUTPUT = join(ROOT, "data/youth-centers.json");
 const ENDPOINT = "https://www.youthcenter.go.kr/go/ythip/getSpace";
 const PAGE_SIZE = 100;
 const MAX_PAGES = 100;
+// Shown when no center is listed near someone. Checked on 2026-12-18.
+const FINDER_URL = "https://www.youthcenter.go.kr/youthApply/ythCenter/ythCenterMain";
 
 type CenterRow = Record<string, string | null | undefined>;
-
-export interface YouthCenter {
-  id: string;
-  name: string;
-  address: string;
-  phone: string | null;
-  url: string | null;
-  sido: string;
-  sigungu: string | null;
-}
 
 function readKey(): string {
   const key = process.env.YOUTHCENTER_CENTER_API_KEY?.trim();
@@ -66,6 +60,10 @@ function toCenter(row: CenterRow): YouthCenter {
   const sido = clean(row["stdgCtpvCdNm"]);
   if (!id || !name || !sido) throw new Error(`center ${id ?? "?"}: missing number, name or province`);
   const url = clean(row["cntrUrlAddr"]);
+  // The place list in data/policy-list.json names cities, not their districts ("고양시", not "고양시 덕양구"),
+  // and Sejong has no districts.
+  const district = clean(row["stdgSggCdNm"]);
+  const sigungu = !district || district === sido ? null : (district.split(" ")[0] ?? district);
   return {
     id,
     name,
@@ -73,24 +71,29 @@ function toCenter(row: CenterRow): YouthCenter {
     phone: clean(row["cntrTelno"]),
     url: url && /^https?:\/\//.test(url) ? url : null,
     sido,
-    sigungu: clean(row["stdgSggCdNm"]),
+    sigungu,
   };
 }
 
 async function main(): Promise<void> {
   const { rows, total } = await fetchAll(readKey());
   const distinct = new Set(rows.map((row) => clean(row["cntrSn"])));
-  if (rows.length !== total) {
+  const partial = rows.length !== total;
+  if (partial && !process.argv.includes("--allow-partial")) {
     throw new Error(
       `received ${rows.length} rows (${distinct.size} distinct centers) but the API reports ${total}. Nothing was written.`,
     );
   }
   const byId = new Map(rows.map((row) => toCenter(row)).map((center) => [center.id, center]));
   const centers = [...byId.values()].sort((a, b) => (a.id < b.id ? -1 : 1));
+  const shortfall = partial ? { receivedRows: rows.length, reportedTotal: total } : null;
   // One center per line keeps diffs readable.
   const lines = centers.map((center) => `    ${JSON.stringify(center)}`).join(",\n");
-  writeFileSync(OUTPUT, `{\n  "snapshotDate": "${todayInKorea()}",\n  "centers": [\n${lines}\n  ]\n}\n`);
-  console.log(`centers: ${centers.length} (rows ${rows.length}, total ${total})`);
+  writeFileSync(
+    OUTPUT,
+    `{\n  "snapshotDate": "${todayInKorea()}",\n  "finderUrl": "${FINDER_URL}",\n  "partial": ${JSON.stringify(shortfall)},\n  "centers": [\n${lines}\n  ]\n}\n`,
+  );
+  console.log(`centers: ${centers.length} (rows ${rows.length}, total ${total}${partial ? ", partial" : ""})`);
 }
 
 main().catch((error: unknown) => {
