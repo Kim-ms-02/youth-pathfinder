@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkQuestion } from "../src/lib/agent/guard";
+import { checkAsk, checkQuestion } from "../src/lib/agent/guard";
 
 describe("checkQuestion: deposit insurance", () => {
   it.each(["jeonse", "semiJeonse"] as const)("allows the question when the rent type is %s", (rentType) => {
@@ -54,5 +54,42 @@ describe("checkQuestion: other conditions", () => {
   it("allows the move-in registration question whatever the rent type is", () => {
     expect(checkQuestion("registeredAtResidence", {})).toEqual({ allowed: true });
     expect(checkQuestion("registeredAtResidence", { rentType: "monthly" })).toEqual({ allowed: true });
+  });
+});
+
+describe("checkAsk", () => {
+  const ranked = ["rentType", "homeless.self", "depositInsured", "householdIncome.own"];
+  const base = { known: {}, alreadyKnown: [] as string[], unknown: [] as string[], ranked, questionsAsked: 0 };
+
+  it("allows a ranked condition that is still open", () => {
+    expect(checkAsk("rentType", "지금 사는 집은 어떤 계약인가요?", base)).toEqual({ allowed: true });
+  });
+
+  it("blocks conditions already known or answered with 'I don't know'", () => {
+    expect(checkAsk("rentType", "계약 종류는요?", { ...base, alreadyKnown: ["rentType"] })).toEqual({ allowed: false, reason: "alreadyKnown" });
+    expect(checkAsk("rentType", "계약 종류는요?", { ...base, unknown: ["rentType"] })).toEqual({ allowed: false, reason: "saidUnknown" });
+  });
+
+  it("blocks conditions that would not change any remaining policy", () => {
+    expect(checkAsk("maritalStatus", "결혼하셨나요?", base)).toEqual({ allowed: false, reason: "doesNotSplit" });
+  });
+
+  it("blocks questions about resident numbers, accounts or exact income", () => {
+    for (const text of ["주민등록번호 앞자리를 알려 주세요", "계좌번호를 알려 주세요", "월 소득이 정확히 얼마인가요?", "연봉을 정확하게 적어 주세요"]) {
+      expect(checkAsk("householdIncome.own", text, base)).toEqual({ allowed: false, reason: "forbidden" });
+    }
+  });
+
+  it("allows asking for an exact birthday, which is not money", () => {
+    expect(checkAsk("rentType", "정확한 생년월일을 알려 주세요", base)).toEqual({ allowed: true });
+  });
+
+  it("keeps the old rules for sensitive groups and questions for some people only", () => {
+    expect(checkAsk("sensitiveStatus", "차상위 가구인가요?", base)).toEqual({ allowed: false, reason: "sensitive" });
+    expect(checkAsk("depositInsured", "보증보험에 가입했나요?", base)).toEqual({ allowed: false, reason: "rentTypeUnknown" });
+  });
+
+  it("stops at seven questions", () => {
+    expect(checkAsk("rentType", "계약 종류는요?", { ...base, questionsAsked: 7 })).toEqual({ allowed: false, reason: "questionLimit" });
   });
 });
