@@ -56,6 +56,7 @@
   - data/policies.json: 정책 스냅샷(구조화된 조건, 원문 조건 문장, 신청 전 확인할 것, 신청 링크, 신청 방법, 신청 기간, 서류, 중복 불가 정책 목록, 출처 주소, 기준일)
   - data/policy-list.json: 2층 목록(분야, 시·도와 시·군·구, 원문 링크, 행안부 수정일)과 전국 시·군·구 이름
   - data/documents.json: 서류별 발급처와 발급 링크
+  - data/youth-centers.json: 온통청년 청년센터 목록(이름, 주소, 전화, 홈페이지, 시·도와 시·군·구). 온라인 신청이 안 되는 정책에 가까운 센터를 안내할 때 쓴다
   - data/income-standards.json: 연도별·가구원 수별 소득 기준 금액표(기준 중위소득, 도시근로자 월평균소득)와 고시 출처
   - src/lib/policy/age.ts: 만 나이, 정책별 기준일, 병역 기간 빼기 (순수 함수)
   - src/lib/policy/eligibility.ts: 조건별 충족/미충족/모름 판정과 정책 분류 (순수 함수)
@@ -72,6 +73,7 @@
   - src/app/api/agent/route.ts: 에이전트 한 단계 실행 (비용 보호 포함)
   - scripts/fetchPolicies.ts: 공공 API에서 받아 정리 → data/policies.json 초안
   - scripts/fetchPolicyList.ts: 공공 API에서 받아 data/policy-list.json 만들기
+  - scripts/fetchYouthCenters.ts: 온통청년 청년센터 API에서 받아 data/youth-centers.json 만들기 (받은 수가 API의 총 개수와 다르면 쓰지 않고 멈춤)
   - scripts/gov24.ts: 두 받기 스크립트가 함께 쓰는 부분
   - scripts/checkLinks.ts: 신청·발급 링크가 끊기지 않았는지 미리 확인(합격 판정은 내가 직접 열어 본 결과로 한다)
   - scripts/evaluate.ts: 가상 인물 전체 실행과 합격 기준 결과 표
