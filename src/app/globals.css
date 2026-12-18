@@ -1,0 +1,24 @@
+/* Plain styles so every screen works first. Polishing comes later. */
+body { font-family: system-ui, sans-serif; line-height: 1.6; color: #1b1b1b; margin: 0; padding: 0 16px 96px; }
+main { max-width: 1100px; margin: 0 auto; }
+footer { position: fixed; bottom: 0; left: 0; right: 0; background: #f2f2f2; border-top: 1px solid #ccc; padding: 8px 16px; font-size: 14px; text-align: center; }
+textarea, input, select, button { font: inherit; }
+textarea { width: 100%; box-sizing: border-box; padding: 8px; }
+button, .button { display: inline-block; margin: 4px 4px 4px 0; padding: 6px 14px; border: 1px solid #1a56a8; background: #1a56a8; color: #fff; border-radius: 6px; cursor: pointer; text-decoration: none; }
+button.secondary, .chips button { background: #fff; color: #1a56a8; }
+.chips button.on { background: #1a56a8; color: #fff; }
+button:disabled { opacity: 0.5; cursor: default; }
+fieldset { border: 1px solid #ddd; margin: 8px 0; }
+label { display: block; margin: 6px 0; }
+label.check { display: inline; }
+.layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 24px; }
+aside { border-left: 1px solid #ddd; padding-left: 16px; }
+@media (max-width: 760px) { .layout { grid-template-columns: 1fr; } aside { border-left: 0; padding-left: 0; border-top: 1px solid #ddd; } }
+.question { font-size: 20px; font-weight: 600; }
+.meta { color: #555; font-size: 14px; }
+.error { color: #b00020; font-weight: 600; }
+.warn { color: #8a4b00; }
+.card { list-style: none; border: 1px solid #ddd; border-radius: 8px; padding: 8px 12px; margin: 8px 0; }
+.card h4 { margin: 0; }
+.free { margin: 8px 0; }
+.free input { width: 60%; }
