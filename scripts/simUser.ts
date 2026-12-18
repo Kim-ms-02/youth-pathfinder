@@ -110,8 +110,10 @@ const file = `runs/sim/${persona.id}-${record.ranAt.replace(/[:.]/g, "-")}.json`
 writeFileSync(file, `${JSON.stringify(record, null, 2)}\n`);
 
 if (output.kind === "failed") console.log(`판단 실패: ${output.message}`);
-console.table(rows);
 const scored = rows.filter((row) => row.같음 !== "");
+// Until the answer file is in, code verdicts are not shown, so they cannot shape the answers.
+if (scored.length === rows.length) console.table(rows);
+else console.log(`정답이 다 채워지지 않아 판정 표는 숨겼어요 (정답 ${scored.length}/${rows.length}칸). 기록 파일에만 있어요.`);
 if (scored.length) console.log(`정답과 같은 칸: ${scored.filter((row) => row.같음 === "O").length}/${scored.length}`);
 const { usage, counts } = state;
 console.log(
