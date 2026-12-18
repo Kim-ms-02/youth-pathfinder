@@ -28,7 +28,7 @@ const CHOICES: Record<string, readonly unknown[]> = {
   registeredRegion: [{ sido: "세종특별자치시", sigungu: null }, { sido: "서울특별시", sigungu: null }],
   livingRegion: [{ sido: "세종특별자치시", sigungu: null }, { sido: "서울특별시", sigungu: null }],
   schoolRegion: ["sejong", "other", "none"],
-  studentStatus: ["enrolled", "onLeave", "expectedGraduate", "graduated", "remoteUniversity", "none"],
+  studentStatus: ["highSchool", "enrolled", "onLeave", "expectedGraduate", "graduated", "remoteUniversity", "none"],
   jobStatus: ["unemployed", "under30Hours", "over30Hours", "selfEmployed"],
   businessPeriod: ["under1Year", "atLeast1Year"],
   timeSinceGraduation: ["within2Years", "over2Years"],

@@ -81,7 +81,8 @@ const regionIndex = buildRegionIndex(
 const CHOICE_LABELS: Record<string, Record<string, string>> = {
   schoolRegion: { sejong: "세종에 있는 학교", other: "다른 지역 학교", none: "다니는 학교 없음" },
   studentStatus: {
-    enrolled: "재학", onLeave: "휴학", expectedGraduate: "졸업예정", graduated: "졸업(중퇴 포함)",
+    highSchool: "고등학생(졸업예정 포함)", enrolled: "대학 재학", onLeave: "대학 휴학", expectedGraduate: "대학 졸업예정",
+    graduated: "졸업(중퇴 포함)",
     remoteUniversity: "방송통신대·사이버대 재학", none: "학생 아님",
   },
   jobStatus: { unemployed: "일하지 않음", under30Hours: "주 30시간 미만 일함", over30Hours: "주 30시간 이상 일함", selfEmployed: "사업자·프리랜서" },

@@ -3164,7 +3164,7 @@
           "sido": "세종특별자치시",
           "sigungu": null
         },
-        "studentStatus": "expectedGraduate",
+        "studentStatus": "highSchool",
         "jobStatus": null,
         "purpose": "job"
       },
@@ -3182,7 +3182,7 @@
           "sigungu": null
         },
         "schoolRegion": "sejong",
-        "studentStatus": "expectedGraduate",
+        "studentStatus": "highSchool",
         "schoolYear": {
           "school": "highSchool",
           "length": 3,

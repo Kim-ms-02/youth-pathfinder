@@ -146,7 +146,7 @@ export interface PolicyResult {
 const SEJONG = "세종특별자치시";
 const LARGEST_HOUSEHOLD = 7;
 const SCOPED_TYPES = ["householdIncome", "personalIncome", "assets", "carValue", "homeless"];
-const NOT_GRADUATED = ["enrolled", "onLeave", "expectedGraduate"];
+const NOT_GRADUATED = ["enrolled", "onLeave", "expectedGraduate", "highSchool"];
 
 // The profile field that answers a condition.
 export function profileKey({ type, scope }: Condition): string {
@@ -293,8 +293,12 @@ function judgeHomeless({ scope }: Condition, profile: Profile): Verdict {
 
 function judgeSchoolYear(condition: Condition, { studentStatus, schoolYear }: Profile): Verdict {
   if (studentStatus === "graduated" || studentStatus === "none") return "unmet";
+  const { minYear, maxYearsLeft, schools } = condition as unknown as {
+    minYear?: Record<string, number>; maxYearsLeft?: number; schools?: SchoolYear["school"][];
+  };
+  const school = studentStatus === "highSchool" ? "highSchool" : schoolYear?.school;
+  if (schools && school && !schools.includes(school)) return "unmet";
   if (!schoolYear) return "unknown";
-  const { minYear, maxYearsLeft } = condition as unknown as { minYear?: Record<string, number>; maxYearsLeft?: number };
   if (minYear) return schoolYear.year >= (minYear[schoolYear.school] ?? Infinity) ? "met" : "unmet";
   if (maxYearsLeft === undefined) throw new Error("schoolYear: no limit");
   // Between this and one year more is left, depending on how much of this school year has passed.

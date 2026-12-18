@@ -160,7 +160,7 @@ export const CONDITION_GUIDE = `## 조건 목록 (record_conditions와 ask_user�
 - age: 만 나이 숫자. birthDate: "YYYY-MM-DD"
 - militaryMonths: 군 복무 개월 수(0이면 안 함)
 - registeredRegion: 주민등록 주소지, livingRegion: 실제 사는 곳. 값은 글에 쓴 지명 그대로(예: "세종", "천안", "대전 유성구")
-- studentStatus: enrolled(재학) / onLeave(휴학) / expectedGraduate(졸업예정) / graduated(졸업·중퇴) / remoteUniversity(방송통신대·사이버대 재학) / none(학생 아님)
+- studentStatus: highSchool(고등학교 재학·졸업예정) / enrolled(대학 재학) / onLeave(대학 휴학) / expectedGraduate(대학 졸업예정) / graduated(졸업·중퇴) / remoteUniversity(방송통신대·사이버대 재학) / none(학생 아님)
 - schoolYear: {school: university|college|highSchool, length: 수업연한, year: 학년}
 - schoolRegion: sejong / other / none
 - timeSinceGraduation: within2Years / over2Years

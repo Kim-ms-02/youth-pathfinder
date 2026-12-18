@@ -1533,7 +1533,7 @@
       ],
       "notes": [
         "정책 자체 자격(1~3순위)은 마이홈 안내를, 이번 공고 자격(1순위, 미혼)은 LH 공고를 근거로 나눠 적었다. 이번 공고의 \"지금 신청\"은 두 자격을 모두 충족할 때만 붙인다.",
-        "마이홈 안내의 2·3순위 소득 \"전년도 도시근로자 가구당 월평균 소득\"은 행복주택·매입임대와 같이 2026년 표로 읽는다(2026-12-19 사용자 결정). 원문이 \"가구당\"이라 1인 120%·2인 110% 가산은 확실하지 않아, 100% 이하면 충족, 가산이 있어야만 통과하는 구간은 모름으로 판정한다.",
+        "마이홈 안내의 2·3순위 소득 \"전년도 도시근로자 가구당 월평균 소득\"은 행복주택·매입임대와 같이 2026년 표로 읽는다(2026-12-18 사용자 결정). 원문이 \"가구당\"이라 1인 120%·2인 110% 가산은 확실하지 않아, 100% 이하면 충족, 가산이 있어야만 통과하는 구간은 모름으로 판정한다.",
         "신청이 공급 물량을 넘으면 일찍 마감될 수 있다.",
         "1순위에는 자립준비청년, 청소년복지시설 퇴소자도 있다. 이번 공고에서는 별도 경로(유스타트)로 신청한다.",
         "일반(저소득층), 신혼·신생아, 다자녀 유형은 넣지 않았다."
@@ -2279,14 +2279,38 @@
             ]
           },
           {
-            "type": "studentStatus",
-            "oneOf": [
-              "expectedGraduate",
-              "graduated",
-              "none"
-            ],
-            "quote": "학교에 재학 중인 경우 참여가 어려우나 졸업예정자는 참여 가능",
-            "sourceUrl": "https://www.work24.go.kr/ua/z/z/1300/selectEmssRqutIntro.do"
+            "any": [
+              {
+                "type": "studentStatus",
+                "oneOf": [
+                  "expectedGraduate",
+                  "graduated",
+                  "none"
+                ],
+                "quote": "학교에 재학 중인 경우 참여가 어려우나 졸업예정자는 참여 가능",
+                "sourceUrl": "https://www.work24.go.kr/ua/z/z/1300/selectEmssRqutIntro.do"
+              },
+              {
+                "all": [
+                  {
+                    "type": "studentStatus",
+                    "oneOf": [
+                      "highSchool"
+                    ],
+                    "quote": "학교에 재학 중인 경우 참여가 어려우나 졸업예정자는 참여 가능",
+                    "sourceUrl": "https://www.work24.go.kr/ua/z/z/1300/selectEmssRqutIntro.do"
+                  },
+                  {
+                    "type": "schoolYear",
+                    "minYear": {
+                      "highSchool": 3
+                    },
+                    "quote": "학교에 재학 중인 경우 참여가 어려우나 졸업예정자는 참여 가능",
+                    "sourceUrl": "https://www.work24.go.kr/ua/z/z/1300/selectEmssRqutIntro.do"
+                  }
+                ]
+              }
+            ]
           },
           {
             "type": "receivingBenefit",
@@ -2479,6 +2503,7 @@
               {
                 "type": "schoolYear",
                 "maxYearsLeft": 2,
+                "schools": ["university", "college"],
                 "quote": "가. 졸업까지 남은 수업연한이 2년 이내인 사람",
                 "sourceUrl": "https://www.law.go.kr/행정규칙/국민내일배움카드운영규정"
               }

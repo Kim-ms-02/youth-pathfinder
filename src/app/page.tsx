@@ -33,7 +33,7 @@ const PURPOSES = [
   ["housing", "주거"], ["job", "취업"], ["education", "교육·자격증"], ["financeLiving", "금융·생활"],
   ["culture", "문화"], ["health", "건강"], ["welfareLegal", "복지·법률"], ["farmingFishing", "농어업"],
 ] as const;
-const STUDENT = [["enrolled", "재학"], ["onLeave", "휴학"], ["expectedGraduate", "졸업예정"], ["graduated", "졸업"], ["none", "학생 아님"]] as const;
+const STUDENT = [["highSchool", "고등학생"], ["enrolled", "대학 재학"], ["onLeave", "대학 휴학"], ["expectedGraduate", "대학 졸업예정"], ["graduated", "졸업"], ["none", "학생 아님"]] as const;
 const JOB = [["unemployed", "일하지 않음"], ["under30Hours", "주 30시간 미만"], ["over30Hours", "주 30시간 이상"], ["selfEmployed", "사업자·프리랜서"]] as const;
 const SAMPLES = [
   { label: "주소지가 다른 대학생", purpose: "housing", text: "세종에서 자취하는 대학교 3학년이에요. 주민등록은 아직 천안 본가로 되어 있어요. 스물두 살이고 월세가 부담돼서 도움받을 수 있는지 궁금해요." },
