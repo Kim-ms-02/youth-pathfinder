@@ -37,7 +37,7 @@ describe("runStep", () => {
     if (output.kind !== "question") return;
     expect(output.key).toBe("homeless.self");
     expect(output.chips.map(({ label }) => label)).toEqual(["예", "아니요"]);
-    expect(state.counts).toMatchObject({ calls: 2, questions: 1 });
+    expect(state.counts).toMatchObject({ calls: 2, questions: 1, codeChosenQuestions: 0 });
     expect(state.status).toBe("waiting");
   });
 
@@ -73,6 +73,8 @@ describe("runStep", () => {
     expect(output.kind).toBe("question");
     expect(model.requests).toBe(2);
     expect(state.counts.blocked).toEqual({ sensitive: 1, forbidden: 1 });
+    expect(state.counts.codeChosenQuestions).toBe(1);
+    expect(state.counts.questions).toBe(1);
   });
 
   it("keeps code classifications, drops unknown policies and links from the result", async () => {
