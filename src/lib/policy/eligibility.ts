@@ -98,7 +98,7 @@ export interface HouseholdIncome {
 }
 
 export interface SchoolYear {
-  school: "university" | "college";
+  school: "university" | "college" | "highSchool";
   /** Years the course takes. */
   length: number;
   year: number;

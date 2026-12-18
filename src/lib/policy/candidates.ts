@@ -39,6 +39,7 @@ const CHOICES: Record<string, readonly unknown[]> = {
   schoolYear: [
     ...[1, 2, 3, 4].map((year) => ({ school: "university", length: 4, year })),
     ...[1, 2].map((year) => ({ school: "college", length: 2, year })),
+    { school: "highSchool", length: 3, year: 3 },
   ],
 };
 const YES_NO = [true, false];
@@ -72,7 +73,9 @@ export function rankQuestions(
 
   const ranks: QuestionRank[] = [];
   for (const key of keys) {
-    if (skip.includes(key)) continue;
+    // An answered range can still cross a limit. Benefits are asked again because people may mention only some.
+    const isAnswered = profile[key] !== undefined && key !== "receivingBenefit";
+    if (isAnswered || skip.includes(key)) continue;
     const changed = new Set<string>();
     const outcomes = listAnswers(key, remaining, profile, context).map((value) => {
       const after = policies.map((policy) => judgePolicy(policy, withAnswer(profile, key, value), context));
