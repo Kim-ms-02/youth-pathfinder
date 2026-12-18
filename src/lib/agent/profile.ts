@@ -2,6 +2,7 @@ import policyList from "../../../data/policy-list.json" with { type: "json" };
 import { birthRangeFromAge, type BirthRange } from "../policy/age.ts";
 import type { IncomeRange, Profile } from "../policy/eligibility.ts";
 import { buildRegionIndex, resolvePlace, type Place } from "../policy/policyList.ts";
+import { LIMITS } from "./guard.ts";
 
 export type Purpose = "housing" | "job";
 export type Source = "input" | "answer";
@@ -203,6 +204,40 @@ export function recordConditions(state: AgentState, items: ConditionItem[], toda
 function mergeRecords(previous: unknown, next: unknown, key: string) {
   if (key !== "receivingBenefit" && key !== "sensitiveStatus") return next;
   return { ...(previous as object), ...(next as object) };
+}
+
+const MAX_TEXT = 1000;
+const MAX_TEXTS = 10;
+const isCount = (value: unknown) => Number.isInteger(value) && (value as number) >= 0;
+const isShort = (value: unknown, max = MAX_TEXT) => typeof value === "string" && value.length <= max;
+
+export type StateCheck = { ok: true; state: AgentState } | { ok: false; reason: "badShape" | "invalidCondition" | "overLimit" };
+
+// The browser keeps the state between steps, so the server checks every field it gets back.
+export function validateState(raw: unknown, today: string): StateCheck {
+  const bad = { ok: false, reason: "badShape" } as const;
+  if (typeof raw !== "object" || raw === null) return bad;
+  const state = raw as AgentState;
+  if (state.purpose !== "housing" && state.purpose !== "job") return bad;
+  if (!Array.isArray(state.texts) || state.texts.length === 0 || state.texts.length > MAX_TEXTS || !state.texts.every((text) => isShort(text))) return bad;
+  if (!Array.isArray(state.unknown) || !state.unknown.every((key) => KNOWN_KEYS.has(key))) return bad;
+  if (!Array.isArray(state.questions) || state.questions.length > LIMITS.questions) return bad;
+  if (!state.questions.every((question) => KNOWN_KEYS.has(question?.key) && isShort(question.text) && isShort(question.reason) &&
+    (question.answer === null || isShort(question.answer)))) return bad;
+  const { counts, usage } = state;
+  if (typeof counts !== "object" || counts === null || typeof usage !== "object" || usage === null) return bad;
+  const numbers = [counts.questions, counts.calls, counts.droppedConditions, counts.changedClassifications, counts.codeChosenQuestions];
+  if (!numbers.every(isCount) || typeof counts.blocked !== "object" || counts.blocked === null || !Object.values(counts.blocked).every(isCount)) return bad;
+  if (![usage.inputTokens, usage.outputTokens, usage.cacheReadTokens, usage.cacheWriteTokens].every(isCount) || !(usage.costUsd >= 0)) return bad;
+  if (!["running", "waiting", "done", "failed"].includes(state.status)) return bad;
+  if (counts.questions > LIMITS.questions || counts.calls > LIMITS.calls) return { ok: false, reason: "overLimit" };
+  if (typeof state.conditions !== "object" || state.conditions === null) return bad;
+  for (const [key, entry] of Object.entries(state.conditions)) {
+    const normalized = KNOWN_KEYS.has(key) && entry && isShort(entry.quote) && (entry.source === "input" || entry.source === "answer")
+      ? normalize(key, entry.value, today) : null;
+    if (!normalized || normalized.key !== key) return { ok: false, reason: "invalidCondition" };
+  }
+  return { ok: true, state };
 }
 
 export function recordAnswer(state: AgentState, key: string, value: unknown, label: string, today = "9999-12-31") {
