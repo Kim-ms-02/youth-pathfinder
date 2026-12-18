@@ -40,6 +40,18 @@ describe("rankQuestions", () => {
     expect(keys({ jobStatus: "over30Hours" })).toEqual([]);
   });
 
+  it("does not ask again when an answer crosses a limit and leaves the condition unknown", () => {
+    const rule = { type: "personalIncome", scope: "self", max: 50_000_000 };
+    const crossing = { "personalIncome.self": { over: 49_000_000, upTo: 51_000_000 } };
+    expect(rankQuestions([make("a", rule)], crossing, context)).toEqual([]);
+  });
+
+  it("still asks about benefits when the person mentioned only some of them", () => {
+    const rule = { type: "receivingBenefit", noneOf: ["jeonseLoan", "mortgage"] };
+    const keys = rankQuestions([make("a", rule)], { receivingBenefit: { mortgage: false } }, context).map(({ key }) => key);
+    expect(keys).toEqual(["receivingBenefit"]);
+  });
+
   it("never offers sensitive groups or conditions without a standard year", () => {
     const rule = { any: [
       { type: "sensitiveStatus", oneOf: ["nearPoor"] },

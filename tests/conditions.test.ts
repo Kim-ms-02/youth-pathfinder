@@ -142,6 +142,7 @@ describe("school", () => {
     expect(judge(condition, year(4, 3))).toBe("met");
     expect(judge(condition, year(4, 2))).toBe("unmet");
     expect(judge(condition, year(2, 2))).toBe("met");
+    expect(judge(condition, { studentStatus: "expectedGraduate", schoolYear: { school: "highSchool", length: 3, year: 3 } })).toBe("unmet");
   });
 
   it("is unknown when the rest of this school year decides whether two years are left", () => {
