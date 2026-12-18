@@ -1,8 +1,28 @@
 import { describe, expect, it } from "vitest";
+import standards from "../data/income-standards.json";
 import policyFile from "../data/policies.json";
-import { judgeAnswer, judgeRule, type Answers, type Rule } from "../src/lib/policy/eligibility";
+import { judgeAnswer, judgeCondition, judgeRule, type Answers, type Profile, type Rule } from "../src/lib/policy/eligibility";
 
 const policyById = (id: string) => policyFile.policies.find((policy) => policy.id === id);
+
+describe("national employment support: high school students", () => {
+  const support = policyById("149200005007");
+  const judge = (answers: Profile) =>
+    judgeRule(support?.rule as Rule, (condition) =>
+      condition.type === "studentStatus" || condition.type === "schoolYear"
+        ? judgeCondition(condition, answers, { today: "2026-12-18", standards })
+        : "met",
+    );
+  const highSchool = (year?: number): Profile => ({
+    studentStatus: "highSchool", ...(year ? { schoolYear: { school: "highSchool", length: 3, year } } : {}),
+  });
+
+  it("lets seniors about to graduate take part, like university students about to graduate", () => {
+    expect(judge(highSchool(3))).toBe("met");
+    expect(judge(highSchool(2))).toBe("unmet");
+    expect(judge(highSchool())).toBe("unknown");
+  });
+});
 
 describe("Sejong interview suit rental", () => {
   const suit = policyById("569000000391");

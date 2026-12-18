@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import standards from "../data/income-standards.json";
-import { judgeCondition, judgePolicy, type Condition, type Profile, type Rule } from "../src/lib/policy/eligibility";
+import policyFile from "../data/policies.json";
+import { judgeCondition, judgePolicy, listConditions, type Condition, type Profile, type Rule } from "../src/lib/policy/eligibility";
 
 const context = { today: "2026-12-18", standards };
 const judge = (condition: Condition, profile: Profile) => judgeCondition(condition, profile, context);
@@ -55,6 +56,26 @@ describe("household income", () => {
   it("never rules out seven or more people by the amount for seven", () => {
     expect(judge(rent, own(7, 0, 1_000_000))).toBe("met");
     expect(judge(rent, own(7, 20_000_000, null))).toBe("unknown");
+  });
+
+  it("is unknown where only a possible bonus for small households would let someone in", () => {
+    const perHousehold: Condition = { ...lease, maxPercentBySize: undefined, unsurePercentBySize: { "1": 120, "2": 110 } };
+    expect(judge(perHousehold, own(1, 0, 3_813_363))).toBe("met");
+    expect(judge(perHousehold, own(1, 3_813_363, 4_000_000))).toBe("unknown");
+    expect(judge(perHousehold, own(1, 4_576_036, null))).toBe("unmet");
+    expect(judge(perHousehold, own(2, 5_866_270, 6_452_897))).toBe("unknown");
+    expect(judge(perHousehold, own(3, 8_168_429, null))).toBe("unmet");
+  });
+
+  it("reads LH jeonse rental ranks 2 and 3 with the 2026 table, without the small household bonus", () => {
+    const jeonse = policyFile.policies.find(({ id }) => id === "999000000022");
+    const incomes = listConditions(jeonse?.rule as Rule).filter(({ type }) => type === "householdIncome");
+    expect(incomes.map(({ scope }) => scope)).toEqual(["withParents", "self"]);
+    for (const income of incomes) {
+      expect(income).toMatchObject({ table: "urbanWorkerIncome", standardYear: 2026, maxPercent: 100, unsurePercentBySize: { "1": 120, "2": 110 } });
+      expect(income["maxPercentBySize"]).toBeUndefined();
+    }
+    expect(judge(incomes[0] as Condition, { "householdIncome.withParents": { size: 4, monthly: { over: 5_000_000, upTo: 5_500_000 } } })).toBe("met");
   });
 });
 
@@ -156,8 +177,27 @@ describe("school", () => {
     expect(judge({ type: "schoolYear", maxYearsLeft: 2 }, { studentStatus: "graduated" })).toBe("unmet");
   });
 
+  it("counts years left to graduate only for the schools the condition names", () => {
+    const condition = { type: "schoolYear", maxYearsLeft: 2, schools: ["university", "college"] };
+    expect(judge(condition, year(4, 3))).toBe("met");
+    expect(judge(condition, { studentStatus: "enrolled", schoolYear: { school: "highSchool", length: 3, year: 3 } })).toBe("unmet");
+    expect(judge(condition, { studentStatus: "highSchool" })).toBe("unmet");
+  });
+
+  it("does not treat high school seniors as university students about to graduate", () => {
+    const highSchool: Profile = { studentStatus: "highSchool", schoolYear: { school: "highSchool", length: 3, year: 3 } };
+    // Sejong administrative internship, national training card, challenge support program.
+    for (const id of ["569000000346", "149200000026", "149200005033"]) {
+      const policy = policyFile.policies.find((candidate) => candidate.id === id);
+      const school = listConditions(policy?.rule as Rule).filter(({ type }) => type === "studentStatus" || type === "schoolYear");
+      expect(school.map((condition) => judge(condition, highSchool))).not.toContain("met");
+    }
+    expect(judge({ type: "studentStatus", oneOf: ["expectedGraduate"] }, highSchool)).toBe("unmet");
+  });
+
   it("knows that students have not graduated", () => {
     const condition = { type: "timeSinceGraduation", maxYears: 2 };
+    expect(judge(condition, { studentStatus: "highSchool" })).toBe("unmet");
     expect(judge(condition, { studentStatus: "enrolled" })).toBe("unmet");
     expect(judge(condition, { studentStatus: "graduated" })).toBe("unknown");
     expect(judge(condition, { studentStatus: "graduated", timeSinceGraduation: "within2Years" })).toBe("met");
