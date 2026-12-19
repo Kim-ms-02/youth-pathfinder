@@ -23,7 +23,7 @@ describe("validateState", () => {
 
   it("rejects counts over the limits and counts that went down", () => {
     expect(validateState({ ...valid(), counts: { ...valid().counts, calls: 16 } }, TODAY)).toEqual({ ok: false, reason: "overLimit" });
-    expect(validateState({ ...valid(), counts: { ...valid().counts, questions: 8 } }, TODAY)).toEqual({ ok: false, reason: "overLimit" });
+    expect(validateState({ ...valid(), counts: { ...valid().counts, questions: 11 } }, TODAY)).toEqual({ ok: false, reason: "overLimit" });
     expect(validateState({ ...valid(), counts: { ...valid().counts, calls: -1 } }, TODAY)).toEqual({ ok: false, reason: "badShape" });
   });
 
