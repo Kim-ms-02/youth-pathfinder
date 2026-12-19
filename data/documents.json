@@ -238,7 +238,10 @@
       "issuer": "고용24 첫 화면의 '구직신청' 버튼",
       "url": "https://www.work24.go.kr",
       "online": true,
-      "linkCheck": null
+      "linkCheck": {
+        "result": "직접 확인함(사용자 + 별도 Claude 세션): 고용24 첫 화면에 '구직신청' 버튼 있음",
+        "checkedAt": "2026-12-19"
+      }
     },
     {
       "id": "employment-support-application",
