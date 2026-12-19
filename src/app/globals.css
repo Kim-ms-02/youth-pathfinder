@@ -151,7 +151,7 @@ fieldset select { flex: 1 1 180px; width: auto; }
 .list a.item:hover { border-color: var(--accent); }
 .list a.item.closed { background: #fbf8f5; color: var(--muted-2); }
 .list .item-main { flex: 1 1 320px; min-width: 0; }
-.list .item-name { margin: 0; font-size: 17px; font-weight: 700; }
+.list .item-name { display: block; margin: 0; font-size: 17px; font-weight: 700; }
 .list .item-more { color: var(--accent-dark); font-weight: 700; font-size: 14px; }
 
 /* Home */
