@@ -342,6 +342,36 @@ export const DEFAULT_QUESTIONS: Record<string, string> = {
   birth: "만 나이가 어떻게 되세요?",
   birthDate: "생년월일을 알려 주세요.",
   militaryMonths: "군 복무를 했다면 몇 개월 했나요?",
+  registeredRegion: "주민등록 주소지는 어디인가요?",
+  livingRegion: "지금 실제로 사는 곳은 어디인가요?",
+  schoolRegion: "다니는 학교는 어느 지역에 있나요?",
+  studentStatus: "지금 학생인가요? 해당하는 상태를 골라 주세요.",
+  schoolYear: "몇 학년인가요?",
+  timeSinceGraduation: "졸업(또는 중퇴)한 지 얼마나 지났나요?",
+  jobStatus: "지금 일하고 있나요? 해당하는 상태를 골라 주세요.",
+  inactivePeriod: "일, 학교, 직업훈련을 모두 쉰 지 얼마나 됐나요?",
+  businessPeriod: "사업을 한 지 얼마나 됐나요?",
+  annualSales: "최근 1년 매출은 대략 어느 정도인가요?",
+  maritalStatus: "결혼하셨나요?",
+  rentType: "지금 사는 집은 어떤 계약인가요?",
+  deposit: "보증금은 대략 얼마인가요?",
+  monthlyRent: "월세는 대략 얼마인가요?",
+  "personalIncome.self": "본인의 1년 소득은 대략 어느 정도인가요?",
+  "personalIncome.couple": "부부가 함께 번 1년 소득은 대략 어느 정도인가요?",
+  "householdIncome.own": "본인 가구는 몇 명이고, 한 달 소득은 대략 어느 정도인가요?",
+  "householdIncome.self": "본인 가구는 몇 명이고, 한 달 소득은 대략 어느 정도인가요?",
+  "householdIncome.withParents": "부모님을 포함한 가구는 몇 명이고, 한 달 소득은 대략 어느 정도인가요?",
+  "householdIncome.healthInsurance":
+    "건강보험 기준 가구(부모님 피부양자면 부모님 포함)는 몇 명이고, 한 달 소득은 대략 어느 정도인가요?",
+  "assets.self": "본인 이름으로 된 자산은 모두 합쳐 대략 어느 정도인가요?",
+  "assets.couple": "부부의 자산은 모두 합쳐 대략 어느 정도인가요?",
+  "assets.household": "세대의 자산은 모두 합쳐 대략 어느 정도인가요?",
+  "assets.withParents": "부모님을 포함한 가구의 자산은 모두 합쳐 대략 어느 정도인가요?",
+  "carValue.self": "본인 이름으로 된 자동차가 있다면 차값은 대략 얼마인가요?",
+  "carValue.household": "세대에 자동차가 있다면 차값은 대략 얼마인가요?",
+  "carValue.withParents": "부모님을 포함한 가구에 자동차가 있다면 차값은 대략 얼마인가요?",
+  receivingBenefit: "지금 받고 있는 주거·취업 지원이 있나요?",
+  sensitiveStatus: "아래 중 해당하는 것이 있으면 골라 주세요.",
 };
 
 // Yes or no questions: the code fixes the wording and each chip states the fact, because a stored true means
@@ -372,7 +402,7 @@ export function fixedQuestion(key: string): string | null {
 export function defaultQuestion(key: string): string {
   const fixed = fixedQuestion(key);
   if (fixed) return fixed;
-  return DEFAULT_QUESTIONS[key] ?? `${KEY_LABELS[key] ?? key}을(를) 알려 주세요.`;
+  return DEFAULT_QUESTIONS[key] ?? `${KEY_LABELS[key] ?? key}에 대해 알려 주세요.`;
 }
 
 export type InputKind = "chips" | "age" | "date" | "region" | "months" | "multi";
