@@ -46,6 +46,12 @@ const FORBIDDEN = [
   new RegExp(`${MONEY}.{0,15}(정확|몇\\s*원)|정확.{0,15}${MONEY}`),
 ];
 
+// Sensitive statuses are recorded only when the person says them first, so no question may name one,
+// whichever condition it claims to ask about.
+// "수급" and "시설" alone would also stop "실업급여 수급" or "기숙사나 시설", so only their sensitive forms are listed.
+const SENSITIVE_WORDS =
+  /보호\s*종료|자립\s*준비|보육원|보호\s*시설|양육\s*시설|탈북|북한\s*이탈|장애|질병|수급자|기초\s*생활|차상위|한\s*부모/;
+
 const EMPLOYEE_ONLY = ["largeCompanyRegularJob"];
 const SELF_EMPLOYED_ONLY = ["businessRegistered", "businessPeriod", "annualSales"];
 
@@ -110,6 +116,7 @@ export function createRateLimiter(limits: RateLimits) {
 export function checkAsk(key: string, text: string, context: AskContext): AskCheck {
   if (context.questionsAsked >= LIMITS.questions) return { allowed: false, reason: "questionLimit" };
   if (FORBIDDEN.some((pattern) => pattern.test(text))) return { allowed: false, reason: "forbidden" };
+  if (SENSITIVE_WORDS.test(text)) return { allowed: false, reason: "sensitive" };
   const rule = checkQuestion(key, context.known);
   if (!rule.allowed) return rule;
   if (context.alreadyKnown.includes(key)) return { allowed: false, reason: "alreadyKnown" };
