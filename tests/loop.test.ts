@@ -36,9 +36,25 @@ describe("runStep", () => {
     expect(output.kind).toBe("question");
     if (output.kind !== "question") return;
     expect(output.key).toBe("homeless.self");
-    expect(output.chips.map(({ label }) => label)).toEqual(["예", "아니요"]);
+    expect(output.chips.map(({ label }) => label)).toEqual(["예, 본인 명의 집이 있어요", "아니요, 본인 명의 집이 없어요"]);
     expect(state.counts).toMatchObject({ calls: 2, questions: 1, codeChosenQuestions: 0 });
     expect(state.status).toBe("waiting");
+  });
+
+  // Reported on 2026-12-19: "아니요" to "본인 명의로 된 집을 가지고 계신가요?" was stored as "owns a home".
+  it("shows the code's own wording for yes or no questions, so the chips match whatever Claude wrote", async () => {
+    const state = createState("housing", "주소지가 다른 대학생이에요.");
+    const asked = await step(state, { kind: "start" }, fakeModel([
+      { name: "ask_user", input: { key: "homeless.self", question: "본인 명의로 된 집을 가지고 계신가요?", reason: "r" } },
+    ]));
+    expect(asked.output.kind).toBe("question");
+    if (asked.output.kind !== "question") return;
+    expect(asked.output.text).toBe("본인 명의로 된 집이 있나요?");
+    const no = asked.output.chips.find(({ label }) => label.startsWith("아니요"));
+    await step(state, { kind: "answer", key: "homeless.self", value: no?.value, label: no?.label ?? "" },
+      fakeModel([{ name: "finish", input: { summary: "끝", explanations: [], order: [] } }]));
+    expect(state.conditions["homeless.self"]?.value).toBe(true);
+    expect(state.conditions["homeless.household"]).toBeUndefined();
   });
 
   it("records a chip answer without asking Claude to read it", async () => {

@@ -1,7 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
-  createState, recordConditions, recordAnswer, markUnknown, toProfile, answerChoices, type AgentState,
+  createState, recordConditions, recordAnswer, markUnknown, toProfile, answerChoices, defaultQuestion, type AgentState,
 } from "../src/lib/agent/profile";
+import { judgeCondition, type Condition } from "../src/lib/policy/eligibility";
+import standards from "../data/income-standards.json";
+
+const CONTEXT = { today: "2026-12-19", standards };
 
 const TODAY = "2026-12-17";
 const start = (input: string): AgentState => createState("housing", input);
@@ -93,5 +97,48 @@ describe("answerChoices", () => {
   it("labels amount ranges in 만 원", () => {
     const chips = answerChoices("personalIncome.self", [{ over: -1, upTo: 0 }, { over: 0, upTo: 70_000_000 }, { over: 70_000_000, upTo: null }]);
     expect(chips.map(({ label }) => label)).toEqual(["없음", "7,000만 원 이하", "7,000만 원 초과"]);
+  });
+});
+
+// The path a person takes: read the question shown, pick the chip that answers it, and the value stored.
+// For each question: words it must contain, and what "예" and "아니요" mean for the stored value.
+describe("yes or no questions: question text, chips and the stored value agree", () => {
+  const cases: { key: string; asks: RegExp; yes: boolean; no: boolean }[] = [
+    { key: "homeless.self", asks: /본인 명의.*집.*있나요/, yes: false, no: true },
+    { key: "homeless.household", asks: /세대원.*집.*있나요/, yes: false, no: true },
+    { key: "registeredAtResidence", asks: /전입신고/, yes: true, no: false },
+    { key: "depositInsured", asks: /보증보험|반환보증/, yes: true, no: false },
+    { key: "separateFromParents", asks: /부모님과 따로/, yes: true, no: false },
+    { key: "householdHead", asks: /세대주/, yes: true, no: false },
+    { key: "jobSeekerRegistered", asks: /구직 ?등록/, yes: true, no: false },
+    { key: "sejongCompanyInterview", asks: /세종.*면접/, yes: true, no: false },
+    { key: "largeCompanyRegularJob", asks: /대규모기업|대기업/, yes: true, no: false },
+    { key: "businessRegistered", asks: /사업자등록/, yes: true, no: false },
+  ];
+
+  it.each(cases)("$key", ({ key, asks, yes, no }) => {
+    expect(defaultQuestion(key)).toMatch(asks);
+    const chips = answerChoices(key, []);
+    expect(chips).toHaveLength(2);
+    for (const [word, stored] of [["예", yes], ["아니요", no]] as const) {
+      const chip = chips.find(({ label }) => label.startsWith(word));
+      expect(chip, `${key}: no chip starting with ${word}`).toBeDefined();
+      const state = start("도와주세요");
+      recordAnswer(state, key, chip?.value, chip?.label ?? "", TODAY);
+      expect(toProfile(state)[key]).toBe(stored);
+      // The chip says the fact itself, so it reads right whatever the question looks like.
+      expect(chip?.label.length).toBeGreaterThan(word.length + 2);
+    }
+  });
+
+  it("keeps the person's own home and the household's homes apart", () => {
+    const state = start("도와주세요");
+    const noHome = answerChoices("homeless.self", []).find(({ label }) => label.startsWith("아니요"));
+    recordAnswer(state, "homeless.self", noHome?.value, noHome?.label ?? "", TODAY);
+    expect(state.conditions["homeless.household"]).toBeUndefined();
+    // Reported case: "no home of my own" must leave the household condition unknown, not unmet.
+    const judge = (scope: string) => judgeCondition({ type: "homeless", scope } as Condition, toProfile(state), CONTEXT);
+    expect(judge("self")).toBe("met");
+    expect(judge("household")).toBe("unknown");
   });
 });
