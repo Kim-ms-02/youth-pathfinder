@@ -60,9 +60,11 @@ await Promise.all(Array.from({ length: 4 }, async () => {
 }));
 reports.sort((a, b) => a.verdict.localeCompare(b.verdict) || a.url.localeCompare(b.url));
 
-const checkedAt = new Date(Date.now() + 9 * 3600_000).toISOString().slice(0, 10);
+// Korean time. The file name carries the time too, so two runs on the same day keep both reports.
+const korean = new Date(Date.now() + 9 * 3600_000).toISOString();
+const checkedAt = korean.slice(0, 10);
 mkdirSync("runs/links", { recursive: true });
-const file = `runs/links/${checkedAt}.json`;
+const file = `runs/links/${checkedAt}T${korean.slice(11, 13)}${korean.slice(14, 16)}.json`;
 writeFileSync(file, `${JSON.stringify({ checkedAt, reports }, null, 2)}\n`);
 
 const count = (verdict: LinkReport["verdict"]) => reports.filter((report) => report.verdict === verdict).length;
