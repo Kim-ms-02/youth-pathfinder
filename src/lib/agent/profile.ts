@@ -282,7 +282,12 @@ export function answerChoices(key: string, values: readonly unknown[]): Chip[] {
   const [type = ""] = key.split(".");
   const labels = CHOICE_LABELS[key];
   if (labels) return Object.entries(labels).map(([value, label]) => ({ value, label }));
-  if (YES_NO_KEYS.includes(key)) return [{ value: true, label: "예" }, { value: false, label: "아니요" }];
+  const yesNo = YES_NO_QUESTIONS[key];
+  if (yesNo) {
+    const chips = [{ value: true, label: yesNo[1] }, { value: false, label: yesNo[2] }];
+    // "예" first, whichever value it stores.
+    return chips.sort((a, b) => Number(b.label.startsWith("예")) - Number(a.label.startsWith("예")));
+  }
   if (AMOUNT_TYPES.includes(type)) return values.map((value) => ({ value, label: rangeLabel(value as IncomeRange) }));
   if (type === "householdIncome") {
     return values.map((value) => {
@@ -339,7 +344,32 @@ export const DEFAULT_QUESTIONS: Record<string, string> = {
   militaryMonths: "군 복무를 했다면 몇 개월 했나요?",
 };
 
+// Yes or no questions: the code fixes the wording and each chip states the fact, because a stored true means
+// the fact in the question. Claude once asked "집을 가지고 계신가요?" for "homeless", so "아니요" was stored backwards.
+// true: [question, chip that stores true, chip that stores false]
+const YES_NO_QUESTIONS: Record<string, [question: string, whenTrue: string, whenFalse: string]> = {
+  "homeless.self": ["본인 명의로 된 집이 있나요?", "아니요, 본인 명의 집이 없어요", "예, 본인 명의 집이 있어요"],
+  "homeless.household": [
+    "주민등록상 세대원(본인 포함) 중 집이 있는 사람이 있나요?", "아니요, 세대원 모두 집이 없어요", "예, 세대원 중 집이 있는 사람이 있어요",
+  ],
+  registeredAtResidence: ["지금 사는 집에 전입신고를 했나요?", "예, 전입신고를 했어요", "아니요, 전입신고를 하지 않았어요"],
+  depositInsured: ["전세보증금 반환보증(보증보험)에 가입했나요?", "예, 가입했어요", "아니요, 가입하지 않았어요"],
+  separateFromParents: ["부모님과 따로 살고 있나요?", "예, 부모님과 따로 살아요", "아니요, 부모님과 함께 살아요"],
+  householdHead: ["주민등록상 세대주인가요?", "예, 세대주예요", "아니요, 세대주가 아니에요"],
+  jobSeekerRegistered: ["고용24(워크넷)에 구직 등록을 했나요?", "예, 구직 등록을 했어요", "아니요, 구직 등록을 하지 않았어요"],
+  sejongCompanyInterview: ["세종에 있는 중소기업 면접이 잡혀 있나요?", "예, 면접이 잡혀 있어요", "아니요, 잡혀 있지 않아요"],
+  largeCompanyRegularJob: ["지금 대규모기업(대기업)에 정규직으로 다니고 있나요?", "예, 대기업 정규직이에요", "아니요, 대기업 정규직이 아니에요"],
+  businessRegistered: ["사업자등록을 했나요?", "예, 사업자등록을 했어요", "아니요, 사업자등록을 하지 않았어요"],
+};
+
+// The wording the code shows instead of Claude's, or null when Claude's wording is used.
+export function fixedQuestion(key: string): string | null {
+  return YES_NO_QUESTIONS[key]?.[0] ?? null;
+}
+
 export function defaultQuestion(key: string): string {
+  const fixed = fixedQuestion(key);
+  if (fixed) return fixed;
   return DEFAULT_QUESTIONS[key] ?? `${KEY_LABELS[key] ?? key}을(를) 알려 주세요.`;
 }
 

@@ -5,7 +5,7 @@ import type { Now } from "../policy/window.ts";
 import { FAILURE_MESSAGES, ModelError, type ModelReply, type ModelRequest } from "./claude.ts";
 import { LIMITS, checkAsk, type KnownConditions } from "./guard.ts";
 import {
-  answerChoices, defaultQuestion, inputKind, markUnknown, recordAnswer, recordConditions, toProfile,
+  answerChoices, defaultQuestion, fixedQuestion, inputKind, markUnknown, recordAnswer, recordConditions, toProfile,
   type AgentState, type Chip, type ConditionItem, type InputKind,
 } from "./profile.ts";
 import {
@@ -96,7 +96,9 @@ export async function runStep(state: AgentState, event: StepEvent, deps: StepDep
     state.status = "failed";
     return { state, output: { kind: "failed", message, result: buildResult(state, env, null) } };
   };
-  const ask = (key: string, text: string, reason: string): { state: AgentState; output: StepOutput } => {
+  const ask = (key: string, claudeText: string, reason: string): { state: AgentState; output: StepOutput } => {
+    // Yes or no chips only read right under the code's own wording.
+    const text = fixedQuestion(key) ?? claudeText;
     const remaining = remainingOf(state, env);
     const outcomes = rankFor(state, env).find((rank) => rank.key === key)?.outcomes ?? [];
     state.counts.questions += 1;
