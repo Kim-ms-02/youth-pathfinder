@@ -16,7 +16,7 @@ interface LinkReport extends LinkUse {
 }
 
 const policies = JSON.parse(readFileSync("data/policies.json", "utf8")).policies as {
-  id: string; name: string; apply: { url: string | null }; sources: { type: string; url: string }[];
+  id: string; name: string; apply: { url: string | null; altLinks?: { label: string; url: string }[] }; sources: { type: string; url: string }[];
 }[];
 const documents = JSON.parse(readFileSync("data/documents.json", "utf8")).documents as { id: string; name: string; url: string | null }[];
 
@@ -26,6 +26,7 @@ const add = (url: string | null, use: string) => {
 };
 for (const policy of policies) {
   add(policy.apply.url, `${policy.name} 신청`);
+  for (const link of policy.apply.altLinks ?? []) add(link.url, `${policy.name} 신청(${link.label})`);
   for (const source of policy.sources) add(source.url, `${policy.name} 출처(${source.type})`);
 }
 for (const document of documents) add(document.url, `서류 ${document.name} 발급`);

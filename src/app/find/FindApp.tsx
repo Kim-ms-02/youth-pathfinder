@@ -24,7 +24,7 @@ type Output = Question | { kind: "result"; result: Result } | { kind: "failed"; 
 type Known = { key: string; label: string; value: string; text: string; quote: string; source: "input" | "answer" };
 type Detail = {
   id: string; name: string; agency: string; summary: string;
-  apply: { url: string | null; methods: string[]; description: string; place: string };
+  apply: { url: string | null; methods: string[]; description: string; place: string; altLinks?: { label: string; url: string }[] };
   window: PolicyWindow & { currentNotice?: Period & { title?: string } };
   sourceUrl: string | null;
   documents: { id: string; name: string; issuer: string; url: string | null; online: boolean }[];
@@ -257,7 +257,15 @@ function Preparation({ result, details, known, places }: {
                 {reason && <p style={{ margin: 0 }}>{reason}</p>}
                 {alternative && <p className="warn" style={{ margin: 0 }}>함께 받을 수 없어요: {alternative.insteadOf.map((id) => byId.get(id)?.name).join(", ")} 대신 고를 수 있어요. (원문: “{alternative.quote}”)</p>}
                 {outcome.applyNowUrl
-                  ? <div><a className="btn" href={outcome.applyNowUrl} target="_blank" rel="noreferrer">지금 신청</a></div>
+                  ? (
+                    <div className="row" style={{ gap: 8 }}>
+                      <a className="btn" href={outcome.applyNowUrl} target="_blank" rel="noreferrer">지금 신청</a>
+                      {/* Other links in the data for the same policy, such as a youth-only product. */}
+                      {detail.apply.altLinks?.map((link) => (
+                        <a key={link.url} className="btn btn-ghost" href={link.url} target="_blank" rel="noreferrer">{link.label}</a>
+                      ))}
+                    </div>
+                  )
                   : <p style={{ margin: 0 }}>{WINDOW_LABELS[outcome.window]}. {deadlineText(detail)}</p>}
                 <p className="meta" style={{ margin: 0 }}>신청 방법: {detail.apply.description}</p>
                 {!detail.apply.methods.includes("online") && <CenterHint places={places} />}
