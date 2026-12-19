@@ -166,7 +166,7 @@ fieldset select { flex: 1 1 180px; width: auto; }
 .mark { width: 46px; height: 46px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 20px; }
 .step-no { width: 44px; height: 44px; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 900; font-size: 20px; display: flex; align-items: center; justify-content: center; }
 .band { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.stat { margin: 0; font-size: 36px; font-weight: 900; color: var(--accent-dark); line-height: 1.2; }
+.stat { margin: 0; white-space: nowrap; font-size: clamp(26px, 2.6vw, 36px); font-weight: 900; color: var(--accent-dark); line-height: 1.2; }
 
 .table-wrap { overflow-x: auto; }
 table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 15px; }
