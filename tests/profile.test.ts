@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  createState, recordConditions, recordAnswer, markUnknown, toProfile, answerChoices, defaultQuestion, knownConditions,
+  createState, recordConditions, recordAnswer, markUnknown, toProfile, answerChoices, defaultQuestion, knownConditions, KEY_LABELS,
   type AgentState,
 } from "../src/lib/agent/profile";
 import { judgeCondition, type Condition } from "../src/lib/policy/eligibility";
@@ -176,6 +176,12 @@ describe("yes or no questions: question text, chips and the stored value agree",
     { key: "largeCompanyRegularJob", asks: /대규모기업|대기업/, yes: true, no: false },
     { key: "businessRegistered", asks: /사업자등록/, yes: true, no: false },
   ];
+
+  // The fallback once built "지금 받고 있는 지원을(를) 알려 주세요." from the condition name.
+  it.each(Object.keys(KEY_LABELS))("asks %s in a natural sentence", (key) => {
+    expect(defaultQuestion(key)).not.toMatch(/\((을|를|이|가|은|는|과|와|으)\)|을\(를\)|이\(가\)|은\(는\)/);
+    expect(defaultQuestion(key)).toMatch(/[?.]$/);
+  });
 
   it.each(cases)("$key", ({ key, asks, yes, no }) => {
     expect(defaultQuestion(key)).toMatch(asks);
