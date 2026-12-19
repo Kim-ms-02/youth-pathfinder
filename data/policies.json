@@ -447,9 +447,8 @@
         "description": "기금e든든에서 신청하거나 수탁은행 방문",
         "place": "기금e든든, 우리·국민·기업·농협·신한은행",
         "linkCheck": {
-          "result": "직접 확인함",
-          "checkedAt": "2026-12-19",
-          "checkedBy": "별도 Claude 세션(브라우저)"
+          "result": "직접 확인함(사용자 + 별도 Claude 세션)",
+          "checkedAt": "2026-12-19"
         }
       },
       "documents": [
@@ -657,9 +656,8 @@
             "label": "만 19~34세는 청년전용 버팀목",
             "url": "https://nhuf.molit.go.kr/FP/FP05/FP0502/FP05020301.jsp",
             "linkCheck": {
-              "result": "직접 확인함",
-              "checkedAt": "2026-12-19",
-              "checkedBy": "별도 Claude 세션(브라우저)"
+              "result": "직접 확인함(사용자 + 별도 Claude 세션)",
+              "checkedAt": "2026-12-19"
             }
           }
         ]
@@ -1554,9 +1552,8 @@
         "description": "LH청약플러스에서만 신청(서류 스캔 첨부)",
         "place": "LH청약플러스",
         "linkCheck": {
-          "result": "직접 확인함",
-          "checkedAt": "2026-12-19",
-          "checkedBy": "별도 Claude 세션(브라우저)"
+          "result": "직접 확인함(사용자 + 별도 Claude 세션)",
+          "checkedAt": "2026-12-19"
         }
       },
       "documents": [
@@ -1694,9 +1691,8 @@
         "description": "주택도시기금 수탁은행에서 가입",
         "place": "주택도시기금 수탁은행",
         "linkCheck": {
-          "result": "직접 확인함",
-          "checkedAt": "2026-12-19",
-          "checkedBy": "별도 Claude 세션(브라우저)"
+          "result": "직접 확인함(사용자 + 별도 Claude 세션)",
+          "checkedAt": "2026-12-19"
         }
       },
       "documents": [
@@ -2005,9 +2001,8 @@
         "description": "잡아람에서 온라인 신청",
         "place": "잡아람(세종 일자리 종합 플랫폼)",
         "linkCheck": {
-          "result": "직접 확인함",
-          "checkedAt": "2026-12-19",
-          "checkedBy": "별도 Claude 세션(브라우저)"
+          "result": "직접 확인함(사용자 + 별도 Claude 세션)",
+          "checkedAt": "2026-12-19"
         }
       },
       "documents": [
@@ -2196,9 +2191,8 @@
         "description": "잡아람에서 신청하고 정장대여실에 방문해 빌림(한 번에 3박 4일)",
         "place": "세종청년희망내일센터 정장대여실(1533-1934)",
         "linkCheck": {
-          "result": "직접 확인함",
-          "checkedAt": "2026-12-19",
-          "checkedBy": "별도 Claude 세션(브라우저)"
+          "result": "직접 확인함(사용자 + 별도 Claude 세션)",
+          "checkedAt": "2026-12-19"
         }
       },
       "documents": [
@@ -2333,7 +2327,10 @@
         ],
         "description": "세종시 누리집의 민원·소통·참여 → 시민참여 → 신청접수에서 신청. 일반선발과 우선선발(가군·나군)이 따로 올라옴",
         "place": "세종시 누리집",
-        "linkCheck": null
+        "linkCheck": {
+          "result": "직접 확인함(사용자 + 별도 Claude 세션)",
+          "checkedAt": "2026-12-19"
+        }
       },
       "documents": [
         "resident-register-abstract",
@@ -2558,9 +2555,8 @@
         "description": "고용24에서 신청하거나 주소지 관할 고용센터 방문",
         "place": "고용24, 고용센터",
         "linkCheck": {
-          "result": "직접 확인함",
-          "checkedAt": "2026-12-19",
-          "checkedBy": "별도 Claude 세션(브라우저)"
+          "result": "직접 확인함(사용자 + 별도 Claude 세션)",
+          "checkedAt": "2026-12-19"
         }
       },
       "documents": [
@@ -2816,9 +2812,8 @@
         "description": "고용24에서 신청하거나 고용센터 방문",
         "place": "고용24, 고용센터",
         "linkCheck": {
-          "result": "직접 확인함",
-          "checkedAt": "2026-12-19",
-          "checkedBy": "별도 Claude 세션(브라우저)"
+          "result": "직접 확인함(사용자 + 별도 Claude 세션)",
+          "checkedAt": "2026-12-19"
         }
       },
       "documents": [
@@ -2949,9 +2944,8 @@
         "description": "청년일경험 포털에서 프로그램을 골라 신청",
         "place": "청년일경험 포털",
         "linkCheck": {
-          "result": "직접 확인함",
-          "checkedAt": "2026-12-19",
-          "checkedBy": "별도 Claude 세션(브라우저)"
+          "result": "직접 확인함(사용자 + 별도 Claude 세션)",
+          "checkedAt": "2026-12-19"
         }
       },
       "documents": [],
@@ -3065,9 +3059,8 @@
         "description": "큐넷에서 원서를 접수할 때 자동으로 적용",
         "place": "큐넷",
         "linkCheck": {
-          "result": "직접 확인함",
-          "checkedAt": "2026-12-19",
-          "checkedBy": "별도 Claude 세션(브라우저)"
+          "result": "직접 확인함(사용자 + 별도 Claude 세션)",
+          "checkedAt": "2026-12-19"
         }
       },
       "documents": [],
@@ -3298,9 +3291,8 @@
         "description": "고용24에서 신청하거나 운영기관 방문. 지역특화는 세종청년센터에 따로 신청",
         "place": "고용24, 세종청년센터(1551-3242)",
         "linkCheck": {
-          "result": "직접 확인함",
-          "checkedAt": "2026-12-19",
-          "checkedBy": "별도 Claude 세션(브라우저)"
+          "result": "직접 확인함(사용자 + 별도 Claude 세션)",
+          "checkedAt": "2026-12-19"
         }
       },
       "documents": [
@@ -3445,9 +3437,8 @@
         "description": "한국장학재단에서 온라인 신청. 온라인 사전교육과 진단평가를 먼저 마쳐야 함",
         "place": "한국장학재단",
         "linkCheck": {
-          "result": "직접 확인함",
-          "checkedAt": "2026-12-19",
-          "checkedBy": "별도 Claude 세션(브라우저)"
+          "result": "직접 확인함(사용자 + 별도 Claude 세션)",
+          "checkedAt": "2026-12-19"
         }
       },
       "documents": [
