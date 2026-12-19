@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { checkAsk, checkQuestion, signState, verifyState } from "../src/lib/agent/guard";
+import { KEY_LABELS, defaultQuestion } from "../src/lib/agent/profile";
 
 // The browser carries the conversation state, so the server signs what it sent and checks it comes back unchanged.
 // Found on 2026-12-19: lowering counts.calls from 2 to 0 was accepted, which let one conversation call Claude forever.
@@ -101,6 +102,28 @@ describe("checkAsk", () => {
 
   it("blocks conditions that would not change any remaining policy", () => {
     expect(checkAsk("maritalStatus", "결혼하셨나요?", base)).toEqual({ allowed: false, reason: "doesNotSplit" });
+  });
+
+  // Found by a separate review on 2026-12-19: only the condition key was checked, so Claude could ask about a
+  // sensitive status under another key. Sensitive statuses are recorded only when the person says them first.
+  it.each([
+    "보호종료 아동이신가요?", "자립준비청년에 해당하시나요?", "보육원에서 자라셨나요?", "아동 보호시설 출신인가요?",
+    "아동양육시설에서 지내셨나요?", "탈북하신 분인가요?", "북한이탈주민이신가요?", "장애가 있으신가요?",
+    "앓고 계신 질병이 있나요?", "기초생활수급자이신가요?", "기초 생활 보장을 받고 계신가요?", "차상위 계층인가요?",
+    "한부모 가정이신가요?",
+  ])("blocks a question that names a sensitive status: %s", (text) => {
+    expect(checkAsk("rentType", text, base)).toEqual({ allowed: false, reason: "sensitive" });
+  });
+
+  // "수급" and "시설" alone are too wide: they also appear in ordinary questions.
+  it.each(["실업급여 수급 중이신가요?", "기숙사나 시설 정보를 알려 주세요"])("lets an ordinary question through: %s", (text) => {
+    expect(checkAsk("rentType", text, base)).toEqual({ allowed: true });
+  });
+
+  it("lets the code's own question wording through", () => {
+    for (const key of Object.keys(KEY_LABELS).filter((name) => name !== "sensitiveStatus")) {
+      expect(checkAsk("rentType", defaultQuestion(key), base)).toEqual({ allowed: true });
+    }
   });
 
   it("blocks questions about resident numbers, accounts or exact income", () => {
