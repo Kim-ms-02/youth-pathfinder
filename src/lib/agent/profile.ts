@@ -72,7 +72,7 @@ export function createState(purpose: Purpose, input: string): AgentState {
   };
 }
 
-const regionIndex = buildRegionIndex(
+export const regionIndex = buildRegionIndex(
   Object.keys(policyList.regions),
   Object.entries(policyList.regions as Record<string, string[]>).flatMap(([sido, sigungus]) => sigungus.map((name) => `${sido} ${name}`)),
 );

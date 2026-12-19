@@ -340,7 +340,8 @@ export default function HomePage() {
       const data = await call(body);
       if (data.output.kind === "listOnly") {
         setOutput(data.output);
-        await loadList({ registered, living });
+        // Without Claude, a place named in the text counts as where the person lives, unless they chose one.
+        await loadList({ registered, living: living ?? data.placeInText ?? null });
         return;
       }
       setState(data.state);

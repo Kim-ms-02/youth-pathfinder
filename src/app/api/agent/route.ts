@@ -5,10 +5,12 @@ import { createModelCall } from "../../../lib/agent/claude.ts";
 import { createRateLimiter, signState, verifyState } from "../../../lib/agent/guard.ts";
 import { runStep, type StepEvent } from "../../../lib/agent/loop.ts";
 import {
-  KEY_LABELS, createState, describeValue, recordAnswer, validateState, type AgentState,
+  KEY_LABELS, createState, describeValue, recordAnswer, regionIndex, validateState, type AgentState,
 } from "../../../lib/agent/profile.ts";
 import { POLICIES, type AppPolicy } from "../../../lib/agent/tools.ts";
-import { arrangePolicyList, PURPOSE_FIELDS, type ListedPolicy, type Place } from "../../../lib/policy/policyList.ts";
+import {
+  arrangePolicyList, findPlaceInText, PURPOSE_FIELDS, type ListedPolicy, type Place,
+} from "../../../lib/policy/policyList.ts";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -86,7 +88,10 @@ export async function POST(request: Request) {
   if (body["action"] === "start") {
     const { purpose, input } = body;
     if (!isPurpose(purpose)) return refuse("목적을 골라 주세요.");
-    if (purpose !== "housing" && purpose !== "job") return reply({ output: { kind: "listOnly" }, snapshotDate });
+    if (purpose !== "housing" && purpose !== "job") {
+      const placeInText = typeof input === "string" ? findPlaceInText(input.slice(0, MAX_TEXT), regionIndex) : null;
+      return reply({ output: { kind: "listOnly" }, placeInText, snapshotDate });
+    }
     if (stateSecret().length < 16) {
       logFailure("start", new Error("config"));
       return refuse(SECRET_MISSING, 503);

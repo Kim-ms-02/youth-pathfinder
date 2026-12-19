@@ -111,6 +111,31 @@ export function resolvePlace(input: string, index: RegionIndex): Place | null {
   return findUnique(index, (sigungu) => isNamed(sigungu, first)) ?? null;
 }
 
+// Endings that follow a place name in a sentence: "세종에 사는", "천안에서", "공주인데".
+const PLACE_ENDINGS = /(에서는|에서|에선|에는|에|은|는|이|가|도|로|으로|인데|이고|이에요|예요|이라|이구여|이구요)$/;
+
+// Reads the one place named in a free sentence, for purposes answered without Claude. Tries "전남 순천" as a pair
+// first, then single words. Two different places, or none, give null: which one is home cannot be told.
+export function findPlaceInText(text: string, index: RegionIndex): Place | null {
+  const words = text.split(/[\s.,!?~·()"'“”‘’]+/).filter(Boolean).map((word) => word.replace(PLACE_ENDINGS, ""));
+  const found: Place[] = [];
+  for (let i = 0; i < words.length; i += 1) {
+    const word = words[i] ?? "";
+    if (word.length < 2) continue;
+    const single = resolvePlace(word, index);
+    // Only a province name can take the next word as its district ("전남 순천").
+    const pair = single && !single.sigungu && words[i + 1] ? resolvePlace(`${word} ${words[i + 1]}`, index) : null;
+    if (pair?.sigungu) {
+      found.push(pair);
+      i += 1;
+    } else if (single) {
+      found.push(single);
+    }
+  }
+  const distinct = [...new Map(found.map((place) => [`${place.sido} ${place.sigungu ?? ""}`, place])).values()];
+  return distinct.length === 1 ? (distinct[0] ?? null) : null;
+}
+
 function findUnique(index: RegionIndex, matches: (sigungu: string) => boolean) {
   const found = [...index.sidosBySigungu].flatMap(([sigungu, sidos]) =>
     matches(sigungu) ? sidos.map((sido) => ({ sido, sigungu })) : [],
