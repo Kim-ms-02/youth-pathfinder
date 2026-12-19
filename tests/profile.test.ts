@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
-  createState, recordConditions, recordAnswer, markUnknown, toProfile, answerChoices, defaultQuestion, type AgentState,
+  createState, recordConditions, recordAnswer, markUnknown, toProfile, answerChoices, defaultQuestion, knownConditions,
+  type AgentState,
 } from "../src/lib/agent/profile";
 import { judgeCondition, type Condition } from "../src/lib/policy/eligibility";
-import { judgeAll, makeEnv } from "../src/lib/agent/tools";
+import { buildResult, judgeAll, makeEnv } from "../src/lib/agent/tools";
 import standards from "../data/income-standards.json";
 
 const CONTEXT = { today: "2026-12-19", standards };
@@ -125,6 +126,38 @@ describe("reasons a policy does not fit read as sentences about the person's ans
     // Owning a home yourself means not every household member is homeless.
     const unmet = reasons((state) => recordAnswer(state, "homeless.self", false, "", TODAY), "161300000076");
     expect(unmet).toContain("본인 명의 집이 있어요");
+  });
+});
+
+// Found on 2026-12-19 while checking the screens before deployment.
+describe("result lists leave out what the person already answered", () => {
+  const env = makeEnv({ date: "2026-12-19", time: "12:00" });
+
+  it("does not ask to check a condition the person answered, even when another condition keeps it unknown", () => {
+    // 청년월세 treats the person's home as unknown for married people, so an unknown marriage keeps it unknown.
+    const state = createState("housing", "도와주세요");
+    recordAnswer(state, "homeless.self", true, "", TODAY);
+    const rent = judgeAll(state, env).find(({ id }) => id === "161300000099");
+    expect(rent?.unknown).toContain("결혼 여부");
+    expect(rent?.unknown).not.toContain("본인 집 소유");
+  });
+
+  it("drops a before-applying item the person already answered yes to", () => {
+    const state = createState("job", "도와주세요");
+    const itemsOf = (id: string) => buildResult(state, env, null).policies.find((policy) => policy.id === id)?.checkBeforeApply ?? [];
+    expect(itemsOf("569000000391")).toContain("고용24에 구직등록을 했는지");
+    recordAnswer(state, "jobSeekerRegistered", true, "", TODAY);
+    expect(itemsOf("569000000391")).not.toContain("고용24에 구직등록을 했는지");
+    expect(itemsOf("149200005007")).not.toContain("신청 전에 고용24에서 구직등록을 했는지");
+  });
+});
+
+describe("known conditions read as what the person said", () => {
+  it("shows a yes or no answer as the fact, without repeating the condition name", () => {
+    const state = createState("housing", "도와주세요");
+    recordAnswer(state, "homeless.self", true, "아니요, 본인 명의 집이 없어요", TODAY);
+    recordAnswer(state, "rentType", "monthly", "월세", TODAY);
+    expect(knownConditions(state).map(({ text }) => text)).toEqual(["본인 명의 집이 없어요", "지금 사는 집의 계약 종류: 월세"]);
   });
 });
 

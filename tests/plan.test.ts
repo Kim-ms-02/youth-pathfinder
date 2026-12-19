@@ -66,6 +66,12 @@ describe("findCenters", () => {
     expect(ids(findCenters(centers, { living: sejong }))).toEqual(["sejong"]);
   });
 
+  // Found on 2026-12-19: a Sejong resident was told "your district has no center", but Sejong has no districts.
+  it("does not call it a fallback when the place has no district", () => {
+    expect(findCenters(centers, { living: sejong }).match).toBe("province");
+    expect(findCenters(centers, { living: { sido: "서울특별시", sigungu: null } }).match).toBe("province");
+  });
+
   it("uses the registered address only when the place someone lives is unknown", () => {
     expect(ids(findCenters(centers, { registered: sejong }))).toEqual(["sejong"]);
     expect(findCenters(centers, { registered: sejong }).basedOn).toBe("registered");
