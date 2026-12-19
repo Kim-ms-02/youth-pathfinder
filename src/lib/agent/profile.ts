@@ -353,11 +353,13 @@ const YES_NO_QUESTIONS: Record<string, [question: string, whenTrue: string, when
     "주민등록상 세대원(본인 포함) 중 집이 있는 사람이 있나요?", "아니요, 세대원 모두 집이 없어요", "예, 세대원 중 집이 있는 사람이 있어요",
   ],
   registeredAtResidence: ["지금 사는 집에 전입신고를 했나요?", "예, 전입신고를 했어요", "아니요, 전입신고를 하지 않았어요"],
-  depositInsured: ["전세보증금 반환보증(보증보험)에 가입했나요?", "예, 가입했어요", "아니요, 가입하지 않았어요"],
+  depositInsured: [
+    "전세보증금 반환보증(보증보험)에 가입했나요?", "예, 보증보험에 가입했어요", "아니요, 보증보험에 가입하지 않았어요",
+  ],
   separateFromParents: ["부모님과 따로 살고 있나요?", "예, 부모님과 따로 살아요", "아니요, 부모님과 함께 살아요"],
   householdHead: ["주민등록상 세대주인가요?", "예, 세대주예요", "아니요, 세대주가 아니에요"],
   jobSeekerRegistered: ["고용24(워크넷)에 구직 등록을 했나요?", "예, 구직 등록을 했어요", "아니요, 구직 등록을 하지 않았어요"],
-  sejongCompanyInterview: ["세종에 있는 중소기업 면접이 잡혀 있나요?", "예, 면접이 잡혀 있어요", "아니요, 잡혀 있지 않아요"],
+  sejongCompanyInterview: ["세종에 있는 중소기업 면접이 잡혀 있나요?", "예, 세종 중소기업 면접이 잡혀 있어요", "아니요, 세종 중소기업 면접이 없어요"],
   largeCompanyRegularJob: ["지금 대규모기업(대기업)에 정규직으로 다니고 있나요?", "예, 대기업 정규직이에요", "아니요, 대기업 정규직이 아니에요"],
   businessRegistered: ["사업자등록을 했나요?", "예, 사업자등록을 했어요", "아니요, 사업자등록을 하지 않았어요"],
 };
@@ -382,6 +384,24 @@ export function inputKind(key: string): InputKind {
   if (key === "militaryMonths") return "months";
   if (key === "receivingBenefit") return "multi";
   return "chips";
+}
+
+// Why a condition is not met, in the person's own terms: "세대원 중 집이 있는 사람이 있어요",
+// or "지금 사는 집의 계약 종류: 전세". No particle after a label, because the label's last sound varies.
+export function describeAnswer(key: string, profile: Record<string, unknown>): string {
+  let shown = key;
+  // Owning a home yourself also fails "every household member is homeless", so say which answer did it.
+  if (key.startsWith("homeless.")) {
+    shown = profile["homeless.household"] === false ? "homeless.household" : profile["homeless.self"] === false ? "homeless.self" : key;
+  }
+  const value = profile[shown];
+  const yesNo = YES_NO_QUESTIONS[shown];
+  if (yesNo && typeof value === "boolean") return (value ? yesNo[1] : yesNo[2]).replace(/^(예|아니요), /, "");
+  const label = KEY_LABELS[shown] ?? shown;
+  // Decided by another answer (for example a couple's income when the person is single).
+  if (value === undefined) return `${label} 조건에 맞지 않아요`;
+  const described = describeValue(shown, value);
+  return shown === "birth" && !described.endsWith("출생") ? `${label}: ${described} 출생` : `${label}: ${described}`;
 }
 
 export function describeValue(key: string, value: unknown): string {

@@ -158,7 +158,7 @@ function PolicyCard({ outcome, detail, snapshotDate }: { outcome: Outcome; detai
       <p className="meta">{WINDOW_LABELS[outcome.window]}{detail && deadlineText(detail) ? ` · ${deadlineText(detail)}` : ""} · {snapshotDate} 기준</p>
       {outcome.explanation && <p>{outcome.explanation}</p>}
       {outcome.status === "check" && outcome.unknown.length > 0 && <p>확인할 조건: {outcome.unknown.join(", ")}</p>}
-      {outcome.status === "notEligible" && outcome.unmet.length > 0 && <p>이유: {outcome.unmet.join(", ")}이(가) 맞지 않아요.</p>}
+      {outcome.status === "notEligible" && outcome.unmet.length > 0 && <p>맞지 않는 조건: {outcome.unmet.join(" · ")}</p>}
       {outcome.exceptFor.length > 0 && <p>단, 아래 대상이면 신청할 수 있어요: {outcome.exceptFor.map((group) => GROUP_LABELS[group] ?? group).join(", ")}</p>}
       {outcome.checkBeforeApply.length > 0 && (
         <div>

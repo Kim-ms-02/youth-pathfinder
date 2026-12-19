@@ -9,7 +9,7 @@ import {
 } from "../policy/eligibility.ts";
 import { canApplyNow, judgeWindow, type Now, type Period, type PolicyWindow, type WindowStatus } from "../policy/window.ts";
 import { checkQuestion, type KnownConditions } from "./guard.ts";
-import { KEY_LABELS, describeValue, toProfile, type AgentState } from "./profile.ts";
+import { KEY_LABELS, describeAnswer, describeValue, toProfile, type AgentState } from "./profile.ts";
 
 export interface AppPolicy extends Policy, PlannedPolicy {
   name: string;
@@ -43,7 +43,7 @@ export function judgeAll(state: AgentState, env: ToolEnv) {
       id: policy.id,
       name: policy.name,
       status: result.status,
-      unmet: unique(result.unmet.map(labelOf)),
+      unmet: unique(result.unmet.map((condition) => describeAnswer(profileKey(condition), profile as Record<string, unknown>))),
       unknown: unique(result.unknown.map(labelOf)),
       exceptFor: result.exceptFor ? unique(result.exceptFor.flatMap(({ oneOf }) => oneOf ?? [])) : [],
     };
