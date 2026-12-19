@@ -325,6 +325,7 @@
           {
             "type": "householdHead",
             "value": true,
+            "orPlanned": true,
             "quote": "대출실행일로부터 1개월 이내에 세대분가 또는 세대합가로 인한 세대주 예정자 포함",
             "sourceUrl": "https://nhuf.molit.go.kr/FP/FP05/FP0502/FP05020201.jsp"
           },
@@ -498,6 +499,7 @@
           {
             "type": "householdHead",
             "value": true,
+            "orPlanned": true,
             "quote": "대출실행일로부터 1개월 이내에 세대분가 또는 세대합가로 인한 세대주 예정자 포함",
             "sourceUrl": "https://nhuf.molit.go.kr/FP/FP05/FP0502/FP05020101.jsp"
           },

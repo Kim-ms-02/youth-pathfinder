@@ -213,6 +213,10 @@ export function judgeCondition(condition: Condition, profile: Profile, context: 
       const known = (condition.oneOf ?? []).map((status) => profile.sensitiveStatus?.[status]);
       return known.includes(true) ? "met" : known.includes(undefined) ? "unknown" : "unmet";
     }
+    case "householdHead":
+      // "세대주 예정자 포함": not being the head yet does not rule the person out.
+      if (condition["orPlanned"] === true && answer === false) return "unknown";
+      return judgeAnswer(condition, profile as Answers);
     case "schoolYear":
       return judgeSchoolYear(condition, profile);
     case "timeSinceGraduation":

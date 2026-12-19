@@ -36,9 +36,15 @@ const unique = (items: string[]) => [...new Set(items)];
 // because of another one (청년월세 keeps the person's home unknown while marriage is unknown). If nothing else is
 // left, the answered ones are what the agency has to decide, so they stay.
 function unknownToCheck(conditions: Condition[], profile: Record<string, unknown>): string[] {
-  const open = conditions.filter((condition) => profile[profileKey(condition)] === undefined);
-  return unique((open.length > 0 ? open : conditions).map(labelOf));
+  // Not the household head yet, where a head-to-be also counts: the planned case is what is left to check.
+  const planned = conditions.filter((condition) => condition.type === "householdHead" && condition["orPlanned"] === true && profile["householdHead"] === false);
+  const rest = conditions.filter((condition) => !planned.includes(condition));
+  const open = rest.filter((condition) => profile[profileKey(condition)] === undefined);
+  const shown = open.length > 0 || planned.length > 0 ? open : rest;
+  return unique([...(planned.length > 0 ? [PLANNED_HEAD] : []), ...shown.map(labelOf)]);
 }
+
+const PLANNED_HEAD = "대출 실행 1개월 안에 세대주가 될 예정인지";
 
 export function candidatesOf(state: AgentState): AppPolicy[] {
   return pickCandidates(POLICIES, state.purpose);
