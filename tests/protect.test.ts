@@ -52,4 +52,23 @@ describe("createRateLimiter", () => {
     expect(limiter.canCall(noonKst)).toBe(false);
     expect(limiter.canCall(Date.parse("2026-12-18T15:00:00Z"))).toBe(true);
   });
+
+  // A signed old state can be sent again and again, each time calling Claude, so the per-conversation limit
+  // alone does not bound one address. Every Claude call (start and step) counts toward an hourly limit per address.
+  it("stops one address after its Claude calls for the hour, and lets it go on an hour later", () => {
+    const limiter = createRateLimiter({ conversationsPerHour: 10, callsPerDay: 100, callsPerHourPerAddress: 3 });
+    expect(limiter.canCallFrom("1.1.1.1", 0)).toBe(true);
+    limiter.addCalls(2, 0, "1.1.1.1");
+    expect(limiter.canCallFrom("1.1.1.1", 60_000)).toBe(true);
+    limiter.addCalls(1, 60_000, "1.1.1.1");
+    expect(limiter.canCallFrom("1.1.1.1", 120_000)).toBe(false);
+    expect(limiter.canCallFrom("2.2.2.2", 120_000)).toBe(true);
+    expect(limiter.canCallFrom("1.1.1.1", hour + 1)).toBe(true);
+  });
+
+  it("counts calls toward the day's total as before", () => {
+    const limiter = createRateLimiter({ conversationsPerHour: 10, callsPerDay: 2, callsPerHourPerAddress: 60 });
+    limiter.addCalls(2, 0, "1.1.1.1");
+    expect(limiter.canCall(0)).toBe(false);
+  });
 });
