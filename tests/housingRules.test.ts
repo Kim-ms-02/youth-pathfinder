@@ -69,6 +69,35 @@ describe("youth monthly rent: dormitory residents", () => {
   });
 });
 
+// The sources only say "무주택 청년" (2026-12-19 decision): the person's own home counts, parents' homes only
+// through the parents' household assets, and a spouse's home is not asked, so married people are unknown.
+describe("youth monthly rent: whose homes count", () => {
+  const context = { today: "2026-12-19", standards };
+  const homes = (profile: Answers) =>
+    judgeRule(policyById("161300000099")?.rule as Rule, (condition: Condition) =>
+      ["homeless", "maritalStatus"].includes(condition.type) ? judgeCondition(condition, profile, context) : "met");
+
+  it("looks at the person's own home, not at the parents' home in the same registered household", () => {
+    expect(homes({ maritalStatus: "single", "homeless.self": true, "homeless.household": false })).toBe("met");
+    expect(homes({ maritalStatus: "single", "homeless.self": true })).toBe("met");
+  });
+
+  it("leaves married people unknown, because a spouse's home is not asked", () => {
+    expect(homes({ maritalStatus: "married", "homeless.self": true })).toBe("unknown");
+    expect(homes({ "homeless.self": true })).toBe("unknown");
+  });
+
+  it("rules out anyone who owns a home", () => {
+    expect(homes({ maritalStatus: "single", "homeless.self": false })).toBe("unmet");
+    expect(homes({ maritalStatus: "married", "homeless.self": false })).toBe("unmet");
+  });
+
+  it("no longer has a whole-household homeless condition", () => {
+    const conditions = listConditions(policyById("161300000099")?.rule as Rule);
+    expect(conditions.filter(({ type, scope }) => type === "homeless" && scope === "household")).toEqual([]);
+  });
+});
+
 describe("LH jeonse rental: who can apply at all", () => {
   const jeonse = policyById("999000000022");
   const context = { today: "2026-12-18", standards };
