@@ -25,7 +25,18 @@ describe("personas", () => {
     const hidden = persona.hiddenAnswers as Record<string, unknown>;
     const { age, purpose, ...extracted } = persona.expectedExtraction;
     if (age !== null) expect(ageOn(persona.hiddenAnswers.birth.earliest, today)).toBe(age);
-    for (const [key, value] of Object.entries(extracted)) if (value !== null) expect(hidden[key]).toEqual(value);
+    for (const [key, value] of Object.entries(extracted)) {
+      if (value === null) continue;
+      // The text may name only the province; the hidden answer can still hold the city or district.
+      if (key === "registeredRegion" || key === "livingRegion") {
+        const place = value as { sido: string; sigungu: string | null };
+        expect(hidden[key]).toMatchObject(place.sigungu === null ? { sido: place.sido } : place);
+      } else expect(hidden[key]).toEqual(value);
+    }
+    for (const key of ["registeredRegion", "livingRegion"] as const) {
+      const sigungu = (persona.expectedExtraction[key] as { sigungu: string | null } | null)?.sigungu;
+      if (sigungu) expect(persona.input).toContain(sigungu.replace(/[시군구]$/, ""));
+    }
     if (persona.cases.includes("differentAddress")) expect(hidden["registeredRegion"]).not.toEqual(hidden["livingRegion"]);
     expect(persona.dontKnow.filter((key) => key in hidden)).toEqual([]);
 

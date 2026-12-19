@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkAsk, checkQuestion, signState, verifyState } from "../src/lib/agent/guard";
+import { LIMITS, checkAsk, checkQuestion, signState, verifyState } from "../src/lib/agent/guard";
 import { KEY_LABELS, defaultQuestion } from "../src/lib/agent/profile";
 
 // The browser carries the conversation state, so the server signs what it sent and checks it comes back unchanged.
@@ -141,7 +141,16 @@ describe("checkAsk", () => {
     expect(checkAsk("depositInsured", "보증보험에 가입했나요?", base)).toEqual({ allowed: false, reason: "rentTypeUnknown" });
   });
 
-  it("stops at seven questions", () => {
-    expect(checkAsk("rentType", "계약 종류는요?", { ...base, questionsAsked: 7 })).toEqual({ allowed: false, reason: "questionLimit" });
+  // Raised from 7 after the haiku rehearsal (2026-12-19): housing has too many conditions to reach income and assets in 7.
+  it("stops at ten questions", () => {
+    expect(LIMITS.questions).toBe(10);
+    expect(checkAsk("rentType", "계약 종류는요?", { ...base, questionsAsked: 9 })).toEqual({ allowed: true });
+    expect(checkAsk("rentType", "계약 종류는요?", { ...base, questionsAsked: 10 })).toEqual({ allowed: false, reason: "questionLimit" });
+  });
+
+  // One call reads the free text and one writes the result; chip answers are recorded by code.
+  // Ten questions then need 12 calls, which leaves 3 of 15 for blocked questions and a broken reply asked again.
+  it("leaves room in the call limit for ten questions", () => {
+    expect(LIMITS.calls - (LIMITS.questions + 2)).toBeGreaterThanOrEqual(3);
   });
 });
