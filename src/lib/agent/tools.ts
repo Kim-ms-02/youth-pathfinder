@@ -255,8 +255,10 @@ export function buildResult(state: AgentState, env: ToolEnv, finish: FinishInput
   const outcomes: PolicyOutcome[] = policies.map((policy, index) => {
     const judged = judgments[index]!;
     const notice = policy.window.currentNotice;
-    const meetsNotice = judged.status === "likely" &&
-      (!notice?.rule || judgeRule(notice.rule, (condition) => judgeCondition(condition, profile, env.context)) === "met");
+    const noticeVerdict = notice?.rule ? judgeRule(notice.rule, (condition) => judgeCondition(condition, profile, env.context)) : "met";
+    const meetsNotice = judged.status === "likely" && noticeVerdict === "met"
+      ? true
+      : judged.status !== "notEligible" && noticeVerdict !== "unmet" ? "unconfirmed" as const : false;
     const window = judgeWindow(policy.window, env.now, meetsNotice);
     return {
       ...judged,

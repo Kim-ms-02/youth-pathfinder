@@ -1,4 +1,5 @@
-export type WindowStatus = "open" | "closed" | "upcoming" | "always" | "byNotice";
+// noticeOpen: a notice is open, and the person is not ruled out but not confirmed either.
+export type WindowStatus = "open" | "closed" | "upcoming" | "always" | "byNotice" | "noticeOpen";
 
 export interface Period {
   start: string;
@@ -20,12 +21,14 @@ export interface Now {
   time: string;
 }
 
-// `meetsNotice`: the person meets both the policy and the open notice. Only then is a notice "open".
-export function judgeWindow(window: PolicyWindow, now: Now, meetsNotice = false): WindowStatus {
+// `meetsNotice`: true when the person meets both the policy and the open notice (only then is a notice "open"),
+// "unconfirmed" when nothing rules them out but something is still unknown.
+export function judgeWindow(window: PolicyWindow, now: Now, meetsNotice: boolean | "unconfirmed" = false): WindowStatus {
   if (window.kind === "always") return "always";
   if (window.kind === "byNotice") {
     const isOpen = window.currentNotice && judgePeriod(window.currentNotice, now) === "open";
-    return isOpen && meetsNotice ? "open" : "byNotice";
+    if (!isOpen) return "byNotice";
+    return meetsNotice === true ? "open" : meetsNotice === "unconfirmed" ? "noticeOpen" : "byNotice";
   }
   const { start, end, startTime, endTime } = window;
   const period = start && end ? { start, end, startTime, endTime } : window.lastPeriod;

@@ -42,7 +42,7 @@ const SAMPLES = [
 const STATUSES = ["likely", "check", "notEligible"] as const;
 const STATUS_LABELS = { likely: "받을 가능성 높음", check: "확인 필요", notEligible: "해당 없음" } as const;
 const WINDOW_LABELS: Record<string, string> = {
-  open: "지금 신청 가능", closed: "마감됨", upcoming: "신청 기간 전", always: "상시 신청", byNotice: "공고별 모집(공고 확인)",
+  open: "지금 신청 가능", closed: "마감됨", upcoming: "신청 기간 전", always: "상시 신청", byNotice: "공고별 모집(공고 확인)", noticeOpen: "신청 기간 중 · 공고 조건 확인 필요",
 };
 const GROUP_LABELS: Record<string, string> = {
   careLeaver: "자립준비청년(보호종료)", youthFacility: "청소년복지시설 입·퇴소 청년", northKoreanDefector: "북한이탈청년",
