@@ -272,3 +272,31 @@ describe("move-in registration read from the two places", () => {
     expect(rent?.unknown ?? []).not.toContain(KEY_LABELS["registeredAtResidence"]);
   });
 });
+
+// The screen shows ages, not the birthday range the code keeps.
+describe("age shown as 만 나이", () => {
+  const env = makeEnv({ date: TODAY, time: "12:00" });
+  const aged = (age: number) => {
+    const state = createState("housing", "도와주세요");
+    recordAnswer(state, "age", age, `만 ${age}세`, TODAY);
+    return state;
+  };
+
+  it("shows the age in the known conditions and the copied text", () => {
+    const [birth] = knownConditions(aged(23), TODAY);
+    expect(birth?.value).toBe("만 23세");
+    expect(birth?.text).toBe("나이: 만 23세");
+  });
+
+  it("shows an exact birthday as the age on that day", () => {
+    const state = createState("housing", "도와주세요");
+    recordAnswer(state, "birthDate", "2003-12-16", "2003-12-16", TODAY);
+    expect(knownConditions(state, TODAY)[0]?.value).toBe("만 23세");
+  });
+
+  it("gives the age, not birthdays, as the reason a policy does not fit", () => {
+    const rent = judgeAll(aged(41), env).find(({ id }) => id === "161300000099");
+    expect(rent?.unmet).toContain("나이: 만 41세");
+    expect((rent?.unmet ?? []).join()).not.toMatch(/출생|\d{4}-\d{2}-\d{2}/);
+  });
+});
