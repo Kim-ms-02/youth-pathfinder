@@ -235,7 +235,7 @@
     {
       "id": "job-seeker-cert",
       "name": "구직등록증",
-      "issuer": "고용24",
+      "issuer": "고용24 첫 화면의 '구직신청' 버튼",
       "url": "https://www.work24.go.kr",
       "online": true,
       "linkCheck": null
