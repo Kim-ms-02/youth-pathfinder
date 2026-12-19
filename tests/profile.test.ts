@@ -3,6 +3,7 @@ import {
   createState, recordConditions, recordAnswer, markUnknown, toProfile, answerChoices, defaultQuestion, type AgentState,
 } from "../src/lib/agent/profile";
 import { judgeCondition, type Condition } from "../src/lib/policy/eligibility";
+import { judgeAll, makeEnv } from "../src/lib/agent/tools";
 import standards from "../data/income-standards.json";
 
 const CONTEXT = { today: "2026-12-19", standards };
@@ -97,6 +98,32 @@ describe("answerChoices", () => {
   it("labels amount ranges in 만 원", () => {
     const chips = answerChoices("personalIncome.self", [{ over: -1, upTo: 0 }, { over: 0, upTo: 70_000_000 }, { over: 70_000_000, upTo: null }]);
     expect(chips.map(({ label }) => label)).toEqual(["없음", "7,000만 원 이하", "7,000만 원 초과"]);
+  });
+});
+
+// Reported on 2026-12-19: the screen said "세대원 모두의 집 소유이(가) 맞지 않아요".
+describe("reasons a policy does not fit read as sentences about the person's answers", () => {
+  const reasons = (setup: (state: AgentState) => void, policyId: string) => {
+    const state = createState("housing", "도와주세요");
+    setup(state);
+    return judgeAll(state, makeEnv({ date: "2026-12-19", time: "12:00" })).find(({ id }) => id === policyId)?.unmet ?? [];
+  };
+
+  it("says what the person answered for yes or no conditions", () => {
+    const unmet = reasons((state) => recordAnswer(state, "homeless.household", false, "", TODAY), "161300000099");
+    expect(unmet).toContain("세대원 중 집이 있는 사람이 있어요");
+  });
+
+  it("names the condition and the answer for chosen values, without particles that need guessing", () => {
+    const unmet = reasons((state) => recordAnswer(state, "rentType", "jeonse", "", TODAY), "161300000099");
+    expect(unmet).toContain("지금 사는 집의 계약 종류: 전세");
+    expect(unmet.join(" ")).not.toMatch(/이\(가\)|을\(를\)|은\(는\)/);
+  });
+
+  it("explains an unmet condition that follows from another answer", () => {
+    // Owning a home yourself means not every household member is homeless.
+    const unmet = reasons((state) => recordAnswer(state, "homeless.self", false, "", TODAY), "161300000099");
+    expect(unmet).toContain("본인 명의 집이 있어요");
   });
 });
 
