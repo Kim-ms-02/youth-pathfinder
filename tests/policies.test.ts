@@ -87,3 +87,22 @@ describe("세종시 청년 행정인턴, winter 2027", () => {
     expect(intern.snapshotDate).toBe("2026-12-19");
   });
 });
+
+// 합격 기준 5-1: an agency's front page is a failure. Apply, alternative and document links must lead to the page itself.
+describe("apply and document links", () => {
+  const frontPage = (url: string) => {
+    const { pathname, search } = new URL(url);
+    return search === "" && ["", "/", "/index.do", "/index.html", "/main.do", "/cm/main.do"].includes(pathname);
+  };
+  const links = [
+    ...policies.flatMap(({ id, apply }) => {
+      const { url, altLinks = [] } = apply as { url: string | null; altLinks?: { url: string }[] };
+      return [url, ...altLinks.map((link) => link.url)].filter((link): link is string => Boolean(link)).map((link) => [id, link]);
+    }),
+    ...documentFile.documents.filter(({ url }) => url).map(({ id, url }) => [id, url as string]),
+  ];
+
+  it.each(links)("%s does not lead to a front page: %s", (_id, url) => {
+    expect(frontPage(url)).toBe(false);
+  });
+});
