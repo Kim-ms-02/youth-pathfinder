@@ -54,3 +54,15 @@ describe("data/policies.json", () => {
     expect(statusOn("2026-12-22")["999000000021"]).toBe("open");
   });
 });
+
+// 버팀목 is one policy for two products: the general loan (any adult) and the youth loan (만 19~34세).
+describe("버팀목 apply links", () => {
+  const apply = policies.find(({ id }) => id === "161300000076")!.apply as { url: string; altLinks?: { label: string; url: string }[] };
+
+  it("leads everyone to the general loan, and people aged 19 to 34 to the youth loan as well", () => {
+    expect(apply.url).toBe("https://nhuf.molit.go.kr/FP/FP05/FP0502/FP05020101.jsp");
+    expect(apply.altLinks).toEqual([
+      expect.objectContaining({ label: "만 19~34세는 청년전용 버팀목", url: "https://nhuf.molit.go.kr/FP/FP05/FP0502/FP05020301.jsp" }),
+    ]);
+  });
+});
