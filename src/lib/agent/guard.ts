@@ -75,6 +75,8 @@ export function checkQuestion(conditionType: string, known: KnownConditions): Qu
 export interface RateLimits {
   conversationsPerHour: number;
   callsPerDay: number;
+  /** Claude calls one address may make in an hour, across all its conversations. */
+  callsPerHourPerAddress?: number;
 }
 
 const HOUR = 60 * 60 * 1000;
@@ -84,6 +86,9 @@ const koreanDay = (time: number) => new Date(time + KOREA_OFFSET).toISOString().
 // Kept in memory, so each server instance counts on its own. The console spending limit is the final guard.
 export function createRateLimiter(limits: RateLimits) {
   const starts = new Map<string, number[]>();
+  // One entry per Claude call, by address.
+  const addressCalls = new Map<string, number[]>();
+  const recentCalls = (address: string, time: number) => (addressCalls.get(address) ?? []).filter((call) => time - call < HOUR);
   let day = "";
   let calls = 0;
   const resetDay = (time: number) => {
@@ -106,9 +111,17 @@ export function createRateLimiter(limits: RateLimits) {
       resetDay(time);
       return calls < limits.callsPerDay;
     },
-    addCalls(count: number, time: number) {
+    canCallFrom(address: string, time: number): boolean {
+      const recent = recentCalls(address, time);
+      addressCalls.set(address, recent);
+      return limits.callsPerHourPerAddress === undefined || recent.length < limits.callsPerHourPerAddress;
+    },
+    addCalls(count: number, time: number, address?: string) {
       resetDay(time);
       calls += count;
+      if (address !== undefined && count > 0) {
+        addressCalls.set(address, [...recentCalls(address, time), ...Array<number>(count).fill(time)]);
+      }
     },
   };
 }

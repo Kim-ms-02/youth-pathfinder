@@ -13,7 +13,7 @@ import { arrangePolicyList, PURPOSE_FIELDS, type ListedPolicy, type Place } from
 export const runtime = "nodejs";
 export const maxDuration = 60;
 
-const limiter = createRateLimiter({ conversationsPerHour: 10, callsPerDay: 3000 });
+const limiter = createRateLimiter({ conversationsPerHour: 10, callsPerDay: 3000, callsPerHourPerAddress: 60 });
 const MAX_TEXT = 1000;
 // Signs the conversation state the browser carries (see signState). Set in .env.local and on Vercel.
 const stateSecret = () => process.env["AGENT_STATE_SECRET"] ?? "";
@@ -62,6 +62,7 @@ function logFailure(step: string, error: unknown) {
 }
 
 export async function POST(request: Request) {
+  const address = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
   let body: Record<string, unknown>;
   try {
     body = (await request.json()) as Record<string, unknown>;
@@ -91,7 +92,6 @@ export async function POST(request: Request) {
       return refuse(SECRET_MISSING, 503);
     }
     if (typeof input !== "string" || !input.trim() || input.length > MAX_TEXT) return refuse(`상황을 ${MAX_TEXT}자 안으로 적어 주세요.`);
-    const address = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
     if (!limiter.startConversation(address, Date.now())) {
       return refuse("한 시간에 시작할 수 있는 대화 수를 넘었어요. 잠시 뒤에 다시 해 주세요.", 429);
     }
@@ -130,10 +130,13 @@ export async function POST(request: Request) {
   if (!limiter.canCall(Date.now())) {
     return refuse("오늘 쓸 수 있는 AI 호출을 모두 썼어요. 내일 다시 해 주세요.", 429);
   }
+  if (!limiter.canCallFrom(address, Date.now())) {
+    return refuse("한 시간에 쓸 수 있는 AI 호출을 모두 썼어요. 한 시간쯤 뒤에 다시 해 주세요.", 429);
+  }
   const callsBefore = state.counts.calls;
   try {
     const { output } = await runStep(state, event, { model: createModelCall(), now });
-    limiter.addCalls(state.counts.calls - callsBefore, Date.now());
+    limiter.addCalls(state.counts.calls - callsBefore, Date.now(), address);
     const finished = output.kind !== "question";
     const known = Object.entries(state.conditions).map(([key, { value, quote, source }]) => ({
       key, label: KEY_LABELS[key] ?? key, value: describeValue(key, value), quote, source,
@@ -142,7 +145,7 @@ export async function POST(request: Request) {
       state, signature: signState(state, stateSecret()), output, known, snapshotDate, details: finished ? detailsOf(state) : undefined,
     });
   } catch (error) {
-    limiter.addCalls(state.counts.calls - callsBefore, Date.now());
+    limiter.addCalls(state.counts.calls - callsBefore, Date.now(), address);
     logFailure(event.kind, error);
     return refuse("답을 기록하지 못했어요. 처음부터 다시 해 주세요.");
   }
