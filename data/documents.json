@@ -195,34 +195,46 @@
     {
       "id": "employment-insurance-history",
       "name": "고용·산재보험 자격 이력 내역서",
-      "issuer": "근로복지공단",
-      "url": "https://total.comwel.or.kr",
+      "issuer": "정부24, 근로복지공단",
+      "url": "https://plus.gov.kr/search/searchdtl?srvcId=PG4CADM259A&typeSn=01",
       "online": true,
-      "linkCheck": null
+      "linkCheck": {
+        "result": "직접 확인함(사용자 + 별도 Claude 세션)",
+        "checkedAt": "2026-12-19"
+      }
     },
     {
       "id": "health-insurance-cert",
       "name": "건강보험 자격확인서",
-      "issuer": "국민건강보험공단",
-      "url": "https://www.nhis.or.kr",
+      "issuer": "정부24, 국민건강보험공단",
+      "url": "https://plus.gov.kr/search/searchdtl?srvcId=PG4CADM0106&typeSn=01",
       "online": true,
-      "linkCheck": null
+      "linkCheck": {
+        "result": "직접 확인함(사용자 + 별도 Claude 세션)",
+        "checkedAt": "2026-12-19"
+      }
     },
     {
       "id": "health-insurance-payment",
       "name": "건강보험료 납부확인서",
-      "issuer": "국민건강보험공단",
-      "url": "https://www.nhis.or.kr",
+      "issuer": "정부24, 국민건강보험공단",
+      "url": "https://plus.gov.kr/search/searchdtl?srvcId=SG4CADM2017&typeSn=01",
       "online": true,
-      "linkCheck": null
+      "linkCheck": {
+        "result": "직접 확인함(사용자 + 별도 Claude 세션)",
+        "checkedAt": "2026-12-19"
+      }
     },
     {
       "id": "health-insurance-history",
       "name": "건강보험 자격득실확인서",
-      "issuer": "국민건강보험공단",
-      "url": "https://www.nhis.or.kr",
+      "issuer": "정부24, 국민건강보험공단",
+      "url": "https://plus.gov.kr/search/searchdtl?srvcId=PG4CADM0107&typeSn=01",
       "online": true,
-      "linkCheck": null
+      "linkCheck": {
+        "result": "직접 확인함(사용자 + 별도 Claude 세션)",
+        "checkedAt": "2026-12-19"
+      }
     },
     {
       "id": "interview-proof",
@@ -235,11 +247,11 @@
     {
       "id": "job-seeker-cert",
       "name": "구직등록증",
-      "issuer": "고용24 첫 화면의 '구직신청' 버튼",
-      "url": "https://www.work24.go.kr",
+      "issuer": "고용24(로그인하면 구직신청 화면으로 이어져요)",
+      "url": "https://www.work24.go.kr/cm/z/b/0210/openLginPage.do?forwardUrl=%2Fwk%2Fa%2Fb%2F2100%2FresumeMngMainPost.do",
       "online": true,
       "linkCheck": {
-        "result": "직접 확인함(사용자 + 별도 Claude 세션): 고용24 첫 화면에 '구직신청' 버튼 있음",
+        "result": "직접 확인함(사용자 + 별도 Claude 세션)",
         "checkedAt": "2026-12-19"
       }
     },

@@ -3057,11 +3057,11 @@
         "sourceUrl": "https://q-net.or.kr/man004.do?ARTL_SEQ=5251124&BOARD_ID=Q001&gId=&gSite=Q&id=man00402"
       },
       "apply": {
-        "url": "https://www.q-net.or.kr",
+        "url": "https://www.q-net.or.kr/rcv202.do?id=rcv20210&gSite=Q&gId=",
         "methods": [
           "online"
         ],
-        "description": "큐넷에서 원서를 접수할 때 자동으로 적용",
+        "description": "큐넷 원서접수 신청에서 원서를 낼 때 자동으로 적용(로그인 화면으로 이어짐)",
         "place": "큐넷",
         "linkCheck": {
           "result": "직접 확인함(사용자 + 별도 Claude 세션)",
