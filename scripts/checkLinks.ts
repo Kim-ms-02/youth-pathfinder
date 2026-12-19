@@ -2,6 +2,7 @@
 // It never marks a link as confirmed in the data: that is done only after a person opens it.
 // Usage: npm run check-links
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { judgeLink, type LinkVerdict } from "./linkVerdict.ts";
 
 interface LinkUse {
   url: string;
@@ -11,7 +12,7 @@ interface LinkUse {
 interface LinkReport extends LinkUse {
   status: number | null;
   finalUrl: string | null;
-  verdict: "ok" | "redirected" | "broken" | "error";
+  verdict: LinkVerdict | "error";
   error?: string;
 }
 
@@ -38,12 +39,7 @@ async function check(url: string): Promise<Omit<LinkReport, keyof LinkUse>> {
   try {
     const response = await fetch(url, { headers: HEADERS, redirect: "follow", signal: AbortSignal.timeout(20_000) });
     await response.body?.cancel();
-    const moved = response.redirected && new URL(response.url).pathname !== new URL(url).pathname;
-    return {
-      status: response.status,
-      finalUrl: response.url,
-      verdict: response.status >= 400 ? "broken" : moved ? "redirected" : "ok",
-    };
+    return { status: response.status, finalUrl: response.url, verdict: judgeLink(url, response.url, response.status) };
   } catch (error) {
     return { status: null, finalUrl: null, verdict: "error", error: error instanceof Error ? error.name : "unknown" };
   }
@@ -68,8 +64,8 @@ const file = `runs/links/${checkedAt}T${korean.slice(11, 13)}${korean.slice(14, 
 writeFileSync(file, `${JSON.stringify({ checkedAt, reports }, null, 2)}\n`);
 
 const count = (verdict: LinkReport["verdict"]) => reports.filter((report) => report.verdict === verdict).length;
-console.log(`링크 ${reports.length}개: 응답함 ${count("ok")}, 다른 주소로 옮겨짐 ${count("redirected")}, 끊김 ${count("broken")}, 접속 실패 ${count("error")}`);
-for (const report of reports.filter(({ verdict }) => verdict !== "ok")) {
+console.log(`링크 ${reports.length}개: 응답함 ${count("ok") + count("okSlash")}(끝 / 정리 ${count("okSlash")} 포함), 다른 주소로 옮겨짐 ${count("redirected")}, 끊김 ${count("broken")}, 접속 실패 ${count("error")}`);
+for (const report of reports.filter(({ verdict }) => verdict !== "ok" && verdict !== "okSlash")) {
   console.log(`- [${report.verdict}] ${report.status ?? report.error} ${report.url}\n  ${report.uses.join(", ")}${report.finalUrl && report.finalUrl !== report.url ? `\n  → ${report.finalUrl}` : ""}`);
 }
 console.log("응답했다고 신청 화면이 맞다는 뜻은 아니에요. 합격 판정은 직접 열어 본 결과로 해요.");
