@@ -148,6 +148,38 @@ describe("youth challenge programme: students and people aged 35 to 39", () => {
   });
 });
 
+// 세종청년센터 notice image: "지역특화 | 만 35~39세 청년 (세종시 거주자)".
+describe("youth challenge programme: Sejong-only places", () => {
+  const challenge = policyById("149200005033");
+  const branches = (challenge?.rule as { any: Rule[] }).any;
+  const branchWith = (match: (condition: Rule & Record<string, unknown>) => boolean) =>
+    branches.find((branch) => listConditions(branch).some((condition) => match(condition as Rule & Record<string, unknown>))) as Rule;
+
+  it("needs people aged 35 to 39 to live in Sejong or have their registered address there", () => {
+    const older = branchWith((condition) => condition.type === "age" && condition["min"] === 35);
+    const judge = (answers: Answers) =>
+      judgeRule(older, (condition) => (condition.type === "age" ? "met" : judgeAnswer(condition, answers)));
+    const idle = { studentStatus: "graduated", jobStatus: "unemployed", inactivePeriod: { from: 12, to: null } };
+    // Seoul resident aged 36, graduated, a year without work: not this programme.
+    expect(judge({ ...idle, livingRegion: "seoul", registeredRegion: "seoul" })).toBe("unmet");
+    // Whether the notice means the registered address or where one lives is not settled, so Sejong stays unknown.
+    expect(judge({ ...idle, livingRegion: "sejong", registeredRegion: "seoul" })).toBe("unknown");
+    expect(judge({ ...idle, livingRegion: "seoul", registeredRegion: "sejong" })).toBe("unknown");
+    expect(judge({ ...idle, livingRegion: "seoul" })).toBe("unknown");
+    expect(judge(idle)).toBe("unknown");
+  });
+
+  it("takes part-time workers by the Sejong youth age of 18 to 39, as the notice lists them under 지역특화", () => {
+    const partTime = branchWith((condition) => condition.type === "jobStatus" && String(condition["quote"]).includes("생계형 아르바이트"));
+    const age = listConditions(partTime).find(({ type }) => type === "age") as Rule & Record<string, unknown>;
+    expect(age).toMatchObject({ min: 18, max: 39 });
+    expect(String(age["quote"])).not.toBe("만 18~39세 청년");
+    const judge = (birth: string) => judgeCondition(age as never, { birth: { earliest: birth, latest: birth } } as Profile, { today: "2026-12-19", standards });
+    expect(judge("1989-06-01")).toBe("met");
+    expect(judge("1986-06-01")).toBe("unmet");
+  });
+});
+
 describe("Sejong administrative internship: working hours", () => {
   it("asks people to check they can work weekdays from 9 to 16 for four weeks, without judging their job", () => {
     const internship = policyById("569000000346");
