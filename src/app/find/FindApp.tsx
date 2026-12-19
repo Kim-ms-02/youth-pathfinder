@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import centerFile from "../../../data/youth-centers.json";
 import { buildIcs, deadlineEvents } from "../../lib/plan/ics.ts";
 import { findCenters, type YouthCenter } from "../../lib/plan/plan.ts";
@@ -400,6 +400,16 @@ export function FindApp({ initialPurpose }: { initialPurpose: PurposeKey }) {
   const question = output?.kind === "question" ? output : null;
   const result = output?.kind === "result" || output?.kind === "failed" ? output.result : null;
   const asked = state?.counts.questions ?? 0;
+  const questionCard = useRef<HTMLElement>(null);
+  const questionId = question ? `${question.key}-${asked}` : null;
+  // When a new question arrives, bring its card's first line into view if it is hidden under the sticky header or off screen.
+  useEffect(() => {
+    const card = questionCard.current;
+    if (!questionId || !card) return;
+    const top = card.getBoundingClientRect().top;
+    const margin = parseFloat(getComputedStyle(card).scrollMarginTop) || 0;
+    if (top < margin || top > window.innerHeight * 0.6) card.scrollIntoView({ block: "start", behavior: "smooth" });
+  }, [questionId]);
 
   if (!output) {
     return (
@@ -476,7 +486,7 @@ export function FindApp({ initialPurpose }: { initialPurpose: PurposeKey }) {
           {sentText && <p className="bubble-user" style={{ margin: 0 }}>{sentText}</p>}
 
           {question && (
-            <section className="card card-lift" aria-live="polite">
+            <section ref={questionCard} className="card card-lift question-card" aria-live="polite">
               <p className="eyebrow">질문 {asked}</p>
               <p className="question">{question.text}</p>
               <AnswerBox key={`${question.key}-${asked}`} question={question} regions={regions} busy={busy}

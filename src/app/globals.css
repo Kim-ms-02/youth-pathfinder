@@ -27,7 +27,9 @@
 }
 
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+/* The site header is sticky: keep scrolled-to content below it (two-line header on phones). */
+html { -webkit-text-size-adjust: 100%; --header-h: 80px; scroll-padding-top: var(--header-h); }
+.question-card { scroll-margin-top: calc(var(--header-h) + 12px); }
 body {
   margin: 0;
   background: var(--bg);
@@ -185,6 +187,7 @@ th, td { text-align: left; padding: 12px 8px; border-bottom: 1px solid var(--lin
 th { border-bottom-width: 2px; }
 
 @media (max-width: 640px) {
+  html { --header-h: 120px; }
   .page { padding-top: 24px; }
   .card { padding: 18px; border-radius: 20px; }
   .result-hero { padding: 22px; border-radius: 24px; }
