@@ -135,6 +135,7 @@ const report = `# v1.0 평가 결과: ${model}
 - 실행: ${startedAt.slice(0, 16).replace("T", " ")} (한국 시각), 오늘 날짜는 스냅샷 기준일 ${fixture.today}로 고정
 - 가상 인물 ${fixture.personas.length}명, 실행 완료 ${runs.length}명, 실행 오류 ${errors.length}명
 - 명령: \`AGENT_MODEL=${model} npm run evaluate\` / 인물별 기록: \`${folder}/\` (커밋 안 함)
+- 정답표: eligibility.ts 출력을 보지 않은 별도 Claude 세션이 원문 기준으로 작성. 사람은 코드와 정답표가 다른 칸만 원문을 보고 판정함(예: J10, H04, C 규칙 5칸). 사람이 정답표를 직접 채워 맞춰 본 일치율은 없음
 
 ## 합격 기준
 
