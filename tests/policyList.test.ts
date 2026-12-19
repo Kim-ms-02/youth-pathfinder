@@ -11,6 +11,7 @@ import {
   PURPOSE_FIELDS,
   PURPOSE_LABELS,
   resolvePlace,
+  findPlaceInText,
   isListedAlready,
   youthCenterField,
   youthCenterPeriod,
@@ -156,6 +157,25 @@ describe("resolvePlace", () => {
 
   it.each(["광주시", "동구", "고성", "고성군", "", "해외"])("returns null when %s is ambiguous or unknown", (input) => {
     expect(resolvePlace(input, regions)).toBeNull();
+  });
+
+  // Purposes without judged policies never call Claude, so the code reads the place from what was written.
+  // Found on 2026-12-19: "세종에 사는…" with 문화 showed only national policies and missed 12 Sejong ones.
+  it.each([
+    ["세종에 사는 스물다섯 살이에요. 공연 볼 때 지원받고 싶어요.", "세종특별자치시", null],
+    ["세종시에서 자취해요", "세종특별자치시", null],
+    ["천안에서 일하고 있어요", "충청남도", "천안시"],
+    ["전남 순천에 살아요", merged, "순천시"],
+  ])("finds the place in %s", (text, sido, sigungu) => {
+    expect(findPlaceInText(text, regions)).toEqual({ sido, sigungu });
+  });
+
+  it.each([
+    "공연 할인 받고 싶어요",
+    "주소는 공주인데 세종에 살아요",
+    "고성에 살아요",
+  ])("finds no place when there is none or more than one in %s", (text) => {
+    expect(findPlaceInText(text, regions)).toBeNull();
   });
 
   it("shows policies of the merged city to a user who typed 광주 or 전남", () => {
