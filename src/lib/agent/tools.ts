@@ -46,6 +46,11 @@ function unknownToCheck(conditions: Condition[], profile: Record<string, unknown
 
 const PLANNED_HEAD = "대출 실행 1개월 안에 세대주가 될 예정인지";
 
+// Reasons said as what to do rather than as the answer, where the answer may have been read from other answers.
+const UNMET_REASONS: Record<string, string> = {
+  registeredAtResidence: "지금 사는 집으로 전입신고를 해야 신청할 수 있어요",
+};
+
 export function candidatesOf(state: AgentState): AppPolicy[] {
   return pickCandidates(POLICIES, state.purpose);
 }
@@ -58,7 +63,7 @@ export function judgeAll(state: AgentState, env: ToolEnv) {
       id: policy.id,
       name: policy.name,
       status: result.status,
-      unmet: unique(result.unmet.map((condition) => describeAnswer(profileKey(condition), profile as Record<string, unknown>))),
+      unmet: unique(result.unmet.map((condition) => UNMET_REASONS[profileKey(condition)] ?? describeAnswer(profileKey(condition), profile as Record<string, unknown>))),
       unknown: unknownToCheck(result.unknown, profile as Record<string, unknown>),
       exceptFor: result.exceptFor ? unique(result.exceptFor.flatMap(({ oneOf }) => oneOf ?? [])) : [],
     };

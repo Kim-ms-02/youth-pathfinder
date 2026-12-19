@@ -252,7 +252,14 @@ export function markUnknown(state: AgentState, key: string) {
 }
 
 export function toProfile(state: AgentState): Profile {
-  return Object.fromEntries(Object.entries(state.conditions).map(([key, { value }]) => [key, value])) as Profile;
+  const profile = Object.fromEntries(Object.entries(state.conditions).map(([key, { value }]) => [key, value])) as Record<string, unknown>;
+  // Registered in another 시·도 than the home: not registered at the home, unless the person said otherwise.
+  const registered = profile["registeredRegion"] as Place | undefined;
+  const living = profile["livingRegion"] as Place | undefined;
+  if (profile["registeredAtResidence"] === undefined && registered && living && registered.sido !== living.sido) {
+    profile["registeredAtResidence"] = false;
+  }
+  return profile as Profile;
 }
 
 export interface Chip {
