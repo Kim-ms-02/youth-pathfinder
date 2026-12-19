@@ -131,6 +131,17 @@ fieldset select { flex: 1 1 180px; width: auto; }
 .progress { height: 10px; border-radius: 999px; background: #f1e4d8; overflow: hidden; }
 .progress > span { display: block; height: 100%; border-radius: 999px; background: var(--accent); }
 .answer { display: flex; flex-direction: column; gap: 14px; }
+/* More than five options: one wide button per line instead of wrapped pills. */
+.choice-list { display: flex; flex-direction: column; gap: 8px; }
+.choice {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 12px 18px;
+  border-radius: 16px; border: 2px solid var(--line-2); background: var(--surface); color: var(--ink);
+  font-size: 16px; font-weight: 700; text-align: left; justify-content: flex-start; line-height: 1.4; cursor: pointer;
+}
+.choice:hover { border-color: var(--accent); background: #fff3ea; color: var(--ink); }
+.check-choice input { width: 22px; height: 22px; flex: none; accent-color: var(--accent); margin: 0; }
+.check-choice:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.unknown-row { border-top: 1px dashed var(--line-2); padding-top: 14px; }
 .answer form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .answer form input { flex: 1 1 200px; width: auto; }
 .known { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }

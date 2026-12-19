@@ -50,6 +50,14 @@ const GROUP_LABELS: Record<string, string> = {
   disability: "장애인",
 };
 
+type HouseholdIncome = { size: number; monthly: unknown };
+function isHouseholdIncome(value: unknown): value is HouseholdIncome {
+  return typeof value === "object" && value !== null && "size" in value && "monthly" in value;
+}
+function sizeLabel(size: number) {
+  return size >= 7 ? "7명 이상" : `${size}명`;
+}
+
 function AnswerBox({ question, regions, onAnswer, onUnknown, onText, onFinish, busy }: {
   question: Question; regions: Record<string, string[]>; busy: boolean;
   onAnswer: (value: unknown, label: string) => void; onUnknown: () => void; onText: (text: string) => void; onFinish: () => void;
@@ -58,15 +66,41 @@ function AnswerBox({ question, regions, onAnswer, onUnknown, onText, onFinish, b
   const [place, setPlace] = useState<Place | null>(null);
   const [picked, setPicked] = useState<Set<string>>(new Set());
   const [freeText, setFreeText] = useState("");
+  const [size, setSize] = useState<number | null>(null);
   const benefits = question.input === "multi" ? [...new Set(question.chips.flatMap(({ value }) => Object.keys(value as object)))] : [];
+  // Household income chips carry {size, monthly}: ask the household size first, then only that size's ranges.
+  const household = question.input === "chips" && question.chips.length > 0 && question.chips.every(({ value }) => isHouseholdIncome(value));
+  const sizes = household ? [...new Set(question.chips.map(({ value }) => (value as HouseholdIncome).size))].sort((a, b) => a - b) : [];
+  const shownChips = household
+    ? (size === null ? [] : question.chips.filter(({ value }) => (value as HouseholdIncome).size === size))
+    : question.input === "chips" ? question.chips : [];
+  const wide = shownChips.length > 5;
   return (
     <div className="answer">
-      <div className="chips">
-        {question.input === "chips" && question.chips.map((chip) => (
-          <button key={chip.label} className="chip" disabled={busy} onClick={() => onAnswer(chip.value, chip.label)}>{chip.label}</button>
-        ))}
-        <button className="chip" disabled={busy} onClick={onUnknown}>모르겠어요</button>
-      </div>
+      {household && (
+        size === null ? (
+          <div className="answer" style={{ gap: 8 }}>
+            <p className="meta" style={{ margin: 0 }}>먼저 함께 사는 가구원 수를 골라 주세요.</p>
+            <div className="chips" role="group" aria-label="가구원 수">
+              {sizes.map((n) => <button key={n} className="chip" disabled={busy} onClick={() => setSize(n)}>{sizeLabel(n)}</button>)}
+            </div>
+          </div>
+        ) : (
+          <div className="row-between">
+            <p className="meta" style={{ margin: 0 }}>{sizeLabel(size)} 가구의 월 소득을 골라 주세요.</p>
+            <button className="link" disabled={busy} onClick={() => setSize(null)}>가구원 수 다시 고르기</button>
+          </div>
+        )
+      )}
+      {shownChips.length > 0 && (
+        <div className={wide ? "choice-list" : "chips"} role="group" aria-label="답 고르기">
+          {shownChips.map((chip) => (
+            <button key={chip.label} className={wide ? "choice" : "chip"} disabled={busy} onClick={() => onAnswer(chip.value, chip.label)}>
+              {household ? chip.label.replace(/^[^,]+, /, "") : chip.label}
+            </button>
+          ))}
+        </div>
+      )}
       {(question.input === "age" || question.input === "months") && (
         <form onSubmit={(event) => { event.preventDefault(); const n = Number(typed); if (Number.isInteger(n) && typed !== "") onAnswer(n, question.input === "age" ? `만 ${n}세` : n ? `${n}개월` : "복무하지 않음"); }}>
           <input type="number" min={0} value={typed} onChange={(event) => setTyped(event.target.value)} aria-label={question.input === "age" ? "만 나이" : "복무 개월 수"} />
@@ -88,11 +122,12 @@ function AnswerBox({ question, regions, onAnswer, onUnknown, onText, onFinish, b
       )}
       {question.input === "multi" && (
         <div className="answer">
-          <div>
+          <p className="meta" style={{ margin: 0 }}>해당하는 것을 모두 고른 뒤 &quot;선택 완료&quot;를 눌러 주세요. 없으면 고르지 않고 누르면 돼요.</p>
+          <div className="choice-list" role="group" aria-label="해당하는 것 모두 고르기">
             {benefits.map((name) => {
               const label = question.chips.find(({ value }) => Object.entries(value as Record<string, boolean>).filter(([, on]) => on).map(([key]) => key).join() === name)?.label ?? name;
               return (
-                <label key={name} className="check">
+                <label key={name} className="choice check-choice">
                   <input type="checkbox" checked={picked.has(name)} onChange={() => setPicked((previous) => { const next = new Set(previous); if (next.has(name)) next.delete(name); else next.add(name); return next; })} />
                   {label}
                 </label>
@@ -103,10 +138,13 @@ function AnswerBox({ question, regions, onAnswer, onUnknown, onText, onFinish, b
             <button disabled={busy} onClick={() => {
               const value = Object.fromEntries(benefits.map((name) => [name, picked.has(name)]));
               onAnswer(value, picked.size ? `${picked.size}개 받는 중` : "해당 없음");
-            }}>답하기 (해당 없으면 그냥 누르기)</button>
+            }}>선택 완료{picked.size ? ` (${picked.size}개)` : " (해당 없음)"}</button>
           </div>
         </div>
       )}
+      <div className="unknown-row">
+        <button className="chip" disabled={busy} onClick={onUnknown}>모르겠어요</button>
+      </div>
       <form onSubmit={(event) => { event.preventDefault(); if (freeText.trim()) onText(freeText.trim()); }}>
         <input value={freeText} onChange={(event) => setFreeText(event.target.value)} placeholder="직접 적어서 답하기" maxLength={1000} aria-label="직접 적어서 답하기" />
         <button className="dark" disabled={busy}>보내기</button>
