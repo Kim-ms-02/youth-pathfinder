@@ -1,5 +1,34 @@
 import { describe, expect, it } from "vitest";
-import { checkAsk, checkQuestion } from "../src/lib/agent/guard";
+import { checkAsk, checkQuestion, signState, verifyState } from "../src/lib/agent/guard";
+
+// The browser carries the conversation state, so the server signs what it sent and checks it comes back unchanged.
+// Found on 2026-12-19: lowering counts.calls from 2 to 0 was accepted, which let one conversation call Claude forever.
+describe("signState and verifyState", () => {
+  const SECRET = "test-secret-0123456789abcdef";
+  const state = { purpose: "housing", counts: { calls: 2, questions: 1 }, conditions: { rentType: { value: "monthly" } } };
+
+  it("accepts the state exactly as it was signed", () => {
+    const signature = signState(state, SECRET);
+    expect(verifyState(JSON.parse(JSON.stringify(state)), signature, SECRET)).toBe(true);
+  });
+
+  it("refuses a state whose call count was lowered", () => {
+    const signature = signState(state, SECRET);
+    const lowered = { ...state, counts: { ...state.counts, calls: 0 } };
+    expect(verifyState(lowered, signature, SECRET)).toBe(false);
+  });
+
+  it("refuses a missing or foreign signature", () => {
+    expect(verifyState(state, undefined, SECRET)).toBe(false);
+    expect(verifyState(state, "abc", SECRET)).toBe(false);
+    expect(verifyState(state, signState(state, "another-secret-0123456789"), SECRET)).toBe(false);
+  });
+
+  it("refuses to sign without a secret long enough to guess at", () => {
+    expect(() => signState(state, "")).toThrow();
+    expect(() => signState(state, "short")).toThrow();
+  });
+});
 
 describe("checkQuestion: deposit insurance", () => {
   it.each(["jeonse", "semiJeonse"] as const)("allows the question when the rent type is %s", (rentType) => {

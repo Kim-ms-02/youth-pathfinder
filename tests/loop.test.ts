@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { runStep, type ModelCall, type StepEvent } from "../src/lib/agent/loop";
+import { LIMIT_NOTICE, runStep, type ModelCall, type StepEvent } from "../src/lib/agent/loop";
 import { createState, type AgentState } from "../src/lib/agent/profile";
 
 const NOW = { date: "2026-12-17", time: "12:00" };
@@ -121,6 +121,16 @@ describe("runStep", () => {
     expect(model.requests).toBe(0);
     expect(output.kind).toBe("result");
     expect(state.status).toBe("done");
+    // Found on 2026-12-19: the screen showed no word about why it stopped.
+    if (output.kind === "result") expect(output.result.notice).toBe(LIMIT_NOTICE);
+  });
+
+  it("says nothing extra when Claude finishes on its own", async () => {
+    const state = createState("housing", "월세 지원 되나요?");
+    const { output } = await step(state, { kind: "start" }, fakeModel([
+      { name: "finish", input: { summary: "끝", explanations: [], order: [] } },
+    ]));
+    if (output.kind === "result") expect(output.result.notice).toBeNull();
   });
 
   it("retries once when Claude answers without a tool, then fails in plain words", async () => {
