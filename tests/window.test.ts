@@ -46,6 +46,13 @@ describe("judgeWindow: always and by notice", () => {
     expect(judgeWindow(notice, at("2026-12-22"))).toBe("byNotice");
   });
 
+  // The notice is open, but some of the person's conditions (policy or notice) are still unknown.
+  it("says the notice is open when the person is not ruled out but not confirmed either", () => {
+    expect(judgeWindow(notice, at("2026-12-22"), "unconfirmed")).toBe("noticeOpen");
+    expect(judgeWindow(notice, at("2026-12-20"), "unconfirmed")).toBe("byNotice");
+    expect(judgeWindow({ kind: "byNotice", ...none }, at("2026-12-22"), "unconfirmed")).toBe("byNotice");
+  });
+
   it("stays by notice before, after, or without a notice", () => {
     expect(judgeWindow(notice, at("2026-12-21", "09:59"), true)).toBe("byNotice");
     expect(judgeWindow(notice, at("2026-12-23", "16:00"), true)).toBe("byNotice");
@@ -55,6 +62,6 @@ describe("judgeWindow: always and by notice", () => {
 
 describe("canApplyNow", () => {
   it("allows the apply button only for open and always-open policies", () => {
-    expect((["open", "always", "closed", "upcoming", "byNotice"] as const).filter(canApplyNow)).toEqual(["open", "always"]);
+    expect((["open", "always", "closed", "upcoming", "byNotice", "noticeOpen"] as const).filter(canApplyNow)).toEqual(["open", "always"]);
   });
 });

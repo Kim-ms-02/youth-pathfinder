@@ -300,3 +300,19 @@ describe("age shown as 만 나이", () => {
     expect((rent?.unmet ?? []).join()).not.toMatch(/출생|\d{4}-\d{2}-\d{2}/);
   });
 });
+
+// 기존주택 전세임대 has a notice open until 2026-12-31 that only takes single people.
+describe("window while a notice is open", () => {
+  const env = makeEnv({ date: "2026-12-19", time: "12:00" });
+  const windowOf = (state: AgentState) => buildResult(state, env, null).policies.find(({ id }) => id === "999000000022")?.window;
+
+  it("is open-but-to-check when the person is not ruled out yet", () => {
+    expect(windowOf(createState("housing", "도와주세요"))).toBe("noticeOpen");
+  });
+
+  it("stays by notice when the notice rules the person out", () => {
+    const state = createState("housing", "도와주세요");
+    recordAnswer(state, "maritalStatus", "married", "결혼함", TODAY);
+    expect(windowOf(state)).toBe("byNotice");
+  });
+});
