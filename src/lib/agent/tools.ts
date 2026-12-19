@@ -205,6 +205,8 @@ export interface PolicyOutcome {
 
 export interface FinalResult {
   summary: string | null;
+  // Why the result came early, in plain words (for example the call limit). Set by the loop.
+  notice: string | null;
   policies: PolicyOutcome[];
   order: { id: string; reason: string | null }[];
   together: string[];
@@ -258,6 +260,7 @@ export function buildResult(state: AgentState, env: ToolEnv, finish: FinishInput
   const conflicts = findConflicts(ordered);
   return {
     summary: clean(finish?.summary),
+    notice: null,
     policies: outcomes,
     order,
     together,

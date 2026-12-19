@@ -1,3 +1,5 @@
+import { createHmac, timingSafeEqual } from "node:crypto";
+
 export type RentType = "jeonse" | "semiJeonse" | "monthly" | "dormitory" | "none";
 export type JobStatus = "unemployed" | "under30Hours" | "over30Hours" | "selfEmployed";
 
@@ -114,4 +116,20 @@ export function checkAsk(key: string, text: string, context: AskContext): AskChe
   if (context.unknown.includes(key)) return { allowed: false, reason: "saidUnknown" };
   if (!context.ranked.includes(key)) return { allowed: false, reason: "doesNotSplit" };
   return { allowed: true };
+}
+
+// The browser carries the conversation state between steps. The server signs each state it sends, so a state
+// with lowered counts (calls, questions) is refused when it comes back. The JSON text is signed as sent.
+const MIN_SECRET_LENGTH = 16;
+
+export function signState(state: unknown, secret: string): string {
+  if (secret.length < MIN_SECRET_LENGTH) throw new Error("State secret is missing or too short");
+  return createHmac("sha256", secret).update(JSON.stringify(state)).digest("base64url");
+}
+
+export function verifyState(state: unknown, signature: unknown, secret: string): boolean {
+  if (typeof signature !== "string") return false;
+  const expected = Buffer.from(signState(state, secret));
+  const given = Buffer.from(signature);
+  return expected.length === given.length && timingSafeEqual(expected, given);
 }

@@ -2,7 +2,7 @@ import documentFile from "../../../../data/documents.json" with { type: "json" }
 import policyListFile from "../../../../data/policy-list.json" with { type: "json" };
 import policyFile from "../../../../data/policies.json" with { type: "json" };
 import { createModelCall } from "../../../lib/agent/claude.ts";
-import { createRateLimiter } from "../../../lib/agent/guard.ts";
+import { createRateLimiter, signState, verifyState } from "../../../lib/agent/guard.ts";
 import { runStep, type StepEvent } from "../../../lib/agent/loop.ts";
 import {
   KEY_LABELS, createState, describeValue, recordAnswer, validateState, type AgentState,
@@ -15,6 +15,9 @@ export const maxDuration = 60;
 
 const limiter = createRateLimiter({ conversationsPerHour: 10, callsPerDay: 3000 });
 const MAX_TEXT = 1000;
+// Signs the conversation state the browser carries (see signState). Set in .env.local and on Vercel.
+const stateSecret = () => process.env["AGENT_STATE_SECRET"] ?? "";
+const SECRET_MISSING = "서버 설정이 아직 끝나지 않아 대화를 시작할 수 없어요. 잠시 뒤에 다시 해 주세요.";
 
 type Purpose = keyof typeof PURPOSE_FIELDS;
 const isPurpose = (value: unknown): value is Purpose => typeof value === "string" && value in PURPOSE_FIELDS;
@@ -83,6 +86,10 @@ export async function POST(request: Request) {
     const { purpose, input } = body;
     if (!isPurpose(purpose)) return refuse("목적을 골라 주세요.");
     if (purpose !== "housing" && purpose !== "job") return reply({ output: { kind: "listOnly" }, snapshotDate });
+    if (stateSecret().length < 16) {
+      logFailure("start", new Error("config"));
+      return refuse(SECRET_MISSING, 503);
+    }
     if (typeof input !== "string" || !input.trim() || input.length > MAX_TEXT) return refuse(`상황을 ${MAX_TEXT}자 안으로 적어 주세요.`);
     const address = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
     if (!limiter.startConversation(address, Date.now())) {
@@ -98,6 +105,14 @@ export async function POST(request: Request) {
     }
     event = { kind: "start" };
   } else if (body["action"] === "step") {
+    if (stateSecret().length < 16) {
+      logFailure("step", new Error("config"));
+      return refuse(SECRET_MISSING, 503);
+    }
+    // A state the server did not send as it is now (for example with lowered counts) is refused.
+    if (!verifyState(body["state"], body["signature"], stateSecret())) {
+      return refuse("대화 상태가 맞지 않아요. 처음부터 다시 해 주세요.");
+    }
     const check = validateState(body["state"], now.date);
     if (!check.ok) {
       return refuse(check.reason === "overLimit" ? "이 대화에서 쓸 수 있는 질문이나 호출을 모두 썼어요." : "대화 상태가 맞지 않아요. 처음부터 다시 해 주세요.");
@@ -123,7 +138,9 @@ export async function POST(request: Request) {
     const known = Object.entries(state.conditions).map(([key, { value, quote, source }]) => ({
       key, label: KEY_LABELS[key] ?? key, value: describeValue(key, value), quote, source,
     }));
-    return reply({ state, output, known, snapshotDate, details: finished ? detailsOf(state) : undefined });
+    return reply({
+      state, signature: signState(state, stateSecret()), output, known, snapshotDate, details: finished ? detailsOf(state) : undefined,
+    });
   } catch (error) {
     limiter.addCalls(state.counts.calls - callsBefore, Date.now());
     logFailure(event.kind, error);

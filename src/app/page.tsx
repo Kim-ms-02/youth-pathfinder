@@ -14,7 +14,7 @@ type Outcome = {
   checkBeforeApply: string[]; window: string; applyNowUrl: string | null; explanation: string | null;
 };
 type Result = {
-  summary: string | null; policies: Outcome[]; order: { id: string; reason: string | null }[]; together: string[];
+  summary: string | null; notice: string | null; policies: Outcome[]; order: { id: string; reason: string | null }[]; together: string[];
   alternatives: { id: string; insteadOf: string[]; quote: string }[]; documentGroups: { documentId: string; policyIds: string[] }[];
 };
 type Output = Question | { kind: "result"; result: Result } | { kind: "failed"; message: string; result: Result } | { kind: "listOnly" };
@@ -311,6 +311,8 @@ export default function HomePage() {
   const [registered, setRegistered] = useState<Place | null>(null);
   const [living, setLiving] = useState<Place | null>(null);
   const [state, setState] = useState<AgentState | null>(null);
+  // The server's signature over the state, sent back unchanged with the next step.
+  const [signature, setSignature] = useState<string | null>(null);
   const [output, setOutput] = useState<Output | null>(null);
   const [known, setKnown] = useState<Known[]>([]);
   const [details, setDetails] = useState<Detail[]>([]);
@@ -342,6 +344,7 @@ export default function HomePage() {
         return;
       }
       setState(data.state);
+      setSignature(data.signature);
       setOutput(data.output);
       setKnown(data.known);
       if (data.details) {
@@ -365,8 +368,8 @@ export default function HomePage() {
     if (living) chips.push({ key: "livingRegion", value: living, label: `사는 곳 ${living.sido} ${living.sigungu ?? ""}`.trim() });
     void apply({ action: "start", purpose, input, chips });
   };
-  const step = (event: unknown) => void apply({ action: "step", state, event });
-  const reset = () => { setState(null); setOutput(null); setKnown([]); setDetails([]); setList(null); setError(null); };
+  const step = (event: unknown) => void apply({ action: "step", state, signature, event });
+  const reset = () => { setState(null); setSignature(null); setOutput(null); setKnown([]); setDetails([]); setList(null); setError(null); };
 
   const question = output?.kind === "question" ? output : null;
   const result = output?.kind === "result" || output?.kind === "failed" ? output.result : null;
@@ -425,6 +428,7 @@ export default function HomePage() {
             {result && (
               <section>
                 <h2>결과</h2>
+                {result.notice && <p className="notice">{result.notice}</p>}
                 {result.summary && <p>{result.summary}</p>}
                 {(["likely", "check", "notEligible"] as const).map((status) => {
                   const items = result.policies.filter((policy) => policy.status === status);

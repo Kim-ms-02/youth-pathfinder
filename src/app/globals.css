@@ -17,6 +17,7 @@ aside { border-left: 1px solid #ddd; padding-left: 16px; }
 .question { font-size: 20px; font-weight: 600; }
 .meta { color: #555; font-size: 14px; }
 .error { color: #b00020; font-weight: 600; }
+.notice { font-weight: 600; }
 .warn { color: #8a4b00; }
 .card { list-style: none; border: 1px solid #ddd; border-radius: 8px; padding: 8px 12px; margin: 8px 0; }
 .card h4 { margin: 0; }

@@ -26,6 +26,9 @@ export type StepOutput =
   | { kind: "result"; result: FinalResult }
   | { kind: "failed"; message: string; result: FinalResult };
 
+// Shown above the result when the conversation used every Claude call it may use.
+export const LIMIT_NOTICE = "이 대화에서 쓸 수 있는 AI 호출을 모두 써서, 지금까지 알게 된 조건으로 결과를 보여 드려요.";
+
 export interface LogEntry {
   tool: string;
   input: unknown;
@@ -92,6 +95,11 @@ export async function runStep(state: AgentState, event: StepEvent, deps: StepDep
     state.status = "done";
     return { state, output: { kind: "result", result: buildResult(state, env, finish) } };
   };
+  const doneAtLimit = (): { state: AgentState; output: StepOutput } => {
+    const finished = done(null);
+    if (finished.output.kind === "result") finished.output.result.notice = LIMIT_NOTICE;
+    return finished;
+  };
   const fail = (message: string): { state: AgentState; output: StepOutput } => {
     state.status = "failed";
     return { state, output: { kind: "failed", message, result: buildResult(state, env, null) } };
@@ -115,7 +123,7 @@ export async function runStep(state: AgentState, event: StepEvent, deps: StepDep
   let blockedInRow = 0;
 
   for (;;) {
-    if (state.counts.calls >= LIMITS.calls) return done(null);
+    if (state.counts.calls >= LIMITS.calls) return doneAtLimit();
     let reply: ModelReply;
     try {
       reply = await deps.model({ system: loadSystem(), tools: TOOLS, messages });
@@ -141,7 +149,7 @@ export async function runStep(state: AgentState, event: StepEvent, deps: StepDep
     // The last call belongs to finish.
     if (state.counts.calls >= LIMITS.calls && call.name !== "finish") {
       log({ tool: call.name, input, outcome: "callLimit", usage: reply.usage });
-      return done(null);
+      return doneAtLimit();
     }
     messages.push({ role: "assistant", content: [{ type: "tool_use", id: call.id, name: call.name, input }] });
     const respond = (content: unknown, isError = false) =>
