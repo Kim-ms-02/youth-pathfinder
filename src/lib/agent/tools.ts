@@ -14,7 +14,8 @@ import { KEY_LABELS, describeAnswer, describeValue, toProfile, type AgentState }
 export interface AppPolicy extends Policy, PlannedPolicy {
   name: string;
   purposes: string[];
-  checkBeforeApply: { label: string }[];
+  // answeredBy: the item is left out once the person gave this answer (for example 구직등록 = 예).
+  checkBeforeApply: { label: string; answeredBy?: { key: string; value: unknown } }[];
   window: PolicyWindow & { currentNotice?: Period & { rule?: Rule } };
   apply: { url: string | null };
 }
@@ -31,6 +32,14 @@ export const makeEnv = (now: Now): ToolEnv => ({ now, context: { today: now.date
 const labelOf = (condition: Condition) => KEY_LABELS[profileKey(condition)] ?? profileKey(condition);
 const unique = (items: string[]) => [...new Set(items)];
 
+// Conditions to check, leaving out ones the person already answered: an answered condition can stay unknown only
+// because of another one (청년월세 keeps the person's home unknown while marriage is unknown). If nothing else is
+// left, the answered ones are what the agency has to decide, so they stay.
+function unknownToCheck(conditions: Condition[], profile: Record<string, unknown>): string[] {
+  const open = conditions.filter((condition) => profile[profileKey(condition)] === undefined);
+  return unique((open.length > 0 ? open : conditions).map(labelOf));
+}
+
 export function candidatesOf(state: AgentState): AppPolicy[] {
   return pickCandidates(POLICIES, state.purpose);
 }
@@ -44,7 +53,7 @@ export function judgeAll(state: AgentState, env: ToolEnv) {
       name: policy.name,
       status: result.status,
       unmet: unique(result.unmet.map((condition) => describeAnswer(profileKey(condition), profile as Record<string, unknown>))),
-      unknown: unique(result.unknown.map(labelOf)),
+      unknown: unknownToCheck(result.unknown, profile as Record<string, unknown>),
       exceptFor: result.exceptFor ? unique(result.exceptFor.flatMap(({ oneOf }) => oneOf ?? [])) : [],
     };
   });
@@ -240,7 +249,9 @@ export function buildResult(state: AgentState, env: ToolEnv, finish: FinishInput
     const window = judgeWindow(policy.window, env.now, meetsNotice);
     return {
       ...judged,
-      checkBeforeApply: judged.status === "notEligible" ? [] : policy.checkBeforeApply.map(({ label }) => label),
+      checkBeforeApply: judged.status === "notEligible" ? [] : policy.checkBeforeApply
+        .filter(({ answeredBy }) => !answeredBy || (profile as Record<string, unknown>)[answeredBy.key] !== answeredBy.value)
+        .map(({ label }) => label),
       window,
       applyNowUrl: canApplyNow(window) && judged.status !== "notEligible" ? policy.apply.url : null,
       explanation: explanations.get(policy.id) ?? null,

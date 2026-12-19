@@ -18,7 +18,8 @@ type Result = {
   alternatives: { id: string; insteadOf: string[]; quote: string }[]; documentGroups: { documentId: string; policyIds: string[] }[];
 };
 type Output = Question | { kind: "result"; result: Result } | { kind: "failed"; message: string; result: Result } | { kind: "listOnly" };
-type Known = { key: string; label: string; value: string; quote: string; source: "input" | "answer" };
+// text: the condition as a sentence ("본인 명의 집이 없어요", "지금 사는 집의 계약 종류: 월세").
+type Known = { key: string; label: string; value: string; text: string; quote: string; source: "input" | "answer" };
 type Detail = {
   id: string; name: string; agency: string; summary: string;
   apply: { url: string | null; methods: string[]; description: string; place: string };
@@ -198,7 +199,7 @@ function CenterHint({ places }: { places: { living: Place | null; registered: Pl
   const where = found.basedOn === "registered" ? "주소지" : "사는 곳";
   return (
     <div className="meta">
-      <p>온라인으로 신청할 수 없는 정책이에요. 가까운 청년센터에서 신청 준비를 상담받을 수 있어요.</p>
+      <p>방문이 필요한 정책이에요. 가까운 청년센터에서 신청 준비를 상담받을 수 있어요.</p>
       {found.centers.length > 0 ? (
         <ul>
           {found.centers.slice(0, 3).map((center) => (
@@ -237,7 +238,7 @@ function Preparation({ result, details, known, places }: {
     link.click();
     URL.revokeObjectURL(url);
   };
-  const summaryText = known.map(({ label, value }) => `${label}: ${value}`).join("\n");
+  const summaryText = known.map(({ text }) => text).join("\n");
   if (ordered.length === 0) return <p>신청을 준비할 정책이 없어요.</p>;
   return (
     <section>
@@ -462,7 +463,7 @@ export default function HomePage() {
               <h3>알게 된 조건</h3>
               <ul>
                 {known.map((item) => (
-                  <li key={item.key}><strong>{item.label}</strong>: {item.value}<div className="meta">{item.source === "input" ? "입력" : "답"}: “{item.quote}”</div></li>
+                  <li key={item.key}>{item.text}<div className="meta">{item.source === "input" ? "입력" : "답"}: “{item.quote}”</div></li>
                 ))}
               </ul>
               <h3>질문한 이유</h3>

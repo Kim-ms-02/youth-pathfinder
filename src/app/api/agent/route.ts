@@ -5,7 +5,7 @@ import { createModelCall } from "../../../lib/agent/claude.ts";
 import { createRateLimiter, signState, verifyState } from "../../../lib/agent/guard.ts";
 import { runStep, type StepEvent } from "../../../lib/agent/loop.ts";
 import {
-  KEY_LABELS, createState, describeValue, recordAnswer, regionIndex, validateState, type AgentState,
+  createState, knownConditions, recordAnswer, regionIndex, validateState, type AgentState,
 } from "../../../lib/agent/profile.ts";
 import { POLICIES, type AppPolicy } from "../../../lib/agent/tools.ts";
 import {
@@ -143,9 +143,7 @@ export async function POST(request: Request) {
     const { output } = await runStep(state, event, { model: createModelCall(), now });
     limiter.addCalls(state.counts.calls - callsBefore, Date.now(), address);
     const finished = output.kind !== "question";
-    const known = Object.entries(state.conditions).map(([key, { value, quote, source }]) => ({
-      key, label: KEY_LABELS[key] ?? key, value: describeValue(key, value), quote, source,
-    }));
+    const known = knownConditions(state);
     return reply({
       state, signature: signState(state, stateSecret()), output, known, snapshotDate, details: finished ? detailsOf(state) : undefined,
     });

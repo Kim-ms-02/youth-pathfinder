@@ -2139,6 +2139,7 @@
       "checkBeforeApply": [
         {
           "label": "고용24에 구직등록을 했는지",
+          "answeredBy": { "key": "jobSeekerRegistered", "value": true },
           "reason": "기관 안내에는 없고 행안부 자료에만 있는 조건",
           "quote": "세종시 거주 중인 19세~39세 미취업 청년 중 워크넷 구직 등록자",
           "sourceUrl": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2128547&bnefType=all&svcId=569000000391"
@@ -2489,6 +2490,7 @@
       "checkBeforeApply": [
         {
           "label": "신청 전에 고용24에서 구직등록을 했는지",
+          "answeredBy": { "key": "jobSeekerRegistered", "value": true },
           "reason": "신청 직전에 하면 되는 절차",
           "quote": "고용24(work24.go.kr)에 가입한 다음 '구직등록' 을 먼저 하셔야 합니다.",
           "sourceUrl": "https://www.work24.go.kr/ua/z/z/1300/selectEmssRqutIntro.do"

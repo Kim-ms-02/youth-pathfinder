@@ -386,6 +386,14 @@ export function inputKind(key: string): InputKind {
   return "chips";
 }
 
+// What the screen lists as known, and what "신청서에 쓸 내용 복사" copies: text reads like a reason sentence.
+export function knownConditions(state: AgentState) {
+  const profile = toProfile(state) as Record<string, unknown>;
+  return Object.entries(state.conditions).map(([key, { value, quote, source }]) => ({
+    key, label: KEY_LABELS[key] ?? key, value: describeValue(key, value), text: describeAnswer(key, profile), quote, source,
+  }));
+}
+
 // Why a condition is not met, in the person's own terms: "세대원 중 집이 있는 사람이 있어요",
 // or "지금 사는 집의 계약 종류: 전세". No particle after a label, because the label's last sound varies.
 export function describeAnswer(key: string, profile: Record<string, unknown>): string {

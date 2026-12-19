@@ -60,7 +60,9 @@ interface CenterPlace {
 
 export interface FoundCenters {
   centers: YouthCenter[];
-  match: "sigungu" | "sido" | null;
+  // sido: the district had no center, so the province's centers are shown. province: the place is only a province
+  // (Sejong, or no district given), so its centers are the match itself.
+  match: "sigungu" | "sido" | "province" | null;
   basedOn: "living" | "registered" | null;
 }
 
@@ -76,6 +78,6 @@ export function findCenters(
   const sameSido = centers.filter(({ sido }) => sido === place.sido);
   const sameSigungu = place.sigungu ? sameSido.filter(({ sigungu }) => sigungu === place.sigungu) : [];
   if (sameSigungu.length > 0) return { centers: sameSigungu, match: "sigungu", basedOn };
-  if (sameSido.length > 0) return { centers: sameSido, match: "sido", basedOn };
+  if (sameSido.length > 0) return { centers: sameSido, match: place.sigungu ? "sido" : "province", basedOn };
   return { centers: [], match: null, basedOn };
 }
