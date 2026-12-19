@@ -30,10 +30,41 @@
             "sourceUrl": "https://www.bokjiro.go.kr/ssis-tbu/cms/pc/customer/notice/1309500_1141.html"
           },
           {
-            "type": "homeless",
-            "scope": "household",
-            "quote": "주택 소유자(분양권, 입주권 포함)",
-            "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000150973Fw8eD6z"
+            "any": [
+              {
+                "all": [
+                  {
+                    "type": "maritalStatus",
+                    "oneOf": ["single"],
+                    "quote": "19~34세 부모와 따로 거주하는 무주택청년",
+                    "sourceUrl": "https://www.sejong.go.kr/cmm/fms/FileDown.do?atchFileId=FILE_0000445744Ayxi3&fileSn=1"
+                  },
+                  {
+                    "type": "homeless",
+                    "scope": "self",
+                    "quote": "주택 소유자(분양권, 입주권 포함)",
+                    "sourceUrl": "https://www.sejong.go.kr/cmm/fms/FileDown.do?atchFileId=FILE_0000445744Ayxi3&fileSn=1"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "type": "maritalStatus",
+                    "oneOf": ["married"],
+                    "quote": "19~34세 부모와 따로 거주하는 무주택청년",
+                    "sourceUrl": "https://www.sejong.go.kr/cmm/fms/FileDown.do?atchFileId=FILE_0000445744Ayxi3&fileSn=1"
+                  },
+                  {
+                    "type": "homeless",
+                    "scope": "self",
+                    "unclear": true,
+                    "quote": "주택 소유자(분양권, 입주권 포함)",
+                    "sourceUrl": "https://www.sejong.go.kr/cmm/fms/FileDown.do?atchFileId=FILE_0000445744Ayxi3&fileSn=1"
+                  }
+                ]
+              }
+            ]
           },
           {
             "type": "registeredAtResidence",
@@ -257,6 +288,7 @@
         "API는 보증금 5천만 원·월세 60만 원(환산 합산 70만 원) 한도를 적었다. 국토교통부는 2024-04-12부터 이 거주 요건을 폐지했고(https://www.korea.kr/news/policyNewsView.do?newsId=148928112), 2026년 세종시 공고와 국토교통부 안내에도 한도가 없다. 그래서 한도를 판정에 넣지 않았다.",
         "재산 기준(청년가구 1억 2,200만 원, 원가구 4억 7,000만 원)은 2026년 세종시 공고와 국토교통부 안내(https://www.korea.kr/news/policyNewsView.do?newsId=148961039)가 같다.",
         "나이는 만 나이가 아니라 출생연도로 본다. 1991년생은 2026년에 만 35세가 되어도 신청할 수 있었다.",
+        "무주택은 본인 집만 본다(2026-12-19 사용자 결정). 세 출처 모두 누구의 집인지 적지 않고 \"무주택 청년\"이라고만 쓴다: 세종시 「2026년도 청년월세 지원사업 안내」 PDF 1쪽 \"19~34세 부모와 따로 거주하는 무주택청년\", 국토교통부 정책브리핑(2026-03-18, https://www.korea.kr/news/policyNewsView.do?newsId=148961039) \"부모와 따로 거주하는 무주택자\", 복지로 신청 안내(2026-03-20) \"19~34세 부모님과 별도 거주 무주택 청년\". 주민등록 세대 전원 기준은 원문에 없어 뺐다. 부모님 집은 원가구 재산(4억 7,000만 원 이하)에서만 본다. 배우자 집은 묻지 않으므로 기혼자는 무주택을 모름으로 둔다.",
         "기관은 근로·사업소득의 30%를 뺀 소득평가액으로 본다. 세전 소득이 기준을 넘어도 30%를 빼면 기준 안에 들 수 있는 구간은 모름으로 판정한다. \"중위소득 50% 이상\" 조건은 반대로 30%를 빼도 50%를 넘을 때만 충족이다.",
         "30세 미만이고 이혼한 사람과 미혼부모도 원가구를 보지 않지만, 혼인 여부를 미혼/기혼으로만 물어 구분하지 못한다.",
         "기숙사·고시원 거주자의 \"거주사실 입증서류\"는 첨부 PDF 구비 서류 표에서 \"임대차계약서 없는 경우\"의 서류다. 임대차계약서를 대신할 뿐 전입신고를 면제한다는 문구는 없어, 기숙사일 때도 전입신고 조건을 그대로 두었다."

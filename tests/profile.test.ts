@@ -110,7 +110,8 @@ describe("reasons a policy does not fit read as sentences about the person's ans
   };
 
   it("says what the person answered for yes or no conditions", () => {
-    const unmet = reasons((state) => recordAnswer(state, "homeless.household", false, "", TODAY), "161300000099");
+    // 버팀목전세자금대출 looks at every household member's home.
+    const unmet = reasons((state) => recordAnswer(state, "homeless.household", false, "", TODAY), "161300000076");
     expect(unmet).toContain("세대원 중 집이 있는 사람이 있어요");
   });
 
@@ -122,7 +123,7 @@ describe("reasons a policy does not fit read as sentences about the person's ans
 
   it("explains an unmet condition that follows from another answer", () => {
     // Owning a home yourself means not every household member is homeless.
-    const unmet = reasons((state) => recordAnswer(state, "homeless.self", false, "", TODAY), "161300000099");
+    const unmet = reasons((state) => recordAnswer(state, "homeless.self", false, "", TODAY), "161300000076");
     expect(unmet).toContain("본인 명의 집이 있어요");
   });
 });
