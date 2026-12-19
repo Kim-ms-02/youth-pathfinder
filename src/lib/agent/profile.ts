@@ -1,5 +1,5 @@
 import policyList from "../../../data/policy-list.json" with { type: "json" };
-import { birthRangeFromAge, type BirthRange } from "../policy/age.ts";
+import { ageOn, birthRangeFromAge, type BirthRange } from "../policy/age.ts";
 import type { IncomeRange, Profile } from "../policy/eligibility.ts";
 import { buildRegionIndex, resolvePlace, type Place } from "../policy/policyList.ts";
 import { LIMITS } from "./guard.ts";
@@ -424,16 +424,17 @@ export function inputKind(key: string): InputKind {
 }
 
 // What the screen lists as known, and what "신청서에 쓸 내용 복사" copies: text reads like a reason sentence.
-export function knownConditions(state: AgentState) {
+// `today` turns birthday ranges into ages for the screen.
+export function knownConditions(state: AgentState, today?: string) {
   const profile = toProfile(state) as Record<string, unknown>;
   return Object.entries(state.conditions).map(([key, { value, quote, source }]) => ({
-    key, label: KEY_LABELS[key] ?? key, value: describeValue(key, value), text: describeAnswer(key, profile), quote, source,
+    key, label: KEY_LABELS[key] ?? key, value: describeValue(key, value, today), text: describeAnswer(key, profile, today), quote, source,
   }));
 }
 
 // Why a condition is not met, in the person's own terms: "세대원 중 집이 있는 사람이 있어요",
 // or "지금 사는 집의 계약 종류: 전세". No particle after a label, because the label's last sound varies.
-export function describeAnswer(key: string, profile: Record<string, unknown>): string {
+export function describeAnswer(key: string, profile: Record<string, unknown>, today?: string): string {
   let shown = key;
   // Owning a home yourself also fails "every household member is homeless", so say which answer did it.
   if (key.startsWith("homeless.")) {
@@ -445,13 +446,18 @@ export function describeAnswer(key: string, profile: Record<string, unknown>): s
   const label = KEY_LABELS[shown] ?? shown;
   // Decided by another answer (for example a couple's income when the person is single).
   if (value === undefined) return `${label} 조건에 맞지 않아요`;
-  const described = describeValue(shown, value);
-  return shown === "birth" && !described.endsWith("출생") ? `${label}: ${described} 출생` : `${label}: ${described}`;
+  const described = describeValue(shown, value, today);
+  return shown === "birth" && !today && !described.endsWith("출생") ? `${label}: ${described} 출생` : `${label}: ${described}`;
 }
 
-export function describeValue(key: string, value: unknown): string {
+export function describeValue(key: string, value: unknown, today?: string): string {
   if (key === "birth") {
     const { earliest, latest } = value as BirthRange;
+    if (today) {
+      const youngest = ageOn(latest, today);
+      const oldest = ageOn(earliest, today);
+      return youngest === oldest ? `만 ${youngest}세` : `만 ${youngest}~${oldest}세`;
+    }
     return earliest === latest ? earliest : `${earliest}~${latest} 사이 출생`;
   }
   if (key === "registeredRegion" || key === "livingRegion") {

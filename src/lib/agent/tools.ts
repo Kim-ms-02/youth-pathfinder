@@ -63,7 +63,7 @@ export function judgeAll(state: AgentState, env: ToolEnv) {
       id: policy.id,
       name: policy.name,
       status: result.status,
-      unmet: unique(result.unmet.map((condition) => UNMET_REASONS[profileKey(condition)] ?? describeAnswer(profileKey(condition), profile as Record<string, unknown>))),
+      unmet: unique(result.unmet.map((condition) => UNMET_REASONS[profileKey(condition)] ?? describeAnswer(profileKey(condition), profile as Record<string, unknown>, env.now.date))),
       unknown: unknownToCheck(result.unknown, profile as Record<string, unknown>),
       exceptFor: result.exceptFor ? unique(result.exceptFor.flatMap(({ oneOf }) => oneOf ?? [])) : [],
     };

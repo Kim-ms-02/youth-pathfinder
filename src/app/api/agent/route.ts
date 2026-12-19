@@ -143,7 +143,7 @@ export async function POST(request: Request) {
     const { output } = await runStep(state, event, { model: createModelCall(), now });
     limiter.addCalls(state.counts.calls - callsBefore, Date.now(), address);
     const finished = output.kind !== "question";
-    const known = knownConditions(state);
+    const known = knownConditions(state, now.date);
     return reply({
       state, signature: signState(state, stateSecret()), output, known, snapshotDate, details: finished ? detailsOf(state) : undefined,
     });
