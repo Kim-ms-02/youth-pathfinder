@@ -481,10 +481,10 @@ export function FindApp({ initialPurpose }: { initialPurpose: PurposeKey }) {
         {question && (
           <div style={{ flex: "0 1 320px", minWidth: 220 }}>
             <div className="row-between" style={{ fontSize: 14, fontWeight: 700, marginBottom: 6 }}>
-              <span>질문 {asked} / 7</span><span className="meta">지금 후보 {question.remaining}개</span>
+              <span>질문 {asked} / 10</span><span className="meta">지금 후보 {question.remaining}개</span>
             </div>
-            <div className="progress" role="progressbar" aria-label="질문 진행" aria-valuemin={0} aria-valuemax={7} aria-valuenow={asked}>
-              <span style={{ width: `${Math.min(100, (asked / 7) * 100)}%` }} />
+            <div className="progress" role="progressbar" aria-label="질문 진행" aria-valuemin={0} aria-valuemax={10} aria-valuenow={asked}>
+              <span style={{ width: `${Math.min(100, (asked / 10) * 100)}%` }} />
             </div>
           </div>
         )}

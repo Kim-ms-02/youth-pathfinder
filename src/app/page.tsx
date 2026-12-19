@@ -22,7 +22,7 @@ const CARD_LOOK: Record<string, { mark: string; tint: string; ink: string; desc:
 };
 const STEPS = [
   { title: "상황을 적어요", body: "나이, 사는 곳, 하고 싶은 것을 말하듯 편하게 적어 주세요. 고를 수 있는 칸도 있어요." },
-  { title: "모자란 것만 물어요", body: "결과를 가르는 조건만 최대 7개까지 물어요. 모르면 \"모르겠어요\"를 눌러도 돼요." },
+  { title: "모자란 것만 물어요", body: "결과를 가르는 조건만 최대 10개까지 물어요. 모르면 \"모르겠어요\"를 눌러도 돼요." },
   { title: "신청 준비까지 정리해요", body: "신청 링크, 준비 서류, 신청서에 쓸 내용, 마감일 알림 파일(.ics)을 드려요." },
 ];
 
@@ -52,7 +52,7 @@ export default function HomePage() {
             <p className="meta" style={{ margin: 0 }}>예시 대화</p>
             <p className="bubble-user" style={{ margin: 0 }}>세종에서 월세 사는 26살 취준생이에요. 주소도 세종이에요.</p>
             <div className="bubble-agent">
-              <p className="meta" style={{ margin: "0 0 4px" }}>질문 2 / 7</p>
+              <p className="meta" style={{ margin: "0 0 4px" }}>질문 2 / 10</p>
               <p style={{ margin: 0, fontSize: 17, fontWeight: 700 }}>본인 명의로 된 집이 있나요?</p>
             </div>
             <div className="chips">

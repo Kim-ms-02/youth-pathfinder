@@ -28,7 +28,8 @@ export type AskBlockReason =
   | "forbidden"
   | "questionLimit";
 
-export const LIMITS = { questions: 7, calls: 15 } as const;
+// Questions raised from 7 to 10 after the haiku rehearsal (2026-12-19). Ten questions need 12 calls, leaving 3.
+export const LIMITS = { questions: 10, calls: 15 } as const;
 
 export interface AskContext {
   known: KnownConditions;

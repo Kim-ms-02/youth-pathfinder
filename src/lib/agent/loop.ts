@@ -53,7 +53,7 @@ const escapeText = (text: string) => text.replace(/[<>]/g, (char) => (char === "
 
 function finishReason(state: AgentState, env: ToolEnv, forced: boolean): string | null {
   if (forced) return "사용자가 지금 결과를 보겠다고 했다. finish를 호출하라.";
-  if (state.counts.questions >= LIMITS.questions) return "질문 7개를 다 썼다. finish를 호출하라.";
+  if (state.counts.questions >= LIMITS.questions) return `질문 ${LIMITS.questions}개를 다 썼다. finish를 호출하라.`;
   if (state.counts.calls >= LIMITS.calls - 1) return "호출이 1번 남았다. finish를 호출하라.";
   if (remainingOf(state, env) === 0) return "남은 후보가 없다. finish를 호출하라.";
   if (rankFor(state, env).length === 0) return "결과를 바꿀 질문이 없다. finish를 호출하라.";
