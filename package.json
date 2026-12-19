@@ -16,7 +16,8 @@
     "fetch-policy-list": "node --env-file=.env.local scripts/fetchPolicyList.ts",
     "fetch-centers": "node --env-file=.env.local scripts/fetchYouthCenters.ts",
     "sim": "node --env-file=.env.local scripts/simUser.ts",
-    "check-links": "node scripts/checkLinks.ts"
+    "check-links": "node scripts/checkLinks.ts",
+    "evaluate": "node --env-file=.env.local scripts/evaluate.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.22.0",
