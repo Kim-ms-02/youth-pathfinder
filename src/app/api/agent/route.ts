@@ -48,6 +48,8 @@ function detailsOf(state: AgentState) {
       summary: raw["summary"],
       apply: raw["apply"],
       window: policy.window,
+      // A policy checked again after the snapshot carries its own date.
+      snapshotDate: typeof raw["snapshotDate"] === "string" ? raw["snapshotDate"] : policyFile.snapshotDate,
       sourceUrl: sources.find(({ type }) => type === "notice")?.url ?? sources[0]?.url ?? null,
       documents: policy.documents.map((id) => documents.get(id)).filter(Boolean),
     };

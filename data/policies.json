@@ -2237,6 +2237,7 @@
       "id": "569000000346",
       "name": "세종시 청년 행정인턴",
       "agency": "세종특별자치시",
+      "snapshotDate": "2026-12-19",
       "summary": "시정에 대한 이해도를 제고하고 행정업무 체험기회 제공을 통해 청년의 취업역량 강화",
       "purposes": [
         "job"
@@ -2314,30 +2315,25 @@
       ],
       "window": {
         "kind": "fixed",
-        "start": "2026-06-15",
-        "end": "2026-06-21",
-        "lastPeriod": null,
-        "nextExpected": {
-          "text": "2026년 12월 말 (작년 겨울 모집은 12월 29일에 시작)",
-          "estimated": true,
-          "quote": "2025. 12. 29.(월) ~ 2026. 1. 4.(일)",
-          "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000145631Ht9hC3q&mno=sub02_01"
+        "start": "2026-12-21",
+        "startTime": "09:00",
+        "end": "2026-12-27",
+        "lastPeriod": {
+          "start": "2026-06-15",
+          "end": "2026-06-21"
         },
-        "quote": "2026. 6. 15.(월) ~ 2026. 6. 21.(일)",
-        "sourceUrl": "https://www.sejong.go.kr/bbs/R0071/view.do?nttId=B000000155492Et9lO7u&mno=sub02_01"
+        "nextExpected": null,
+        "quote": "접수기간이 아닙니다. 기간 : 2026-12-21 09:00 ~ 2026-12-27 23:59",
+        "sourceUrl": "https://www.sejong.go.kr/prog/petition/citizen/sub04_0301/allList.do"
       },
       "apply": {
-        "url": "https://www.sejong.go.kr/bbs/R0071/list.do",
+        "url": "https://www.sejong.go.kr/prog/petition/citizen/sub04_0301/allList.do",
         "methods": [
           "online"
         ],
-        "description": "세종시 누리집의 시민참여 → 신청접수에서 신청. 공고는 공지사항에 올라옴",
+        "description": "세종시 누리집의 민원·소통·참여 → 시민참여 → 신청접수에서 신청. 일반선발과 우선선발(가군·나군)이 따로 올라옴",
         "place": "세종시 누리집",
-        "linkCheck": {
-          "result": "직접 확인함",
-          "checkedAt": "2026-12-19",
-          "checkedBy": "별도 Claude 세션(브라우저)"
-        }
+        "linkCheck": null
       },
       "documents": [
         "resident-register-abstract",
@@ -2369,7 +2365,7 @@
         "서류는 뽑힌 뒤 등록할 때 낸다. 공고일 이후 발급분만 받는다.",
         "세종 소재 대학 재학생은 주소지와 나이 조건이 따로 없다. 휴학생도 되는지는 공고에 없어 재학생만 넣었다.",
         "우선선발(수급자, 차상위, 국가유공자 자녀, 자립준비청년, 시정활동 참여자)은 자격이 아니라 뽑는 순서라서 판정에 넣지 않았다.",
-        "2027년 겨울 모집 공고는 2026-12-17까지 세종시 공지사항에 없었다."
+        "2027년 동계 모집 3건(일반선발, 우선선발 가군·나군)이 2026-12-19 세종시 신청접수 목록에 올라옴. 신청 기간은 신청 페이지의 안내(2026-12-21 09:00 ~ 12-27 23:59)로 넣었다. 공고문 본문은 신청 기간 전이라 열리지 않아, 나이·기준일·제외 대상은 2026년 하계 공고 기준 그대로다."
       ],
       "reviewed": true,
       "api": {

@@ -25,6 +25,7 @@ type Known = { key: string; label: string; value: string; text: string; quote: s
 type Detail = {
   id: string; name: string; agency: string; summary: string;
   apply: { url: string | null; methods: string[]; description: string; place: string; altLinks?: { label: string; url: string }[] };
+  snapshotDate?: string;
   window: PolicyWindow & { currentNotice?: Period & { title?: string } };
   sourceUrl: string | null;
   documents: { id: string; name: string; issuer: string; url: string | null; online: boolean }[];
@@ -176,7 +177,7 @@ function PolicyCard({ outcome, detail, snapshotDate }: { outcome: Outcome; detai
         <h3>{outcome.name}</h3>
         {detail && <p className="meta" style={{ margin: "2px 0 0" }}>{detail.agency}</p>}
       </div>
-      <p className="meta" style={{ margin: 0 }}>{detail && deadlineText(detail) ? `${deadlineText(detail)} · ` : ""}{snapshotDate} 기준</p>
+      <p className="meta" style={{ margin: 0 }}>{detail && deadlineText(detail) ? `${deadlineText(detail)} · ` : ""}{detail?.snapshotDate ?? snapshotDate} 기준</p>
       {outcome.explanation && <p style={{ margin: 0 }}>{outcome.explanation}</p>}
       {outcome.status === "check" && outcome.unknown.length > 0 && <p className="card-soft tone-check" style={{ margin: 0 }}><b>확인할 조건</b> · {outcome.unknown.join(", ")}</p>}
       {outcome.status === "notEligible" && outcome.unmet.length > 0 && <p className="card-soft tone-notEligible" style={{ margin: 0 }}><b>맞지 않는 조건</b> · {outcome.unmet.join(" · ")}</p>}
