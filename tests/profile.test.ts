@@ -209,3 +209,37 @@ describe("yes or no questions: question text, chips and the stored value agree",
     expect(judge("household")).toBe("unknown");
   });
 });
+
+// 주거안정 월세대출 and 버팀목 count "세대주 예정자" (head within a month of the loan) as household heads, so a plain
+// "not the head" answer cannot rule them out: it stays to check, with the planned case named.
+describe("household head, including people about to become one", () => {
+  const env = makeEnv({ date: "2026-12-19", time: "12:00" });
+  const PLANNED = "대출 실행 1개월 안에 세대주가 될 예정인지";
+  const judged = (head: boolean) => {
+    const state = createState("housing", "도와주세요");
+    recordAnswer(state, "householdHead", head, head ? "예, 세대주예요" : "아니요, 세대주가 아니에요", TODAY);
+    return judgeAll(state, env);
+  };
+
+  it("keeps both loans open, with the planned case to check, when the person is not the head yet", () => {
+    for (const id of ["999000000025", "161300000076"]) {
+      const policy = judged(false).find((candidate) => candidate.id === id);
+      expect(policy?.status).not.toBe("notEligible");
+      expect(policy?.unmet).toEqual([]);
+      expect(policy?.unknown).toContain(PLANNED);
+    }
+  });
+
+  it("does not ask about the planned case once the person is the head", () => {
+    for (const id of ["999000000025", "161300000076"]) {
+      expect(judged(true).find((candidate) => candidate.id === id)?.unknown).not.toContain(PLANNED);
+    }
+  });
+
+  it("still rules out a plain household-head condition without the planned case", () => {
+    const plain: Condition = { type: "householdHead", value: true };
+    expect(judgeCondition(plain, { householdHead: false }, CONTEXT)).toBe("unmet");
+    expect(judgeCondition({ ...plain, orPlanned: true }, { householdHead: false }, CONTEXT)).toBe("unknown");
+    expect(judgeCondition({ ...plain, orPlanned: true }, { householdHead: true }, CONTEXT)).toBe("met");
+  });
+});
