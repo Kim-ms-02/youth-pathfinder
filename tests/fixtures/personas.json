@@ -579,7 +579,7 @@
         "age": 34,
         "registeredRegion": {
           "sido": "서울특별시",
-          "sigungu": "마포구"
+          "sigungu": null
         },
         "livingRegion": {
           "sido": "세종특별자치시",
@@ -2009,7 +2009,7 @@
         },
         "livingRegion": {
           "sido": "대전광역시",
-          "sigungu": "유성구"
+          "sigungu": null
         },
         "studentStatus": "expectedGraduate",
         "jobStatus": null,
@@ -2260,7 +2260,7 @@
         "age": 21,
         "registeredRegion": {
           "sido": "대전광역시",
-          "sigungu": "유성구"
+          "sigungu": null
         },
         "livingRegion": {
           "sido": "세종특별자치시",
@@ -2708,7 +2708,7 @@
         "age": 22,
         "registeredRegion": {
           "sido": "서울특별시",
-          "sigungu": "마포구"
+          "sigungu": null
         },
         "livingRegion": {
           "sido": "세종특별자치시",
@@ -3498,11 +3498,11 @@
         "age": 37,
         "registeredRegion": {
           "sido": "서울특별시",
-          "sigungu": "마포구"
+          "sigungu": null
         },
         "livingRegion": {
           "sido": "서울특별시",
-          "sigungu": "마포구"
+          "sigungu": null
         },
         "studentStatus": null,
         "jobStatus": "over30Hours",
