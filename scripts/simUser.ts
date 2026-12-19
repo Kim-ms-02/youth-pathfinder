@@ -1,14 +1,17 @@
 // Runs one made-up person through the agent from start to finish, answering from their hidden answers.
 // Usage: node --env-file=.env.local scripts/simUser.ts H01
+// scripts/evaluate.ts runs every person through runPersona.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { ageOn, type BirthRange } from "../src/lib/policy/age.ts";
 import type { IncomeRange } from "../src/lib/policy/eligibility.ts";
 import { createModelCall, DEFAULT_MODEL } from "../src/lib/agent/claude.ts";
-import { runStep, type LogEntry, type StepEvent, type StepOutput } from "../src/lib/agent/loop.ts";
-import { createState, rangeLabel, type Chip, type Purpose } from "../src/lib/agent/profile.ts";
+import { runStep, type LogEntry, type ModelCall, type StepEvent, type StepOutput } from "../src/lib/agent/loop.ts";
+import { createState, rangeLabel, type AgentState, type Chip, type Purpose } from "../src/lib/agent/profile.ts";
+import type { ExpectedExtraction } from "../src/lib/score.ts";
 
-interface Persona {
+export interface Persona {
   id: string;
+  expectedExtraction: ExpectedExtraction;
   purpose: Purpose;
   input: string;
   hiddenAnswers: Record<string, unknown>;
@@ -63,6 +66,39 @@ function answer(persona: Persona, output: Extract<StepOutput, { kind: "question"
   };
 }
 
+export interface PersonaRun {
+  output: Exclude<StepOutput, { kind: "question" }>;
+  state: AgentState;
+  seconds: number;
+  /** For each question, the conditions already known when it was asked. */
+  asks: { key: string; known: string[] }[];
+  notes: string[];
+  log: (LogEntry & { step: number })[];
+}
+
+export async function runPersona(persona: Persona, today: string, modelCall: ModelCall, print = false): Promise<PersonaRun> {
+  const now = { date: today, time: "12:00" };
+  const state = createState(persona.purpose, persona.input);
+  const log: (LogEntry & { step: number })[] = [];
+  const notes: string[] = [];
+  const asks: { key: string; known: string[] }[] = [];
+  const started = performance.now();
+  let event: StepEvent = { kind: "start" };
+  let output: StepOutput;
+  for (let step = 1; ; step += 1) {
+    ({ output } = await runStep(state, event, { model: modelCall, now, log: (entry) => log.push({ ...entry, step }) }));
+    if (output.kind !== "question") break;
+    asks.push({ key: output.key, known: Object.keys(state.conditions) });
+    const reply = answer(persona, output, today);
+    if (reply.note) notes.push(`${output.key}: ${reply.note}`);
+    const said = reply.event.kind === "answer" ? reply.event.label : "모르겠어요";
+    if (print) console.log(`질문 ${state.counts.questions}: ${output.text} [${output.key}] → ${said} (후보 ${output.remaining}개)`);
+    event = reply.event;
+  }
+  return { output, state, seconds: (performance.now() - started) / 1000, asks, notes, log };
+}
+
+if (import.meta.main) {
 const id = process.argv[2];
 const fixture = JSON.parse(readFileSync("tests/fixtures/personas.json", "utf8")) as { today: string; personas: Persona[] };
 const persona = fixture.personas.find((candidate) => candidate.id === id);
@@ -71,24 +107,7 @@ if (!persona) {
   process.exit(1);
 }
 const model = process.env.AGENT_MODEL || DEFAULT_MODEL;
-const now = { date: fixture.today, time: "12:00" };
-const state = createState(persona.purpose, persona.input);
-const modelCall = createModelCall(model);
-const log: (LogEntry & { step: number })[] = [];
-const notes: string[] = [];
-const started = performance.now();
-let event: StepEvent = { kind: "start" };
-let output: StepOutput;
-for (let step = 1; ; step += 1) {
-  ({ output } = await runStep(state, event, { model: modelCall, now, log: (entry) => log.push({ ...entry, step }) }));
-  if (output.kind !== "question") break;
-  const reply = answer(persona, output, fixture.today);
-  if (reply.note) notes.push(`${output.key}: ${reply.note}`);
-  const said = reply.event.kind === "answer" ? reply.event.label : "모르겠어요";
-  console.log(`질문 ${state.counts.questions}: ${output.text} [${output.key}] → ${said} (후보 ${output.remaining}개)`);
-  event = reply.event;
-}
-const seconds = (performance.now() - started) / 1000;
+const { output, state, seconds, notes, log } = await runPersona(persona, fixture.today, createModelCall(model), true);
 
 const labels: Record<string, string> = { likely: "받을 가능성 높음", check: "확인 필요", notEligible: "해당 없음" };
 const rows = output.result.policies.map((policy) => {
@@ -121,3 +140,4 @@ console.log(
 );
 console.log(`막힌 질문 ${JSON.stringify(counts.blocked)} · 코드가 대신 고른 질문 ${counts.codeChosenQuestions} · 버린 조건 ${counts.droppedConditions} · 바꾼 분류 ${counts.changedClassifications}${notes.length ? ` · ${notes.join("; ")}` : ""}`);
 console.log(`기록: ${file}`);
+}
