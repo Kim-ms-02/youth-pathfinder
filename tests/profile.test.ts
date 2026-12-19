@@ -243,3 +243,32 @@ describe("household head, including people about to become one", () => {
     expect(judgeCondition({ ...plain, orPlanned: true }, { householdHead: true }, CONTEXT)).toBe("met");
   });
 });
+
+// A registered address in another 시·도 than the home means the person has not registered at the home.
+describe("move-in registration read from the two places", () => {
+  const env = makeEnv({ date: "2026-12-19", time: "12:00" });
+  const MOVE_IN = "지금 사는 집으로 전입신고를 해야 신청할 수 있어요";
+  const withPlaces = (registered: string, living: string) => {
+    const state = createState("housing", "도와주세요");
+    recordAnswer(state, "registeredRegion", { sido: registered, sigungu: null }, registered, TODAY);
+    recordAnswer(state, "livingRegion", { sido: living, sigungu: null }, living, TODAY);
+    return state;
+  };
+
+  it("counts as not registered at the home when the 시·도 differ", () => {
+    expect(toProfile(withPlaces("충청남도", "세종특별자치시")).registeredAtResidence).toBe(false);
+    expect(toProfile(withPlaces("세종특별자치시", "세종특별자치시")).registeredAtResidence).toBeUndefined();
+  });
+
+  it("keeps what the person answered", () => {
+    const state = withPlaces("충청남도", "세종특별자치시");
+    recordAnswer(state, "registeredAtResidence", true, "예, 전입신고를 했어요", TODAY);
+    expect(toProfile(state).registeredAtResidence).toBe(true);
+  });
+
+  it("gives the youth monthly rent reason and leaves the move-in out of what to check", () => {
+    const rent = judgeAll(withPlaces("충청남도", "세종특별자치시"), env).find(({ id }) => id === "161300000099");
+    expect(rent?.unmet).toContain(MOVE_IN);
+    expect(rent?.unknown ?? []).not.toContain(KEY_LABELS["registeredAtResidence"]);
+  });
+});
