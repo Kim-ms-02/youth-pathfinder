@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import centerFile from "../../../data/youth-centers.json";
 import { buildIcs, deadlineEvents } from "../../lib/plan/ics.ts";
 import { findCenters, type YouthCenter } from "../../lib/plan/plan.ts";
@@ -67,6 +67,7 @@ function AnswerBox({ question, regions, onAnswer, onUnknown, onText, onFinish, b
   const [picked, setPicked] = useState<Set<string>>(new Set());
   const [freeText, setFreeText] = useState("");
   const [size, setSize] = useState<number | null>(null);
+  const idBase = useId();
   const benefits = question.input === "multi" ? [...new Set(question.chips.flatMap(({ value }) => Object.keys(value as object)))] : [];
   // Household income chips carry {size, monthly}: ask the household size first, then only that size's ranges.
   const household = question.input === "chips" && question.chips.length > 0 && question.chips.every(({ value }) => isHouseholdIncome(value));
@@ -127,9 +128,9 @@ function AnswerBox({ question, regions, onAnswer, onUnknown, onText, onFinish, b
             {benefits.map((name) => {
               const label = question.chips.find(({ value }) => Object.entries(value as Record<string, boolean>).filter(([, on]) => on).map(([key]) => key).join() === name)?.label ?? name;
               return (
-                <label key={name} className="choice check-choice">
-                  <input type="checkbox" checked={picked.has(name)} onChange={() => setPicked((previous) => { const next = new Set(previous); if (next.has(name)) next.delete(name); else next.add(name); return next; })} />
-                  {label}
+                <label key={name} className="choice check-choice" htmlFor={`${idBase}-${name}`}>
+                  <input id={`${idBase}-${name}`} type="checkbox" checked={picked.has(name)} onChange={() => setPicked((previous) => { const next = new Set(previous); if (next.has(name)) next.delete(name); else next.add(name); return next; })} />
+                  <span>{label}</span>
                 </label>
               );
             })}
