@@ -8,7 +8,7 @@ import {
   type Policy, type PolicyStatus, type Rule,
 } from "../policy/eligibility.ts";
 import { canApplyNow, judgeWindow, type Now, type Period, type PolicyWindow, type WindowStatus } from "../policy/window.ts";
-import { checkQuestion, type KnownConditions } from "./guard.ts";
+import { LIMITS, checkQuestion, type KnownConditions } from "./guard.ts";
 import { KEY_LABELS, describeAnswer, describeValue, toProfile, type AgentState } from "./profile.ts";
 
 export interface AppPolicy extends Policy, PlannedPolicy {
@@ -98,8 +98,8 @@ export function snapshot(state: AgentState, env: ToolEnv, mustFinish: string | n
       remainingAfterAnswer: { least: Math.min(...outcomes.map(({ remaining }) => remaining)), most: Math.max(...outcomes.map(({ remaining }) => remaining)) },
     })),
     remainingCandidates: remainingOf(state, env),
-    questionsLeft: 7 - state.counts.questions,
-    callsLeft: 15 - state.counts.calls,
+    questionsLeft: LIMITS.questions - state.counts.questions,
+    callsLeft: LIMITS.calls - state.counts.calls,
     mustFinish,
   };
 }
