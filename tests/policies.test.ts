@@ -49,7 +49,7 @@ describe("data/policies.json", () => {
     const statusOn = (date: string) =>
       Object.fromEntries(policies.map(({ id, window }) => [id, judgeWindow(window as unknown as PolicyWindow, { date, time: "12:00" }, true)]));
     const today = statusOn("2026-12-18");
-    expect(ids.filter((id) => today[id] === "closed")).toEqual(["161300000099", "569000000390", "569000000346", "134200000046"]);
+    expect(ids.filter((id) => today[id] === "closed")).toEqual(["161300000099", "569000000390", "134200000046"]);
     expect(today["999000000021"]).toBe("byNotice");
     expect(statusOn("2026-12-22")["999000000021"]).toBe("open");
   });
@@ -64,5 +64,26 @@ describe("버팀목 apply links", () => {
     expect(apply.altLinks).toEqual([
       expect.objectContaining({ label: "만 19~34세는 청년전용 버팀목", url: "https://nhuf.molit.go.kr/FP/FP05/FP0502/FP05020301.jsp" }),
     ]);
+  });
+});
+
+// 2027년 동계 청년 행정인턴: 세종시 신청접수 page, 2026-12-21 09:00 ~ 2026-12-27 23:59 (checked 2026-12-19).
+describe("세종시 청년 행정인턴, winter 2027", () => {
+  const intern = policies.find(({ id }) => id === "569000000346")! as unknown as {
+    window: PolicyWindow; apply: { url: string }; snapshotDate?: string;
+  };
+  const statusAt = (date: string, time: string) => judgeWindow(intern.window, { date, time }, true);
+
+  it("takes applications from 2026-12-21 09:00 to 2026-12-27 23:59", () => {
+    expect(statusAt("2026-12-19", "12:00")).toBe("upcoming");
+    expect(statusAt("2026-12-21", "08:59")).toBe("upcoming");
+    expect(statusAt("2026-12-21", "09:00")).toBe("open");
+    expect(statusAt("2026-12-27", "23:59")).toBe("open");
+    expect(statusAt("2026-12-28", "00:00")).toBe("closed");
+  });
+
+  it("links to the application list and shows its own data date", () => {
+    expect(intern.apply.url).toBe("https://www.sejong.go.kr/prog/petition/citizen/sub04_0301/allList.do");
+    expect(intern.snapshotDate).toBe("2026-12-19");
   });
 });
