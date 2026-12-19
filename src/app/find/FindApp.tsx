@@ -544,7 +544,7 @@ export function FindApp({ initialPurpose }: { initialPurpose: PurposeKey }) {
             <section className="card" style={{ display: "flex", flexDirection: "column", gap: 12 }}>
               <div>
                 <h2 style={{ margin: 0, fontSize: 22, fontWeight: 900 }}>다른 지역·기관 정책 목록</h2>
-                <p className="meta" style={{ margin: "4px 0 0" }}>자격은 원문에서 확인하세요. 행안부 공공서비스 정보 기준이에요.</p>
+                <p className="meta" style={{ margin: "4px 0 0" }}>자격은 원문에서 확인하세요. 행안부·온통청년 자료 기준이에요.</p>
               </div>
               <PolicyListView list={list} />
             </section>
