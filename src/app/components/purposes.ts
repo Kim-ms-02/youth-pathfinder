@@ -6,3 +6,13 @@ export const PURPOSES = [
 export type PurposeKey = (typeof PURPOSES)[number][0];
 export const purposeLabel = (key: string) => PURPOSES.find(([value]) => value === key)?.[1] ?? key;
 export const isPurposeKey = (value: unknown): value is PurposeKey => PURPOSES.some(([key]) => key === value);
+
+// /find?purpose=job picks job in advance; plain /find picks nothing so the person has to choose.
+export const initialPurposeFrom = (param: unknown): PurposeKey | null => (isPurposeKey(param) ? param : null);
+
+export const canStart = ({ busy, input, purpose }: { busy: boolean; input: string; purpose: string | null }) =>
+  !busy && input.trim() !== "" && purpose !== null;
+
+// Titles after start follow what the server is working on, not the buttons on the first screen.
+// Without state (list-only purposes) the purpose sent with the request is the one in use.
+export const screenPurpose = (state: { purpose: string } | null, sent: string) => state?.purpose ?? sent;

@@ -5,7 +5,7 @@ import centerFile from "../../../data/youth-centers.json";
 import { buildIcs, deadlineEvents } from "../../lib/plan/ics.ts";
 import { findCenters, type YouthCenter } from "../../lib/plan/plan.ts";
 import type { Period, PolicyWindow } from "../../lib/policy/window.ts";
-import { PURPOSES, purposeLabel, type PurposeKey } from "../components/purposes.ts";
+import { canStart, PURPOSES, purposeLabel, screenPurpose, type PurposeKey } from "../components/purposes.ts";
 import { call, PolicyListView, RegionPicker, type Place, type PolicyList } from "../components/shared.tsx";
 
 type Chip = { value: unknown; label: string };
@@ -31,7 +31,7 @@ type Detail = {
   documents: { id: string; name: string; issuer: string; url: string | null; online: boolean }[];
 };
 // The browser keeps the conversation and sends it back each step. The server checks it again.
-type AgentState = { status: string; counts: { questions: number; calls: number }; questions: { key: string; text: string; reason: string; answer: string | null; remainingBefore: number; remainingAfter: number | null }[] };
+type AgentState = { purpose: string; status: string; counts: { questions: number; calls: number }; questions: { key: string; text: string; reason: string; answer: string | null; remainingBefore: number; remainingAfter: number | null }[] };
 
 const STUDENT = [["highSchool", "고등학생"], ["enrolled", "대학 재학"], ["onLeave", "대학 휴학"], ["expectedGraduate", "대학 졸업예정"], ["graduated", "졸업"], ["none", "학생 아님"]] as const;
 const JOB = [["unemployed", "일하지 않음"], ["under30Hours", "주 30시간 미만"], ["over30Hours", "주 30시간 이상"], ["selfEmployed", "사업자·프리랜서"]] as const;
@@ -330,10 +330,13 @@ function placesOf(state: AgentState | null, picked: { living: Place | null; regi
   };
 }
 
-export function FindApp({ initialPurpose }: { initialPurpose: PurposeKey }) {
+export function FindApp({ initialPurpose }: { initialPurpose: PurposeKey | null }) {
   const [regions, setRegions] = useState<Record<string, string[]>>({});
   const [snapshotDate, setSnapshotDate] = useState("");
-  const [purpose, setPurpose] = useState<string>(initialPurpose);
+  // Nothing is picked on plain /find; the person chooses before starting.
+  const [purpose, setPurpose] = useState<string | null>(initialPurpose);
+  // The purpose sent with "찾기 시작". Clicks after that do not change what the server works on.
+  const [sentPurpose, setSentPurpose] = useState("");
   const [input, setInput] = useState("");
   // The text as sent, shown as the person's message while the conversation goes on.
   const [sentText, setSentText] = useState("");
@@ -358,16 +361,16 @@ export function FindApp({ initialPurpose }: { initialPurpose: PurposeKey }) {
     call({ action: "regions" }).then((data) => { setRegions(data.regions); setSnapshotDate(data.snapshotDate); }).catch(() => {});
   }, []);
 
-  const loadList = async (from: { registered: Place | null; living: Place | null }) => {
+  const loadList = async (listPurpose: string, from: { registered: Place | null; living: Place | null }) => {
     try {
-      const data = await call({ action: "list", purpose, registeredRegion: from.registered, livingRegion: from.living });
+      const data = await call({ action: "list", purpose: listPurpose, registeredRegion: from.registered, livingRegion: from.living });
       setList(data.list);
     } catch {
       setList(null);
     }
   };
 
-  const apply = async (body: unknown) => {
+  const apply = async (body: { action: string; purpose?: string } & Record<string, unknown>) => {
     setBusy(true);
     setError(null);
     try {
@@ -375,7 +378,7 @@ export function FindApp({ initialPurpose }: { initialPurpose: PurposeKey }) {
       if (data.output.kind === "listOnly") {
         setOutput(data.output);
         // Without Claude, a place named in the text counts as where the person lives, unless they chose one.
-        await loadList({ registered, living: living ?? data.placeInText ?? null });
+        await loadList(body.purpose ?? sentPurpose, { registered, living: living ?? data.placeInText ?? null });
         return;
       }
       setState(data.state);
@@ -385,7 +388,7 @@ export function FindApp({ initialPurpose }: { initialPurpose: PurposeKey }) {
       if (data.details) {
         setDetails(data.details);
         const conditions = data.state.conditions as Record<string, { value: Place }>;
-        await loadList({ registered: conditions["registeredRegion"]?.value ?? registered, living: conditions["livingRegion"]?.value ?? living });
+        await loadList(data.state.purpose, { registered: conditions["registeredRegion"]?.value ?? registered, living: conditions["livingRegion"]?.value ?? living });
       }
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "요청을 처리하지 못했어요.");
@@ -395,6 +398,7 @@ export function FindApp({ initialPurpose }: { initialPurpose: PurposeKey }) {
   };
 
   const start = () => {
+    if (!purpose) return;
     const chips: { key: string; value: unknown; label: string }[] = [];
     if (age) chips.push({ key: "age", value: Number(age), label: `만 ${age}세` });
     if (student) chips.push({ key: "studentStatus", value: student, label: STUDENT.find(([value]) => value === student)![1] });
@@ -402,6 +406,7 @@ export function FindApp({ initialPurpose }: { initialPurpose: PurposeKey }) {
     if (registered) chips.push({ key: "registeredRegion", value: registered, label: `주소지 ${registered.sido} ${registered.sigungu ?? ""}`.trim() });
     if (living) chips.push({ key: "livingRegion", value: living, label: `사는 곳 ${living.sido} ${living.sigungu ?? ""}`.trim() });
     setSentText(input);
+    setSentPurpose(purpose);
     void apply({ action: "start", purpose, input, chips });
   };
   const step = (event: unknown) => void apply({ action: "step", state, signature, event });
@@ -430,19 +435,22 @@ export function FindApp({ initialPurpose }: { initialPurpose: PurposeKey }) {
         {error && <p className="error" role="alert">{error}</p>}
         <section className="card card-lift" style={{ display: "flex", flexDirection: "column", gap: 18 }}>
           <label className="field">내 상황
-            <textarea value={input} onChange={(event) => setInput(event.target.value)} rows={4} maxLength={1000}
+            <textarea value={input} disabled={busy} onChange={(event) => setInput(event.target.value)} rows={4} maxLength={1000}
               placeholder="예: 세종에서 자취하는 대학생이에요. 주소는 아직 대전 본가로 되어 있어요." />
           </label>
           <div>
             <p className="field" style={{ margin: "0 0 8px" }}>무엇이 궁금하세요?</p>
             <div className="chips" role="group" aria-label="목적">
               {PURPOSES.map(([value, label]) => (
-                <button key={value} className="chip" aria-pressed={purpose === value} onClick={() => setPurpose(value)}>{label}</button>
+                <button key={value} className="chip" aria-pressed={purpose === value} disabled={busy} onClick={() => setPurpose(value)}>{label}</button>
               ))}
             </div>
+            {!purpose && <p className="meta" role="status" style={{ margin: "8px 0 0" }}>무엇이 궁금한지 골라 주세요.</p>}
           </div>
           <details>
             <summary style={{ minHeight: 44, display: "flex", alignItems: "center", cursor: "pointer", fontWeight: 700 }}>나이·상태·지역 직접 고르기(선택)</summary>
+            {/* A disabled fieldset turns off every field inside it while a request is in flight. */}
+            <fieldset disabled={busy} style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}>
             <div className="grid" style={{ ["--min" as string]: "220px", marginTop: 8 }}>
               <label className="field">만 나이 <input type="number" min={10} max={80} value={age} onChange={(event) => setAge(event.target.value)} /></label>
               <label className="field">학생 상태 <select value={student} onChange={(event) => setStudent(event.target.value)}><option value="">선택 안 함</option>{STUDENT.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
@@ -452,14 +460,15 @@ export function FindApp({ initialPurpose }: { initialPurpose: PurposeKey }) {
               <RegionPicker regions={regions} value={registered} onChange={setRegistered} label="주민등록 주소지" />
               <RegionPicker regions={regions} value={living} onChange={setLiving} label="실제 사는 곳" />
             </div>
+            </fieldset>
           </details>
-          <div><button className="btn-lg" disabled={busy || !input.trim()} onClick={start}>{busy ? "찾는 중…" : "찾기 시작"}</button></div>
+          <div><button className="btn-lg" disabled={!canStart({ busy, input, purpose })} onClick={start}>{busy ? "찾는 중…" : "찾기 시작"}</button></div>
         </section>
         <section style={{ marginTop: 24 }}>
           <h2 style={{ margin: "0 0 10px", fontSize: 18 }}>가상 인물로 해 보기</h2>
           <div className="chips">
             {SAMPLES.map((sample) => (
-              <button key={sample.label} className="secondary" onClick={() => { setInput(sample.text); setPurpose(sample.purpose); }}>{sample.label}</button>
+              <button key={sample.label} className="secondary" disabled={busy} onClick={() => { setInput(sample.text); setPurpose(sample.purpose); }}>{sample.label}</button>
             ))}
           </div>
         </section>
@@ -467,13 +476,14 @@ export function FindApp({ initialPurpose }: { initialPurpose: PurposeKey }) {
     );
   }
 
+  const shownPurpose = purposeLabel(screenPurpose(state, sentPurpose));
   const counts = result ? Object.fromEntries(STATUSES.map((status) => [status, result.policies.filter((policy) => policy.status === status).length])) as Record<Status, number> : null;
 
   return (
     <main className="container page">
       <div className="row-between" style={{ marginBottom: 20 }}>
         <div>
-          <p className="eyebrow">{purposeLabel(purpose)} 정책 찾기</p>
+          <p className="eyebrow">{shownPurpose} 정책 찾기</p>
           <h1 style={{ margin: 0, fontSize: "clamp(24px, 4.5vw, 30px)", fontWeight: 900 }}>
             {question ? "조건 몇 가지만 더 알려 주세요" : result ? "찾은 결과예요" : "정책 목록이에요"}
           </h1>
@@ -514,7 +524,7 @@ export function FindApp({ initialPurpose }: { initialPurpose: PurposeKey }) {
             <>
               <section className="result-hero">
                 <div style={{ flex: "1 1 420px", minWidth: 0 }}>
-                  <p className="eyebrow">{purposeLabel(purpose)} 정책 결과 · 질문 {asked}개</p>
+                  <p className="eyebrow">{shownPurpose} 정책 결과 · 질문 {asked}개</p>
                   <h2>{counts.likely > 0 ? "받을 가능성이 높은 정책이 있어요" : counts.check > 0 ? "확인하면 받을 수 있는 정책이 있어요" : "지금 조건으로는 맞는 정책이 없어요"}</h2>
                   {result.summary && <p>{result.summary}</p>}
                 </div>
